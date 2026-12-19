@@ -1,0 +1,6 @@
+{
+  "ghoul": { "id": "ghoul", "name": "Carniçal Faminto", "sprite": "ghoul", "tags": ["undead"], "stats": { "maxHp": 60, "atk": 9, "def": 4, "res": 2, "crit": 0.03, "dodge": 0.02, "moveSpeed": 30 }, "attack": { "range": 20, "cooldown": 1.5, "power": 1.0, "windup": 0.35 }, "xp": 14, "gold": 4, "width": 18 },
+  "wolf": { "id": "wolf", "name": "Lobo Corrompido", "sprite": "wolf", "tags": ["beast"], "stats": { "maxHp": 48, "atk": 11, "def": 3, "res": 2, "crit": 0.08, "dodge": 0.08, "moveSpeed": 50 }, "attack": { "range": 22, "cooldown": 1.2, "power": 0.9, "windup": 0.25 }, "xp": 15, "gold": 5, "width": 28 },
+  "wisp": { "id": "wisp", "name": "Espectro Carmesim", "sprite": "wisp", "tags": ["undead", "spirit"], "flying": 12, "stats": { "maxHp": 40, "atk": 12, "def": 1, "res": 8, "crit": 0.05, "dodge": 0.12, "moveSpeed": 36 }, "attack": { "range": 90, "cooldown": 1.9, "power": 1.0, "windup": 0.4, "projectile": "fx_fireball" }, "xp": 18, "gold": 6, "width": 18 },
+  "knight": { "id": "knight", "name": "Cavaleiro Profano", "sprite": "knight", "tags": ["undead", "boss"], "stats": { "maxHp": 380, "atk": 14, "def": 8, "res": 6, "crit": 0.08, "dodge": 0.02, "moveSpeed": 26 }, "attack": { "range": 34, "cooldown": 2.2, "power": 1.4, "windup": 0.5, "aoe": 30 }, "xp": 160, "gold": 60, "width": 34 }
+}

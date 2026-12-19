@@ -1,0 +1,23 @@
+{
+  "note": "Amostra funcional da árvore geral (versão completa: 200–300 nós). Coordenadas em unidades da árvore.",
+  "nodes": [
+    { "id": "root", "name": "Despertar da Alma", "category": "core", "size": "keystone", "x": 0, "y": 0, "maxRank": 1, "cost": 0, "links": ["c1", "d1", "x1", "e1", "u1"], "mods": [], "start": true },
+    { "id": "c1", "name": "Golpes Firmes", "category": "combat", "size": "minor", "x": 0, "y": -70, "maxRank": 3, "links": ["c2", "c3"], "mods": [{ "stat": "atk", "op": "mul", "value": 0.03 }, { "stat": "matk", "op": "mul", "value": 0.03 }] },
+    { "id": "c2", "name": "Olho Crítico", "category": "combat", "size": "minor", "x": -45, "y": -130, "maxRank": 3, "links": ["c4"], "mods": [{ "stat": "crit", "op": "add", "value": 0.015 }] },
+    { "id": "c3", "name": "Ritmo de Batalha", "category": "combat", "size": "minor", "x": 45, "y": -130, "maxRank": 3, "links": ["c4"], "mods": [{ "stat": "haste", "op": "add", "value": 0.03 }] },
+    { "id": "c4", "name": "Fúria Carmesim", "category": "combat", "size": "notable", "x": 0, "y": -190, "maxRank": 1, "links": ["c5"], "mods": [{ "stat": "critDmg", "op": "add", "value": 0.25 }, { "stat": "atk", "op": "mul", "value": 0.05 }] },
+    { "id": "c5", "name": "Penetração Profana", "category": "combat", "size": "keystone", "x": 0, "y": -250, "maxRank": 1, "links": [], "mods": [{ "stat": "penetration", "op": "add", "value": 0.15 }] },
+    { "id": "d1", "name": "Pele de Ferro", "category": "defense", "size": "minor", "x": 67, "y": -22, "maxRank": 3, "links": ["d2", "d3"], "mods": [{ "stat": "def", "op": "mul", "value": 0.05 }] },
+    { "id": "d2", "name": "Vigor", "category": "defense", "size": "minor", "x": 130, "y": -60, "maxRank": 3, "links": ["d4"], "mods": [{ "stat": "maxHp", "op": "mul", "value": 0.04 }] },
+    { "id": "d3", "name": "Reflexos", "category": "defense", "size": "minor", "x": 130, "y": 10, "maxRank": 3, "links": ["d4"], "mods": [{ "stat": "dodge", "op": "add", "value": 0.01 }] },
+    { "id": "d4", "name": "Bastião", "category": "defense", "size": "notable", "x": 190, "y": -20, "maxRank": 1, "links": [], "mods": [{ "stat": "block", "op": "add", "value": 0.05 }, { "stat": "hpRegen", "op": "add", "value": 1 }] },
+    { "id": "x1", "name": "Aprendiz Atento", "category": "experience", "size": "minor", "x": 41, "y": 57, "maxRank": 3, "links": ["x2"], "mods": [{ "stat": "xpGain", "op": "add", "value": 0.04 }] },
+    { "id": "x2", "name": "Mestre das Lições", "category": "experience", "size": "notable", "x": 80, "y": 115, "maxRank": 1, "links": [], "mods": [{ "stat": "masteryGain", "op": "add", "value": 0.1 }, { "stat": "xpGain", "op": "add", "value": 0.05 }] },
+    { "id": "e1", "name": "Bolsos Fundos", "category": "economy", "size": "minor", "x": -41, "y": 57, "maxRank": 3, "links": ["e2"], "mods": [{ "stat": "goldGain", "op": "add", "value": 0.05 }] },
+    { "id": "e2", "name": "Mercador Astuto", "category": "economy", "size": "notable", "x": -80, "y": 115, "maxRank": 1, "links": [], "mods": [{ "stat": "goldGain", "op": "add", "value": 0.08 }, { "stat": "sellValue", "op": "add", "value": 0.1 }] },
+    { "id": "u1", "name": "Mente Clara", "category": "utility", "size": "minor", "x": -67, "y": -22, "maxRank": 3, "links": ["u2", "u3"], "mods": [{ "stat": "mpRegen", "op": "mul", "value": 0.08 }] },
+    { "id": "u2", "name": "Fluxo Arcano", "category": "utility", "size": "minor", "x": -130, "y": -60, "maxRank": 3, "links": ["u4"], "mods": [{ "stat": "cdr", "op": "add", "value": 0.02 }] },
+    { "id": "u3", "name": "Descanso Profundo", "category": "utility", "size": "minor", "x": -130, "y": 10, "maxRank": 3, "links": ["u4"], "mods": [{ "stat": "offlineGain", "op": "add", "value": 0.05 }] },
+    { "id": "u4", "name": "Eco da Alma", "category": "utility", "size": "notable", "x": -190, "y": -20, "maxRank": 1, "links": [], "mods": [{ "stat": "cdr", "op": "add", "value": 0.05 }, { "stat": "potionEff", "op": "add", "value": 0.15 }] }
+  ]
+}

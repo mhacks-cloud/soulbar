@@ -1,0 +1,61 @@
+# SOULBAR — Documento de Design (v0.0.1)
+
+## Visão
+
+Um RPG idle que mora na área de trabalho: uma faixa de pixel art de cerca de 15 cm × 5 cm sobre a barra de tarefas. É bonito de olhar e não atrapalha o uso do computador. O jogador monta a build, define prioridades e deixa o personagem caçar; abre os menus quando quer decidir algo.
+
+**Identidade visual**: preto, carmesim, branco, prata e cinzas. Fantasia sombria no Mundo do Caos e serenidade japonesa na Área de Descanso. Pixel art nítida, sem desfoque.
+
+## Áreas
+
+- **Área de Descanso**: santuário japonês com duas cerejeiras, torii, lanternas de pedra, fonte termal, flores e pétalas ao vento. Outros aventureiros (NPCs das demais classes) andam e descansam ali. No futuro será o ponto social do multiplayer.
+- **Mundo do Caos (1.0–1.9)**: dez estágios encadeados. Cada um tem ondas, uma meta de abates e um chefe. Na Fase 1 só o **1.0 — Entrada do Caos** está jogável (carniçais, lobos corrompidos, espectros e o chefe Cavaleiro Profano).
+- **Mundo 2 (2.0)**: aparece bloqueado; nova direção artística na Fase 4+.
+
+**Avanço automático**: ao derrotar o chefe, o personagem segue para o próximo estágio *disponível*. Se não houver, passa a coletar no atual. Nunca fica preso repetindo. Depois de 3 mortes seguidas, recua um estágio em modo coleta.
+
+## Classes (uma por personagem, permanente)
+
+| Classe | Fileira | Papel | Habilidades na Fase 1 | Especializações (por investimento) |
+|---|---|---|---|---|
+| Guerreiro | frente | tanque e dano corpo a corpo | Talho Carmesim, Muralha de Prata, Grito da Alma, Investida | Cavaleiro, Berserker, Espadachim, Lanceiro, Colosso, Duelista |
+| Mago | trás | dano em área e controle | Bola de Fogo, Nova Glacial, Dardo Arcano, Meteoro Carmesim | Piromante, Criomante, Geomante, Aeromante, Arcanista, Elementalista |
+| Arqueiro | meio | dano à distância e mobilidade | Rajada Tripla, Flecha Perfurante, Salto Evasivo, Chuva de Flechas | Atirador, Caçador, Besteiro, Rastreador, Patrulheiro, Arqueiro Místico |
+| Healer | trás | cura, proteção e dano sagrado em área | Luz Restauradora, Clarão Sagrado, Égide Divina, Julgamento | Sacerdote, Oráculo, Inquisidor, Guardião Divino, Druida, Exorcista |
+
+- **Especialização não é escolha de menu**: ela surge do investimento em atributos, talentos, habilidades e armas. Híbridos são permitidos (por exemplo, um Guerreiro com INT investindo em talentos mágicos).
+- **Healer solo**: Clarão Sagrado e Julgamento dão dano em área, com bônus contra mortos-vivos. Os testes confirmam que o Healer limpa o 1.0 sozinho.
+
+## Progressões (independentes)
+
+1. **Nível** (até 100): +3 pontos de atributo, +1 de talento e +1 de habilidade por nível. XP para o próximo nível = `40·L^1,6 + 20`.
+2. **Atributos**: FOR, DES, INT, VIT e SAB, com escalonamento próprio de cada classe.
+3. **Árvore de talentos geral** (compartilhada): a amostra tem 18 nós em 6 categorias (núcleo, combate, defesa, experiência, economia, utilidade). Visual com zoom e arraste. A versão completa planeja de 200 a 300 nós.
+4. **Árvore de habilidades da classe** + **árvore de aprimoramentos por habilidade**: cada aprimoramento muda números (dano, área, mana, recarga) ou o **comportamento**. Exemplos: Bola de Fogo ganha queimadura e depois explosões secundárias; Muralha reflete dano.
+5. **Maestria de habilidade**, **maestria de arma** e **proficiência de classe** sobem com o uso.
+6. **Núcleo de Alma** (*Soul Core*): progressão permanente por marcos (primeiro chefe derrotado, regiões descobertas, conquistas). Na Fase 1 só os pontos são acumulados; os bônus permanentes ficam para a Fase 3.
+
+## Combate
+
+- Lateral, em tempo real, automático. Heróis à esquerda, inimigos à direita.
+- **Fileiras**: frente, meio e trás, sem sobreposição; quem ataca à distância mantém distância.
+- **Prioridades configuráveis**: lista ordenada de regras do tipo "use *habilidade* quando *condição*" (sempre, vida própria abaixo de X, aliado abaixo de X, pelo menos N inimigos, alvo é chefe, chefe preparando golpe, alvo abaixo de X). Cada classe tem um padrão sensato.
+- **Builds salvas**: guardam as prioridades na Fase 1; equipamento e talentos ficam para a Fase 2.
+- **Status**: queimadura, sangramento, lentidão, atordoamento, escudo, guarda (com reflexo), esquiva, regeneração, aumento de ataque.
+
+## Equipamentos (estrutura pronta, conteúdo mínimo)
+
+- **11 slots**: arma principal, mão secundária, cabeça, peito, mãos, pernas, pés, colar, anel 1, anel 2, artefato.
+- **7 raridades**: Comum, Incomum, Raro, Épico, Lendário, Profano, Ancestral.
+- Drops raros: elites e chefes rolam com bônus de raridade. Materiais servem para o futuro crafting.
+
+## Interface
+
+- Faixa compacta com placa da área, nível/XP e 8 ícones: Personagem, Inventário, Talentos, Habilidades, Builds, Party, Mundos e Configurações.
+- Os menus abrem **acima** da faixa e voltam ao modo compacto ao fechar.
+- Toda a interface está em pt-BR, com a fonte pixel Pixelify Sans.
+
+## Futuro (não implementado)
+
+- **Multiplayer** (Fase 5): parties de até 4 jogadores com servidor autoritativo e progressão individual. O combate determinístico com seed é a base. O contrato está em `src/net/protocol.ts`.
+- **Núcleo de Alma** com nós permanentes, **crafting**, **mais mundos**, **eventos sazonais** na Área de Descanso.

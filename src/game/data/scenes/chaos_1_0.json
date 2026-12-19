@@ -1,0 +1,34 @@
+{
+  "id": "chaos_1_0",
+  "name": "1.0 · Entrada do Caos",
+  "theme": "chaos",
+  "width": 570,
+  "height": 190,
+  "groundY": 172,
+  "ground": { "sprite": "ground_chaos", "x": 2, "y": 172 },
+  "objects": [
+    { "id": "deadtree_left", "sprite": "chaos_deadtree_a", "x": 40, "y": 173, "z": 10 },
+    { "id": "pillar_1", "sprite": "chaos_pillar", "x": 150, "y": 174, "z": 9 },
+    { "id": "grave_1", "sprite": "chaos_grave_a", "x": 198, "y": 174, "z": 12 },
+    { "id": "banner_1", "anim": "chaos_banner", "x": 262, "y": 174, "z": 11 },
+    { "id": "crystal_1", "anim": "chaos_crystal", "x": 330, "y": 174, "z": 12 },
+    { "id": "grave_2", "sprite": "chaos_grave_b", "x": 412, "y": 174, "z": 12 },
+    { "id": "deadtree_right", "sprite": "chaos_deadtree_b", "x": 520, "y": 173, "z": 10, "flip": true },
+    { "id": "crystal_2", "anim": "chaos_crystal", "x": 556, "y": 174, "z": 12 },
+    { "id": "tuft_1", "anim": "tuft_chaos", "x": 90, "y": 172, "z": 41 },
+    { "id": "tuft_2", "anim": "tuft_chaos", "x": 236, "y": 172, "z": 41 },
+    { "id": "tuft_3", "anim": "tuft_chaos", "x": 372, "y": 172, "z": 41 },
+    { "id": "tuft_4", "anim": "tuft_chaos", "x": 470, "y": 172, "z": 41 }
+  ],
+  "emitters": [
+    { "type": "embers", "x": 0, "y": 120, "w": 570, "h": 50, "rate": 1.2, "max": 30 },
+    { "type": "fog", "x": 0, "y": 150, "w": 570, "h": 20, "rate": 0.15, "max": 6 }
+  ],
+  "spawns": [
+    { "id": "front", "x": 200 },
+    { "id": "mid", "x": 160 },
+    { "id": "back", "x": 120 },
+    { "id": "enemy", "x": 600 }
+  ],
+  "walkArea": { "minX": 20, "maxX": 560 }
+}

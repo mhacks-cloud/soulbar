@@ -1,0 +1,44 @@
+{
+  "id": "rest_area",
+  "name": "Área de Descanso",
+  "theme": "rest",
+  "width": 570,
+  "height": 190,
+  "groundY": 172,
+  "ground": { "sprite": "ground_rest", "x": 2, "y": 172 },
+  "objects": [
+    { "id": "tree_left", "sprite": "tree_cherry_a", "x": 74, "y": 173, "z": 10 },
+    { "id": "tree_right", "sprite": "tree_cherry_b", "x": 500, "y": 173, "z": 10, "flip": true },
+    { "id": "torii", "sprite": "torii", "x": 352, "y": 174, "z": 8 },
+    { "id": "lantern_left", "anim": "lantern", "x": 166, "y": 174, "z": 20, "glow": true },
+    { "id": "lantern_torii", "anim": "lantern", "x": 288, "y": 174, "z": 20, "glow": true },
+    { "id": "lantern_right", "anim": "lantern", "x": 552, "y": 174, "z": 20, "glow": true },
+    { "id": "hotspring", "anim": "hotspring", "x": 222, "y": 176, "z": 6, "steam": true },
+    { "id": "bench", "sprite": "bench", "x": 438, "y": 174, "z": 18 },
+    { "id": "flower_1", "anim": "flower_red", "x": 30, "y": 173, "z": 40 },
+    { "id": "flower_2", "anim": "flower_white", "x": 120, "y": 173, "z": 40 },
+    { "id": "flower_3", "anim": "flower_pink", "x": 186, "y": 173, "z": 40 },
+    { "id": "flower_4", "anim": "flower_red", "x": 318, "y": 173, "z": 40 },
+    { "id": "flower_5", "anim": "flower_pink", "x": 470, "y": 173, "z": 40 },
+    { "id": "flower_6", "anim": "flower_white", "x": 534, "y": 173, "z": 40 },
+    { "id": "tuft_1", "anim": "tuft_rest", "x": 12, "y": 172, "z": 41 },
+    { "id": "tuft_2", "anim": "tuft_rest", "x": 98, "y": 172, "z": 41 },
+    { "id": "tuft_3", "anim": "tuft_rest", "x": 150, "y": 172, "z": 41 },
+    { "id": "tuft_4", "anim": "tuft_rest", "x": 262, "y": 172, "z": 41 },
+    { "id": "tuft_5", "anim": "tuft_rest", "x": 340, "y": 172, "z": 41 },
+    { "id": "tuft_6", "anim": "tuft_rest", "x": 404, "y": 172, "z": 41 },
+    { "id": "tuft_7", "anim": "tuft_rest", "x": 490, "y": 172, "z": 41 },
+    { "id": "tuft_8", "anim": "tuft_rest", "x": 560, "y": 172, "z": 41 }
+  ],
+  "emitters": [
+    { "type": "petals", "x": 20, "y": 50, "w": 110, "h": 50, "rate": 0.9, "max": 24 },
+    { "type": "petals", "x": 446, "y": 50, "w": 110, "h": 50, "rate": 0.9, "max": 24 }
+  ],
+  "spawns": [
+    { "id": "hero", "x": 112 },
+    { "id": "npc_1", "x": 250 },
+    { "id": "npc_2", "x": 392 },
+    { "id": "npc_3", "x": 438 }
+  ],
+  "walkArea": { "minX": 30, "maxX": 540 }
+}

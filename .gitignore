@@ -1,0 +1,52 @@
+# Dependências
+node_modules/
+
+# Saídas de build
+dist/
+src-tauri/target/
+src-tauri/gen/
+tools/sprites/out/
+*.tsbuildinfo
+*.exe
+*.msi
+*.pdb
+
+# Caches
+.vite/
+.cache/
+coverage/
+.eslintcache
+
+# Logs e temporários
+*.log
+*.tmp
+*.bak
+docs/screenshots/_*.png
+
+# Saves locais (ficam em %APPDATA%, mas por segurança)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Segredos e configuração privada
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Configuração local de ferramentas e editores
+.claude/settings.local.json
+.claude/worktrees/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini

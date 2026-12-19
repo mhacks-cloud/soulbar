@@ -1,0 +1,133 @@
+// Palco Pixi: cria o renderizador, alterna entre cenas e controla FPS,
+// escala nítida e pausa quando a janela está oculta.
+import { Application } from 'pixi.js';
+import type { GameSession } from '@/game/session';
+import { STAGE_H, STAGE_W, renderResolution } from '@/desktop/layout';
+import { Atlas } from './atlas';
+import { CombatView } from './combatView';
+import { RestView } from './restView';
+
+type View = RestView | CombatView;
+
+export class PixiStage {
+  readonly app = new Application();
+  atlas!: Atlas;
+  private view: View | null = null;
+  private lastSimAt = performance.now();
+  private canvas!: HTMLCanvasElement;
+  private scale = 1;
+  private paused = false;
+  private reduced = false;
+  private ready = false;
+  frames = 0;
+
+  constructor(private session: GameSession) {}
+
+  async init(host: HTMLElement, scale: number, fps: number) {
+    this.atlas = await Atlas.load('./assets/');
+    this.scale = scale;
+    await this.app.init({
+      width: STAGE_W,
+      height: STAGE_H,
+      backgroundAlpha: 0,
+      antialias: false,
+      resolution: renderResolution(scale, window.devicePixelRatio),
+      autoDensity: false,
+      roundPixels: true,
+      preference: 'webgl',
+      powerPreference: 'low-power',
+      hello: false,
+    });
+    this.canvas = this.app.canvas;
+    this.canvas.style.imageRendering = 'pixelated';
+    this.canvas.style.display = 'block';
+    host.appendChild(this.canvas);
+    this.applyCssSize();
+    this.setFps(fps);
+    this.app.ticker.add((t) => this.render(t.deltaMS / 1000));
+    this.session.modeChanged.on(() => this.rebuild());
+    this.ready = true;
+    this.rebuild();
+  }
+
+  /** A simulação avisa quando avançou, para a interpolação começar do zero. */
+  markSimStep() {
+    this.lastSimAt = performance.now();
+  }
+
+  private rebuild() {
+    this.view?.destroy();
+    this.view = null;
+    const s = this.session;
+    if (s.mode === 'hunt' && s.hunt) {
+      const v = new CombatView(this.atlas, s.hunt);
+      v.showNumbers = s.state.settings.showDamageNumbers;
+      this.view = v;
+      // a caçada pode trocar de estágio (avanço automático): recria a cena
+      const unsub = s.hunt.events.on((e) => {
+        if (e.type === 'stageChanged' && this.view === v) {
+          unsub();
+          queueMicrotask(() => this.rebuild());
+        }
+      });
+    } else this.view = new RestView(this.atlas, s.rest);
+    this.view.root.label = 'scene';
+    (this.view instanceof CombatView ? this.view.view : this.view.view).reduced = this.reduced;
+    this.app.stage.removeChildren();
+    this.app.stage.addChild(this.view.root);
+  }
+
+  private render(dt: number) {
+    if (!this.view) return;
+    const alpha = Math.min(1, (performance.now() - this.lastSimAt) / (this.session.clock.stepSec * 1000));
+    this.view.update(Math.min(dt, 0.1), alpha);
+    this.frames++;
+  }
+
+  setFps(fps: number) {
+    if (!this.app.ticker) return;
+    this.app.ticker.maxFPS = Math.max(10, Math.min(60, fps));
+  }
+
+  setReducedEffects(on: boolean) {
+    this.reduced = on;
+    if (this.view) (this.view instanceof CombatView ? this.view.view : this.view.view).reduced = on;
+  }
+
+  setShowNumbers(on: boolean) {
+    if (this.view instanceof CombatView) this.view.showNumbers = on;
+  }
+
+  setScale(scale: number) {
+    this.scale = scale;
+    if (!this.ready) return;
+    this.app.renderer.resolution = renderResolution(scale, window.devicePixelRatio);
+    this.app.renderer.resize(STAGE_W, STAGE_H);
+    this.applyCssSize();
+  }
+
+  private applyCssSize() {
+    this.canvas.style.width = `${Math.round(STAGE_W * this.scale)}px`;
+    this.canvas.style.height = `${Math.round(STAGE_H * this.scale)}px`;
+  }
+
+  /** Pausa só a renderização; a simulação continua no seu próprio relógio. */
+  setPaused(p: boolean) {
+    if (!this.ready) return;
+    if (p === this.paused) return;
+    this.paused = p;
+    if (p) this.app.ticker.stop();
+    else this.app.ticker.start();
+  }
+
+  hitTest(stageX: number, stageY: number): boolean {
+    if (!this.view || stageX < 0 || stageY < 0 || stageX >= STAGE_W || stageY >= STAGE_H) return false;
+    return this.view.hitTest(stageX, stageY);
+  }
+
+  /** Captura o quadro atual em PNG (usado pelo editor / relatórios). */
+  snapshot(): string {
+    this.app.renderer.render(this.app.stage);
+    return this.canvas.toDataURL('image/png');
+  }
+}

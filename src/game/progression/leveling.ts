@@ -1,0 +1,59 @@
+// Progressões independentes: nível, pontos de atributo/talento/habilidade,
+// maestrias (habilidade e arma), proficiência de classe e Núcleo de Alma.
+
+export const MAX_LEVEL = 100;
+export const ATTR_POINTS_PER_LEVEL = 3;
+export const TALENT_POINTS_PER_LEVEL = 1;
+export const SKILL_POINTS_PER_LEVEL = 1;
+
+export function xpToNext(level: number): number {
+  return Math.round(40 * Math.pow(level, 1.6) + 20);
+}
+
+export interface LevelState {
+  level: number;
+  xp: number;
+  attrPoints: number;
+  talentPoints: number;
+  skillPoints: number;
+}
+
+/** Aplica XP e retorna quantos níveis foram ganhos (mutando o estado). */
+export function gainXp(s: LevelState, amount: number): number {
+  if (!(amount > 0)) return 0;
+  s.xp += amount;
+  let gained = 0;
+  while (s.level < MAX_LEVEL && s.xp >= xpToNext(s.level)) {
+    s.xp -= xpToNext(s.level);
+    s.level++;
+    gained++;
+    s.attrPoints += ATTR_POINTS_PER_LEVEL;
+    s.talentPoints += TALENT_POINTS_PER_LEVEL;
+    s.skillPoints += SKILL_POINTS_PER_LEVEL;
+  }
+  if (s.level >= MAX_LEVEL) s.xp = 0;
+  return gained;
+}
+
+/** Maestria (habilidade, arma, proficiência de classe): nível a partir do XP acumulado. */
+export function masteryLevel(xp: number): { level: number; into: number; need: number } {
+  let level = 0, rest = xp;
+  for (;;) {
+    const need = Math.round(30 * Math.pow(level + 1, 1.45));
+    if (rest < need || level >= 50) return { level, into: rest, need };
+    rest -= need;
+    level++;
+  }
+}
+
+/** Núcleo de Alma: progressão permanente baseada em marcos. */
+export const SOUL_SOURCES = {
+  firstBossKill: 3,
+  regionDiscovered: 1,
+  achievement: 1,
+  masteryMilestone: 1,
+} as const;
+
+export function soulLevel(points: number): number {
+  return Math.floor(Math.sqrt(points * 2));
+}

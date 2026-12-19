@@ -1,0 +1,43 @@
+{
+  "rarities": [
+    { "id": "common", "name": "Comum", "color": "#c4bcba", "statMult": 1.0 },
+    { "id": "uncommon", "name": "Incomum", "color": "#86cc48", "statMult": 1.15 },
+    { "id": "rare", "name": "Raro", "color": "#7cc3d8", "statMult": 1.35 },
+    { "id": "epic", "name": "Épico", "color": "#b07ce0", "statMult": 1.6 },
+    { "id": "legendary", "name": "Lendário", "color": "#e0b04f", "statMult": 1.9 },
+    { "id": "profane", "name": "Profano", "color": "#d93a4b", "statMult": 2.3 },
+    { "id": "ancestral", "name": "Ancestral", "color": "#fbf8f4", "statMult": 2.8 }
+  ],
+  "slots": [
+    { "id": "mainHand", "name": "Arma principal" },
+    { "id": "offHand", "name": "Arma secundária / Escudo" },
+    { "id": "head", "name": "Capacete" },
+    { "id": "chest", "name": "Peitoral" },
+    { "id": "hands", "name": "Luvas" },
+    { "id": "legs", "name": "Calças" },
+    { "id": "feet", "name": "Botas" },
+    { "id": "neck", "name": "Colar" },
+    { "id": "ring1", "name": "Anel I" },
+    { "id": "ring2", "name": "Anel II" },
+    { "id": "artifact", "name": "Artefato" }
+  ],
+  "bases": [
+    { "id": "rusted_blade", "name": "Lâmina Enferrujada", "slot": "mainHand", "mods": [{ "stat": "atk", "op": "add", "value": 4 }] },
+    { "id": "ash_staff", "name": "Cajado de Cinzas", "slot": "mainHand", "mods": [{ "stat": "matk", "op": "add", "value": 4 }] },
+    { "id": "bone_bow", "name": "Arco de Osso", "slot": "mainHand", "mods": [{ "stat": "atk", "op": "add", "value": 4 }, { "stat": "crit", "op": "add", "value": 0.01 }] },
+    { "id": "cracked_buckler", "name": "Broquel Rachado", "slot": "offHand", "mods": [{ "stat": "def", "op": "add", "value": 3 }, { "stat": "block", "op": "add", "value": 0.03 }] },
+    { "id": "pilgrim_hood", "name": "Capuz do Peregrino", "slot": "head", "mods": [{ "stat": "maxHp", "op": "add", "value": 15 }] },
+    { "id": "ashen_mail", "name": "Cota Cinzenta", "slot": "chest", "mods": [{ "stat": "def", "op": "add", "value": 5 }] },
+    { "id": "grave_gloves", "name": "Luvas do Coveiro", "slot": "hands", "mods": [{ "stat": "haste", "op": "add", "value": 0.02 }] },
+    { "id": "wanderer_boots", "name": "Botas Errantes", "slot": "feet", "mods": [{ "stat": "moveSpeed", "op": "add", "value": 4 }] },
+    { "id": "soul_ring", "name": "Anel da Alma Partida", "slot": "ring1", "mods": [{ "stat": "mpRegen", "op": "add", "value": 0.5 }] },
+    { "id": "crimson_charm", "name": "Amuleto Carmesim", "slot": "neck", "mods": [{ "stat": "crit", "op": "add", "value": 0.02 }] }
+  ],
+  "drops": {
+    "1.0": [
+      { "base": "rusted_blade", "chance": 0.04 }, { "base": "ash_staff", "chance": 0.04 }, { "base": "bone_bow", "chance": 0.04 },
+      { "base": "cracked_buckler", "chance": 0.03 }, { "base": "pilgrim_hood", "chance": 0.04 }, { "base": "ashen_mail", "chance": 0.03 },
+      { "base": "grave_gloves", "chance": 0.03 }, { "base": "wanderer_boots", "chance": 0.03 }, { "base": "soul_ring", "chance": 0.015 }, { "base": "crimson_charm", "chance": 0.015 }
+    ]
+  }
+}

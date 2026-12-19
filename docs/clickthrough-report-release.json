@@ -1,0 +1,103 @@
+﻿{
+    "data":  "2026-12-19T19:15:57",
+    "janela":  {
+                   "y":  600,
+                   "w":  713,
+                   "pxPorPxJogo":  1.250877192982456,
+                   "h":  550,
+                   "x":  1207
+               },
+    "resultados":  [
+                       {
+                           "ponto":  "ceu entre as arvores (transparente)",
+                           "x":  1457,
+                           "y":  962,
+                           "janelaEhSoulbar":  false,
+                           "esperado":  false,
+                           "ok":  true,
+                           "wsExTransparent":  true
+                       },
+                       {
+                           "ponto":  "copa da cerejeira esquerda (opaco)",
+                           "x":  1282,
+                           "y":  1031,
+                           "janelaEhSoulbar":  true,
+                           "esperado":  true,
+                           "ok":  true,
+                           "wsExTransparent":  false
+                       },
+                       {
+                           "ponto":  "chao de grama (opaco)",
+                           "x":  1582,
+                           "y":  1135,
+                           "janelaEhSoulbar":  true,
+                           "esperado":  true,
+                           "ok":  true,
+                           "wsExTransparent":  false
+                       },
+                       {
+                           "ponto":  "vao entre as vigas do torii (transparente)",
+                           "x":  1632,
+                           "y":  1042,
+                           "janelaEhSoulbar":  false,
+                           "esperado":  false,
+                           "ok":  true,
+                           "wsExTransparent":  true
+                       },
+                       {
+                           "ponto":  "abaixo da ponta arredondada do chao (transparente)",
+                           "x":  1208,
+                           "y":  1147,
+                           "janelaEhSoulbar":  false,
+                           "esperado":  false,
+                           "ok":  true,
+                           "wsExTransparent":  true
+                       },
+                       {
+                           "ponto":  "area de menus vazia (transparente)",
+                           "x":  1232,
+                           "y":  613,
+                           "janelaEhSoulbar":  false,
+                           "esperado":  false,
+                           "ok":  true,
+                           "wsExTransparent":  true
+                       },
+                       {
+                           "ponto":  "placa da area no HUD (interativo)",
+                           "x":  1257,
+                           "y":  930,
+                           "janelaEhSoulbar":  true,
+                           "esperado":  true,
+                           "ok":  true,
+                           "wsExTransparent":  false
+                       },
+                       {
+                           "ponto":  "botao Configuracoes do HUD (interativo)",
+                           "x":  1900,
+                           "y":  932,
+                           "janelaEhSoulbar":  true,
+                           "esperado":  true,
+                           "ok":  true,
+                           "wsExTransparent":  false
+                       },
+                       {
+                           "ponto":  "botao Personagem do HUD (interativo)",
+                           "x":  1707,
+                           "y":  932,
+                           "janelaEhSoulbar":  true,
+                           "esperado":  true,
+                           "ok":  true,
+                           "wsExTransparent":  false
+                       },
+                       {
+                           "ponto":  "vao entre HUD e arvore (transparente)",
+                           "x":  1757,
+                           "y":  962,
+                           "janelaEhSoulbar":  false,
+                           "esperado":  false,
+                           "ok":  true,
+                           "wsExTransparent":  true
+                       }
+                   ],
+    "aprovado":  true
+}

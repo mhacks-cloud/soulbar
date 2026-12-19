@@ -1,0 +1,86 @@
+{
+  "warrior": {
+    "id": "warrior",
+    "name": "Guerreiro",
+    "title": "Lâmina da Linha de Frente",
+    "description": "Combatente resistente que protege o grupo na linha de frente. Domina espadas, escudos, lanças, machados e martelos.",
+    "row": "front",
+    "base": { "maxHp": 180, "maxMp": 40, "atk": 16, "matk": 4, "def": 14, "res": 6, "crit": 0.05, "critDmg": 1.5, "haste": 0, "accuracy": 0.95, "dodge": 0.03, "block": 0.12, "hpRegen": 1.2, "mpRegen": 0.6, "moveSpeed": 46 },
+    "perLevel": { "maxHp": 22, "maxMp": 3, "atk": 2.4, "def": 1.6, "res": 0.6 },
+    "attributeScaling": { "str": { "atk": 1.2, "maxHp": 2 }, "vit": { "maxHp": 9, "def": 0.4 }, "dex": { "crit": 0.002, "accuracy": 0.002 }, "int": { "matk": 1 }, "wis": { "maxMp": 3, "mpRegen": 0.05 } },
+    "basicAttack": { "range": 22, "cooldown": 1.1, "power": 1.0, "kind": "melee", "windup": 0.25 },
+    "skills": ["w_cleave", "w_guard", "w_warcry", "w_charge"],
+    "weapons": ["sword_shield", "dual_swords", "longsword", "spear", "halberd", "axe", "hammer", "one_hand_sword"],
+    "specializations": [
+      { "id": "knight", "name": "Cavaleiro", "focus": "Escudo, bloqueio e proteção" },
+      { "id": "berserker", "name": "Berserker", "focus": "Dano sacrificando defesa" },
+      { "id": "swordsman", "name": "Espadachim", "focus": "Velocidade e crítico com espadas" },
+      { "id": "lancer", "name": "Lanceiro", "focus": "Alcance e penetração" },
+      { "id": "colossus", "name": "Colosso", "focus": "Martelos, atordoamento e vida" },
+      { "id": "duelist", "name": "Duelista", "focus": "Esquiva e contra-ataque" }
+    ]
+  },
+  "mage": {
+    "id": "mage",
+    "name": "Mago",
+    "title": "Tecelão dos Elementos",
+    "description": "Conjurador de retaguarda com enorme dano mágico em área. Pode dominar um elemento ou combinar escolas de magia.",
+    "row": "back",
+    "base": { "maxHp": 110, "maxMp": 120, "atk": 6, "matk": 20, "def": 5, "res": 12, "crit": 0.06, "critDmg": 1.6, "haste": 0, "accuracy": 0.97, "dodge": 0.04, "block": 0, "hpRegen": 0.6, "mpRegen": 2.2, "moveSpeed": 42 },
+    "perLevel": { "maxHp": 12, "maxMp": 10, "matk": 2.8, "res": 1.2, "def": 0.6 },
+    "attributeScaling": { "int": { "matk": 1.4, "maxMp": 4 }, "wis": { "mpRegen": 0.08, "res": 0.4 }, "vit": { "maxHp": 7 }, "dex": { "crit": 0.002 }, "str": { "atk": 0.6 } },
+    "basicAttack": { "range": 150, "cooldown": 1.4, "power": 0.9, "kind": "magic", "projectile": "fx_fireball", "windup": 0.35 },
+    "skills": ["m_fireball", "m_frostnova", "m_arcanebolt", "m_meteor"],
+    "weapons": ["fire", "water_ice", "earth", "air_storm", "arcane"],
+    "specializations": [
+      { "id": "pyromancer", "name": "Piromante", "focus": "Fogo e queimaduras" },
+      { "id": "cryomancer", "name": "Criomante", "focus": "Gelo e controle" },
+      { "id": "geomancer", "name": "Geomante", "focus": "Terra e escudos de pedra" },
+      { "id": "aeromancer", "name": "Aeromante", "focus": "Ar, tempestades e velocidade" },
+      { "id": "arcanist", "name": "Arcanista", "focus": "Magia arcana pura" },
+      { "id": "elementalist", "name": "Elementalista", "focus": "Combinação de escolas" }
+    ]
+  },
+  "archer": {
+    "id": "archer",
+    "name": "Arqueiro",
+    "title": "Olho da Retaguarda",
+    "description": "Atirador ágil de linha intermediária. Alto dano contínuo, crítico e mobilidade para manter distância.",
+    "row": "mid",
+    "base": { "maxHp": 130, "maxMp": 60, "atk": 18, "matk": 6, "def": 8, "res": 7, "crit": 0.1, "critDmg": 1.7, "haste": 0.05, "accuracy": 0.99, "dodge": 0.08, "block": 0, "hpRegen": 0.8, "mpRegen": 1, "moveSpeed": 52 },
+    "perLevel": { "maxHp": 14, "maxMp": 4, "atk": 2.6, "def": 0.9, "res": 0.7 },
+    "attributeScaling": { "dex": { "atk": 1, "crit": 0.003, "haste": 0.002 }, "str": { "atk": 0.5 }, "vit": { "maxHp": 7.5 }, "int": { "matk": 1 }, "wis": { "maxMp": 3, "mpRegen": 0.05 } },
+    "basicAttack": { "range": 130, "cooldown": 0.95, "power": 0.85, "kind": "projectile", "projectile": "fx_arrow", "windup": 0.3 },
+    "skills": ["a_multishot", "a_piercing", "a_evade", "a_rain"],
+    "weapons": ["shortbow", "longbow", "crossbow", "mystic_bow"],
+    "specializations": [
+      { "id": "marksman", "name": "Atirador", "focus": "Crítico e precisão" },
+      { "id": "hunter", "name": "Caçador", "focus": "Dano contra feras e elites" },
+      { "id": "crossbowman", "name": "Besteiro", "focus": "Disparos pesados e penetração" },
+      { "id": "tracker", "name": "Rastreador", "focus": "Armadilhas e enfraquecimento" },
+      { "id": "ranger", "name": "Patrulheiro", "focus": "Mobilidade e sustentação" },
+      { "id": "mystic_archer", "name": "Arqueiro Místico", "focus": "Flechas mágicas elementais" }
+    ]
+  },
+  "healer": {
+    "id": "healer",
+    "name": "Healer",
+    "title": "Chama Sagrada",
+    "description": "Suporte viável sozinho: cura, protege e também causa dano sagrado em área contra os condenados.",
+    "row": "back",
+    "base": { "maxHp": 125, "maxMp": 110, "atk": 7, "matk": 16, "def": 7, "res": 14, "crit": 0.05, "critDmg": 1.5, "haste": 0, "accuracy": 0.97, "dodge": 0.04, "block": 0.04, "hpRegen": 1.4, "mpRegen": 2, "moveSpeed": 44 },
+    "perLevel": { "maxHp": 15, "maxMp": 9, "matk": 2.3, "res": 1.4, "def": 0.8 },
+    "attributeScaling": { "wis": { "matk": 1.1, "mpRegen": 0.08, "maxMp": 3 }, "int": { "matk": 0.8 }, "vit": { "maxHp": 8, "res": 0.3 }, "dex": { "crit": 0.002 }, "str": { "atk": 0.6 } },
+    "basicAttack": { "range": 120, "cooldown": 1.3, "power": 0.85, "kind": "magic", "projectile": "fx_holy", "windup": 0.3 },
+    "skills": ["h_heal", "h_smite", "h_barrier", "h_judgment"],
+    "weapons": ["holy_staff", "censer", "tome", "nature_staff"],
+    "specializations": [
+      { "id": "priest", "name": "Sacerdote", "focus": "Curas poderosas" },
+      { "id": "oracle", "name": "Oráculo", "focus": "Presságios e buffs" },
+      { "id": "inquisitor", "name": "Inquisidor", "focus": "Dano sagrado ofensivo" },
+      { "id": "divine_guardian", "name": "Guardião Divino", "focus": "Barreiras e mitigação" },
+      { "id": "druid", "name": "Druida", "focus": "Regeneração e natureza" },
+      { "id": "exorcist", "name": "Exorcista", "focus": "Dano em área contra mortos-vivos" }
+    ]
+  }
+}
