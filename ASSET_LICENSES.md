@@ -1,5 +1,7 @@
 # Licenças de assets e dependências
 
+O SOULBAR em si (código, arte e textos) tem **todos os direitos reservados**: veja [LICENSE](LICENSE). Este arquivo lista a origem da arte e as licenças de terceiros.
+
 ## Arte (sprites, cenários, ícones, efeitos, ícone do app)
 
 **Original, criada para o SOULBAR.** Não há nenhuma imagem de terceiros, banco de sprites ou asset baixado.

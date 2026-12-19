@@ -78,6 +78,10 @@ O detalhamento está em [GAME_DESIGN.md](GAME_DESIGN.md).
 4. Atualizar a documentação afetada.
 5. Dizer com clareza o que foi testado e o que não foi. Não declarar como validado algo que não foi executado.
 
+## Licença
+
+Todos os direitos reservados ([LICENSE](LICENSE)). Não troque a licença nem adicione código ou assets de terceiros sem licença compatível e registro em [ASSET_LICENSES.md](ASSET_LICENSES.md).
+
 ## Nunca enviar ao repositório
 
 Credenciais, tokens, arquivos `.env`, saves (`*.db`), `node_modules/`, `dist/`, `src-tauri/target/`, `src-tauri/gen/` ou informações pessoais. Antes de publicar capturas de tela, confira o que aparece atrás da janela transparente. O repositório é **público**.

@@ -141,3 +141,7 @@ docs/           arquitetura, relatório de testes, capturas
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): camadas, janela nativa e laço de jogo
 - [docs/TEST_REPORT.md](docs/TEST_REPORT.md): o que foi validado e o que está pendente
 - [GAME_DESIGN.md](GAME_DESIGN.md) · [ROADMAP.md](ROADMAP.md) · [ASSET_LICENSES.md](ASSET_LICENSES.md)
+
+## Licença
+
+Copyright (c) 2026 mhacks-cloud. **Todos os direitos reservados.** O código está visível para consulta, sem permissão de cópia, modificação ou distribuição. Veja [LICENSE](LICENSE). Bibliotecas e fontes de terceiros seguem as próprias licenças, em [ASSET_LICENSES.md](ASSET_LICENSES.md).
