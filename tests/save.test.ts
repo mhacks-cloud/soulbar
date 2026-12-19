@@ -1,9 +1,12 @@
 // Persistência: serialização com checksum, migração, backups e recuperação.
 import { describe, expect, it } from 'vitest';
-import { checksum, chooseClass, deserialize, migrate, newGame, SaveCorruptError, serialize } from '../src/game/state/state';
+import { checksum, chooseClass, deserialize, migrate, newGame, SAVE_VERSION, SaveCorruptError, serialize } from '../src/game/state/state';
 import { MemoryStore } from '../src/persistence/store';
 import { SaveManager } from '../src/persistence/saveManager';
 import { GameSession } from '../src/game/session';
+import v1 from './fixtures/save-v0.0.1.json';
+
+const v1Save = JSON.stringify(v1);
 
 describe('serialização', () => {
   it('ida e volta preserva o estado', () => {
@@ -35,6 +38,34 @@ describe('serialização', () => {
   it('a classe é permanente', () => {
     const s = chooseClass(newGame(), 'warrior');
     expect(() => chooseClass(s, 'mage')).toThrow();
+  });
+
+  it('migra um save serializado pela tag v0.0.1, preservando progresso e preferências', () => {
+    const old = JSON.parse(v1.body);
+    const state = deserialize(v1Save);
+    expect(v1.v).toBe(1);
+    expect(state.version).toBe(SAVE_VERSION);
+    expect(state.classId).toBe(old.classId);
+    expect(state.character).toMatchObject(old.character);
+    expect(state.character.huntMode).toBe('farm');
+    expect(state.character.combatSettings).toEqual({ manaReserve: 0, targeting: 'nearest' });
+    expect(state.soul).toEqual(old.soul);
+    expect(state.settings).toEqual(old.settings);
+    expect(state.world).toEqual(old.world);
+    expect(deserialize(serialize(state))).toEqual(state);
+  });
+
+  it('preserva a seleção explícita e as configurações novas no round trip', () => {
+    const s = chooseClass(newGame(1), 'healer');
+    const session = new GameSession(s);
+    session.setActiveSkills(['h_smite', 'h_smite', 'm_fireball']);
+    session.setHuntMode('rest');
+    session.setCombatSettings({ manaReserve: 0.35, targeting: 'weakest' });
+    const back = deserialize(serialize(s));
+    expect(back.character.activeSkills).toEqual(['h_smite']);
+    expect(back.character.huntMode).toBe('rest');
+    expect(back.character.combatSettings).toEqual({ manaReserve: 0.35, targeting: 'weakest' });
+    expect(back.settings.autoAdvance).toBe(false);
   });
 });
 
@@ -118,5 +149,44 @@ describe('SaveManager', () => {
     sess.lockSaves();
     await sess.save();
     expect((await store.history('main')).length).toBe(0);
+  });
+
+  it('recupera o original da migração depois que ele sai da rotação normal', async () => {
+    const store = new MemoryStore(1);
+    const manager = new SaveManager(store);
+    await store.write(manager.slot, v1Save);
+    const result = await manager.load();
+    expect(result.source).toBe('latest');
+    expect((await store.latest('main:pre-migration-v1'))?.data).toBe(v1Save);
+    await manager.save(result.state);
+    store.corruptLatest(manager.slot);
+    const recovered = await new SaveManager(store).load();
+    expect(recovered.source).toBe('backup');
+    expect(recovered.state.character.gold).toBe(433);
+  });
+
+  it('tenta o backup da migração de novo antes de substituir um save antigo', async () => {
+    const store = new MemoryStore(1);
+    await store.write('main', v1Save);
+    const write = store.write.bind(store);
+    let canBackup = false;
+    store.write = (slot, data) => slot.includes('pre-migration') && !canBackup
+      ? Promise.reject(new Error('disco cheio')) : write(slot, data);
+    const manager = new SaveManager(store);
+    const result = await manager.load();
+    expect(result.state.character.gold).toBe(433);
+    await expect(manager.save(result.state)).rejects.toThrow('disco cheio');
+    expect((await store.latest('main'))?.data).toBe(v1Save);
+    canBackup = true;
+    await manager.save(result.state);
+    expect((await store.latest('main:pre-migration-v1'))?.data).toBe(v1Save);
+    expect(JSON.parse((await store.latest('main'))!.data).v).toBe(SAVE_VERSION);
+  });
+
+  it('sinaliza a falha quando todo o histórico está ilegível', async () => {
+    const store = new MemoryStore();
+    await store.write('main', '<truncado>');
+    await expect(new SaveManager(store).load()).rejects.toThrow('Nenhum save');
+    expect((await store.latest('main'))?.data).toBe('<truncado>');
   });
 });

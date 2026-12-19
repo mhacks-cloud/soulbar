@@ -1,6 +1,6 @@
 ﻿# SOULBAR — instalação do ambiente de desenvolvimento (Windows 10/11).
 # Verifica Node, Rust e o compilador MSVC; instala as dependências npm e
-# gera o atlas de sprites. Não instala nada no sistema sem avisar.
+# usa o atlas de sprites versionado. Não instala nada no sistema sem avisar.
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 
@@ -27,6 +27,5 @@ if ($missing.Count) {
 Write-Host "node $(node --version) · $(cargo --version)" -ForegroundColor DarkGray
 npm install
 if ($LASTEXITCODE) { throw "npm install falhou" }
-npm run assets
-if ($LASTEXITCODE) { throw "geração do atlas falhou" }
+if (-not (Test-Path public/assets/atlas.png) -or -not (Test-Path public/assets/atlas.json)) { throw "Atlas aprovado ausente. Restaure public/assets/ do repositório." }
 Write-Host "Pronto. Use .\scripts\dev.ps1 para rodar o jogo." -ForegroundColor Green

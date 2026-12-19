@@ -73,7 +73,7 @@ export function SettingsMenu({ ctx, session }: { ctx: AppContext; session: GameS
           </>
         )}
         <span className="sb-spacer" />
-        <span className="sb-muted sb-small">v0.0.1 · save: {ctx.saver.store.kind} · {bridge.native ? 'desktop' : 'navegador'}</span>
+        <span className="sb-muted sb-small">v0.0.2 · save {ctx.saver.store.kind} · {bridge.native ? 'desktop' : 'navegador'}</span>
       </div>
     </div>
   );

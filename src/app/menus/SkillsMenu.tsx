@@ -1,20 +1,118 @@
-// Árvore de habilidades da classe + árvore individual de aprimoramentos + prioridades.
 import { useState } from 'react';
 import { CLASSES, SKILLS } from '@/game/data';
+import { heroWeapon } from '@/game/combat/factory';
+import { equippedSkillMods } from '@/game/equipment';
+import { masteryLevel } from '@/game/progression/leveling';
 import { canUpgrade, effectiveSkill } from '@/game/progression/skills';
 import type { GameSession } from '@/game/session';
-import type { PriorityCondition, PriorityRule } from '@/game/types';
+import type { CombatSettings, PriorityCondition, PriorityRule, SkillDef, SkillEffect } from '@/game/types';
+import { configuredSkills, MAX_BAR_SKILLS } from '../Hud';
 
-function condText(c: PriorityCondition) {
-  switch (c.type) {
-    case 'always': return 'sempre que disponível';
-    case 'selfHpBelow': return `vida própria < ${Math.round(c.value * 100)}%`;
-    case 'allyHpBelow': return `aliado com vida < ${Math.round(c.value * 100)}%`;
-    case 'enemiesAtLeast': return `${c.value}+ inimigos próximos`;
-    case 'targetIsBoss': return 'alvo é chefe';
-    case 'bossCasting': return 'chefe preparando golpe forte';
-    case 'targetHpBelow': return `alvo com vida < ${Math.round(c.value * 100)}%`;
+const CONDITIONS = {
+  always: { label: 'Sempre disponível' },
+  selfHpBelow: { label: 'Vida própria <', value: 0.4 },
+  allyHpBelow: { label: 'Vida do aliado <', value: 0.4 },
+  enemiesAtLeast: { label: 'Inimigos no alcance', value: 3 },
+  targetIsBoss: { label: 'Alvo é chefe' },
+  targetIsNormal: { label: 'Alvo não é chefe' },
+  bossCasting: { label: 'Chefe prepara golpe' },
+  targetHpBelow: { label: 'Vida do alvo <', value: 0.4 },
+} satisfies Record<PriorityCondition['type'], { label: string; value?: number }>;
+const CONTEXT = { all: 'Todo combate', boss: 'Contra chefes', normal: 'Combate comum' };
+const KIND = { heal: 'Cura', damage: 'Dano', buff: 'Bônus', defend: 'Defesa' };
+const TARGET = { self: 'Próprio personagem', ally: 'Aliado', allies: 'Aliados', enemy: 'Inimigo', enemies: 'Inimigos' };
+const ELEMENT = { fire: 'fogo', frost: 'gelo', earth: 'terra', wind: 'vento', storm: 'tempestade', arcane: 'arcano', holy: 'sagrado' };
+const EFFECT: Record<SkillEffect['kind'], string> = {
+  burn: 'Queimadura', bleed: 'Sangramento', regen: 'Regeneração', shield: 'Escudo', slow: 'Lentidão', freeze: 'Congelamento',
+  stun: 'Atordoamento', mark: 'Marca', taunt: 'Provocação', attackUp: 'Bônus de ataque', evade: 'Esquiva', guard: 'Guarda',
+  purify: 'Purificação', dash: 'Investida', retreat: 'Recuo', pierce: 'Perfuração', undeadBonus: 'Bônus contra mortos-vivos', trap: 'Armadilha',
+};
+
+function defaultCondition(type: PriorityCondition['type']): PriorityCondition {
+  switch (type) {
+    case 'selfHpBelow': case 'allyHpBelow': case 'targetHpBelow': case 'enemiesAtLeast':
+      return { type, value: CONDITIONS[type].value };
+    default:
+      return { type };
   }
+}
+
+function PriorityEditor({ session, learned }: { session: GameSession; learned: SkillDef[] }) {
+  const c = session.state.character;
+  const policy = c.combatSettings ?? { manaReserve: 0, targeting: 'nearest' };
+  const rules = c.priorities;
+  const update = (index: number, patch: Partial<PriorityRule>) => session.setPriorities(rules.map((rule, i) => i === index ? { ...rule, ...patch } : rule));
+
+  const move = (index: number, offset: number) => {
+    const next = [...rules];
+    const target = index + offset;
+    if (target < 0 || target >= next.length) return;
+    [next[index], next[target]] = [next[target], next[index]];
+    session.setPriorities(next);
+  };
+
+  return (
+    <div className="sb-prio">
+      <div className="sb-row sb-wrap">
+        <label className="sb-row">Reserva de mana
+          <input key={policy.manaReserve} className="sb-input sb-number" type="number" min={0} max={100} step={1} defaultValue={Math.round(policy.manaReserve * 100)}
+            onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }}
+            onBlur={(e) => {
+              const mana = Math.min(100, Math.max(0, Math.round(Number(e.currentTarget.value))));
+              e.currentTarget.value = String(mana);
+              if (mana !== Math.round(policy.manaReserve * 100)) session.setCombatSettings({ ...policy, manaReserve: mana / 100 });
+            }} />%
+        </label>
+        <label className="sb-row">Priorizar alvo
+          <select className="sb-input sb-field" value={policy.targeting} onChange={(e) => session.setCombatSettings({ ...policy, targeting: e.target.value as CombatSettings['targeting'] })}>
+            <option value="nearest">Mais próximo</option>
+            <option value="weakest">Menor vida relativa</option>
+            <option value="boss">Chefe</option>
+          </select>
+        </label>
+        <button className="sb-chip" disabled={!learned.length || rules.length >= 100} onClick={() => session.setPriorities([...rules, { skill: learned[0].id, enabled: true, condition: { type: 'always' } }])}>Adicionar regra</button>
+      </div>
+      <p className="sb-muted sb-small sb-copy">A primeira regra disponível é usada. Sem regra válida, o personagem usa o ataque básico.</p>
+      {rules.map((rule, index) => {
+        const condition = rule.condition;
+        const count = condition.type === 'enemiesAtLeast';
+        return (
+          <div key={index} className={`sb-prio-row sb-prio-edit ${rule.enabled ? '' : 'off'}`}>
+            <label className="sb-toggle" title="Permitir no combate automático">
+              <input type="checkbox" checked={rule.enabled} aria-label={`Ativar regra ${index + 1}`} onChange={(e) => update(index, { enabled: e.target.checked })} />
+            </label>
+            <select className="sb-input sb-field" value={rule.skill} title={SKILLS[rule.skill]?.name} aria-label={`Habilidade da regra ${index + 1}`} onChange={(e) => update(index, { skill: e.target.value })}>
+              {!learned.some((skill) => skill.id === rule.skill) && <option value={rule.skill}>{SKILLS[rule.skill]?.name ?? rule.skill} (Nv {SKILLS[rule.skill]?.unlockLevel})</option>}
+              {learned.map((skill) => <option key={skill.id} value={skill.id}>{skill.name}{c.activeSkills && !c.activeSkills.includes(skill.id) ? ' (inativa)' : ''}</option>)}
+            </select>
+            <select className="sb-input sb-field" value={rule.context ?? 'all'} title={CONTEXT[rule.context ?? 'all']} aria-label={`Encontro da regra ${index + 1}`} onChange={(e) => update(index, { context: e.target.value as PriorityRule['context'] })}>
+              {(Object.keys(CONTEXT) as (keyof typeof CONTEXT)[]).map((context) => <option key={context} value={context}>{CONTEXT[context]}</option>)}
+            </select>
+            <select className="sb-input sb-field" value={condition.type} title={CONDITIONS[condition.type].label} aria-label={`Condição da regra ${index + 1}`} onChange={(e) => update(index, { condition: defaultCondition(e.target.value as PriorityCondition['type']) })}>
+              {(Object.keys(CONDITIONS) as PriorityCondition['type'][]).map((key) => <option key={key} value={key}>{CONDITIONS[key].label}</option>)}
+            </select>
+            {'value' in condition && (
+              <label className="sb-row">
+                <input key={`${condition.type}-${condition.value}`} className="sb-input sb-number" type="number" min={count ? 1 : 5} max={count ? 12 : 100} step={1}
+                  defaultValue={Math.round(condition.value * (count ? 1 : 100))} aria-label={`Limite da regra ${index + 1}`}
+                  onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }}
+                  onBlur={(e) => {
+                    const value = Math.min(count ? 12 : 100, Math.max(count ? 1 : 5, Math.round(Number(e.currentTarget.value))));
+                    e.currentTarget.value = String(value);
+                    const normalized = value / (count ? 1 : 100);
+                    if (normalized !== condition.value) update(index, { condition: { ...condition, value: normalized } });
+                  }} />
+                {!count && '%'}
+              </label>
+            )}
+            <button className="sb-chip" title="Subir prioridade" aria-label={`Subir regra ${index + 1}`} disabled={index === 0} onClick={() => move(index, -1)}>↑</button>
+            <button className="sb-chip" title="Descer prioridade" aria-label={`Descer regra ${index + 1}`} disabled={index === rules.length - 1} onClick={() => move(index, 1)}>↓</button>
+            <button className="sb-chip danger" title="Remover regra" aria-label={`Remover regra ${index + 1}`} onClick={() => session.setPriorities(rules.filter((_, i) => i !== index))}>×</button>
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 export function SkillsMenu({ session }: { session: GameSession }) {
@@ -22,95 +120,89 @@ export function SkillsMenu({ session }: { session: GameSession }) {
   const c = st.character;
   const cls = CLASSES[st.classId!];
   const [sel, setSel] = useState(cls.skills[0]);
-  const [tab, setTab] = useState<'tree' | 'prio'>('tree');
+  const [tab, setTab] = useState<'skills' | 'prio'>('skills');
   const def = SKILLS[sel];
   const prog = c.skills[sel];
-  const eff = effectiveSkill(def, prog);
+  const eff = effectiveSkill(def, prog, equippedSkillMods(c.equipment, sel));
+  const learned = cls.skills.filter((id) => c.skills[id]).map((id) => SKILLS[id]);
+  const active = configuredSkills(session);
+  const barIndex = active.indexOf(sel);
+  const inBar = barIndex >= 0 && barIndex < MAX_BAR_SKILLS;
+  const matchesWeapon = !def.weapons?.length || def.weapons.includes(heroWeapon(st));
 
-  const move = (i: number, d: number) => {
-    const r = [...c.priorities];
-    const j = i + d;
-    if (j < 0 || j >= r.length) return;
-    [r[i], r[j]] = [r[j], r[i]];
-    session.setPriorities(r);
+  const moveOnBar = (distance: number) => {
+    const target = barIndex + distance;
+    if (barIndex < 0 || target < 0 || target >= active.length) return;
+    [active[barIndex], active[target]] = [active[target], active[barIndex]];
+    session.setActiveSkills(active);
   };
-  const toggle = (i: number) => session.setPriorities(c.priorities.map((p, k) => (k === i ? { ...p, enabled: !p.enabled } : p)));
-  const tweak = (i: number, delta: number) =>
-    session.setPriorities(
-      c.priorities.map((p, k): PriorityRule => {
-        if (k !== i || !('value' in p.condition)) return p;
-        const cond = p.condition;
-        const step = cond.type === 'enemiesAtLeast' ? delta : delta * 0.05;
-        const v = Math.max(cond.type === 'enemiesAtLeast' ? 1 : 0.05, Math.min(cond.type === 'enemiesAtLeast' ? 6 : 0.95, +(cond.value + step).toFixed(2)));
-        return { ...p, condition: { ...cond, value: v } as PriorityCondition };
-      }),
-    );
 
   return (
     <div className="sb-skills">
       <div className="sb-tabs">
-        <button className={`sb-chip ${tab === 'tree' ? 'on' : ''}`} onClick={() => setTab('tree')}>Árvore</button>
-        <button className={`sb-chip ${tab === 'prio' ? 'on' : ''}`} onClick={() => setTab('prio')}>Prioridades</button>
+        <button className={`sb-chip ${tab === 'skills' ? 'on' : ''}`} onClick={() => setTab('skills')}>Habilidades</button>
+        <button className={`sb-chip ${tab === 'prio' ? 'on' : ''}`} onClick={() => setTab('prio')}>Combate automático</button>
         <span className="sb-spacer" />
-        <span className="sb-muted">Pontos de habilidade: {c.skillPoints}</span>
+        <span className="sb-muted">Pontos de habilidade {c.skillPoints}</span>
       </div>
-      {tab === 'tree' ? (
+      {tab === 'prio' ? <PriorityEditor session={session} learned={learned} /> : (
         <div className="sb-cols">
           <div className="sb-col sb-skill-list">
             {cls.skills.map((id) => {
-              const s = SKILLS[id];
-              const learned = !!c.skills[id];
+              const skill = SKILLS[id];
               return (
-                <button key={id} className={`sb-skill ${sel === id ? 'sel' : ''} ${learned ? '' : 'locked'}`} onClick={() => setSel(id)}>
-                  <span>{s.name}</span>
-                  <span className="sb-muted sb-small">{learned ? `${s.kind === 'heal' ? 'Cura' : s.kind === 'damage' ? 'Dano' : s.kind === 'buff' ? 'Bônus' : 'Defesa'}` : `Nível ${s.unlockLevel}`}</span>
+                <button key={id} className={`sb-skill ${sel === id ? 'sel' : ''} ${c.skills[id] ? '' : 'locked'}`} title={skill.description} onClick={() => setSel(id)}>
+                  <span>{skill.name}</span>
+                  <span className="sb-muted sb-small">{c.skills[id] ? KIND[skill.kind] : `Nv ${skill.unlockLevel}`}</span>
                 </button>
               );
             })}
           </div>
           <div className="sb-col sb-col-wide">
-            <div className="sb-strong">{def.name}</div>
-            <div className="sb-small">{def.description}</div>
-            <div className="sb-muted sb-small">
-              Potência {eff.power.toFixed(2)} · Recarga {eff.cooldown.toFixed(1)}s · Mana {Math.round(eff.mpCost)} {eff.aoe ? `· Área ${Math.round(eff.aoe)}` : ''} {eff.behaviors.length ? `· Efeitos: ${eff.behaviors.join(', ')}` : ''}
-            </div>
-            <div className="sb-uptree">
-              {def.upgrades.length === 0 && <div className="sb-muted sb-small">Árvore de aprimoramentos desta habilidade chega na Fase 3.</div>}
-              {def.upgrades.map((u) => {
-                const r = prog?.upgrades[u.id] ?? 0;
-                const ok = prog ? canUpgrade(def, prog, u.id, c.skillPoints).ok : false;
-                return (
-                  <button key={u.id} className={`sb-upnode ${r > 0 ? 'on' : ''} ${ok ? 'can' : ''}`} disabled={!ok} onClick={() => session.upgradeSkill(sel, u.id)} title={u.description}>
-                    <span>{u.name} {u.behavior ? '◆' : ''}</span>
-                    <span className="sb-small">{u.description}</span>
-                    <span className="sb-small sb-muted">{r}/{u.maxRank}{u.requires?.length ? ` · requer ${u.requires.map((q) => def.upgrades.find((x) => x.id === q)?.name).join(' + ')}` : ''}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <strong>{def.name}</strong>
+            <p className="sb-copy">{def.description}</p>
+            <p className="sb-muted sb-copy">
+              {KIND[def.kind]}{def.element ? ` · ${ELEMENT[def.element]}` : ''} · {TARGET[def.target]} · Potência {eff.power.toFixed(2)} · {eff.mpCost.toFixed(1)} MP · {eff.cooldown.toFixed(1)} s
+              {eff.range > 0 ? ` · Alcance ${Math.round(eff.range)}` : ''}{eff.aoe ? ` · Área ${Math.round(eff.aoe)}` : ''}
+            </p>
+            {def.effects?.length ? <p className="sb-copy">{def.effects.map((effect) => EFFECT[effect.kind]).join(' · ')}</p> : null}
+            <p className="sb-muted sb-copy">Nível {def.unlockLevel}{def.weapons?.length ? ` · Armas ${def.weapons.map((weapon) => WEAPON_NAME[weapon] ?? weapon).join(', ')}` : ''}{matchesWeapon ? '' : ' · Arma equipada incompatível'}</p>
+            {prog && <div className="sb-row sb-wrap">
+              <span className="sb-muted">Maestria Nv {masteryLevel(prog.masteryXp).level}</span>
+              <label className="sb-toggle" title="Permitir esta habilidade na barra e no combate automático">
+                <input type="checkbox" checked={barIndex >= 0} onChange={(e) => session.setActiveSkills(e.target.checked ? [...active, sel] : active.filter((id) => id !== sel))} /> Ativa em combate
+              </label>
+              {barIndex >= MAX_BAR_SKILLS && <button className="sb-chip" onClick={() => session.setActiveSkills([sel, ...active.filter((id) => id !== sel)])}>Colocar na barra</button>}
+              {inBar && <>
+                <span className="sb-muted">Barra {barIndex + 1}/{MAX_BAR_SKILLS}</span>
+                <button className="sb-chip" title="Mover habilidade para a esquerda" aria-label="Mover habilidade para a esquerda" disabled={barIndex <= 0} onClick={() => moveOnBar(-1)}>←</button>
+                <button className="sb-chip" title="Mover habilidade para a direita" aria-label="Mover habilidade para a direita" disabled={barIndex === active.length - 1} onClick={() => moveOnBar(1)}>→</button>
+              </>}
+            </div>}
+            {def.upgrades.length > 0 && (
+              <div className="sb-uptree">
+                {def.upgrades.map((u) => {
+                  const rank = prog?.upgrades[u.id] ?? 0;
+                  const check = prog ? canUpgrade(def, prog, u.id, c.skillPoints) : { ok: false, reason: 'Habilidade bloqueada' };
+                  return (
+                    <button key={u.id} className={`sb-upnode ${rank > 0 ? 'on' : ''} ${check.ok ? 'can' : ''}`} disabled={!check.ok} onClick={() => session.upgradeSkill(sel, u.id)} title={check.reason ?? u.description}>
+                      <strong>{u.name} {rank}/{u.maxRank}</strong>
+                      <span className="sb-small">{u.description}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
-        </div>
-      ) : (
-        <div className="sb-prio">
-          <div className="sb-muted sb-small">O combate é automático: a primeira regra válida (de cima para baixo) é usada. Ataque básico quando nenhuma se aplica.</div>
-          {c.priorities.map((p, i) => (
-            <div key={i} className={`sb-prio-row ${p.enabled ? '' : 'off'}`}>
-              <button className="sb-chip" onClick={() => toggle(i)}>{p.enabled ? '●' : '○'}</button>
-              <span className="sb-strong">{SKILLS[p.skill]?.name ?? p.skill}</span>
-              <span className="sb-small">quando {condText(p.condition)}</span>
-              <span className="sb-spacer" />
-              {'value' in p.condition && (
-                <>
-                  <button className="sb-chip" onClick={() => tweak(i, -1)}>−</button>
-                  <button className="sb-chip" onClick={() => tweak(i, 1)}>+</button>
-                </>
-              )}
-              <button className="sb-chip" onClick={() => move(i, -1)}>▲</button>
-              <button className="sb-chip" onClick={() => move(i, 1)}>▼</button>
-            </div>
-          ))}
         </div>
       )}
     </div>
   );
 }
+
+const WEAPON_NAME: Record<string, string> = {
+  sword_shield: 'espada e escudo', dual_swords: 'espadas duplas', longsword: 'espada longa', spear: 'lança', halberd: 'alabarda',
+  axe: 'machado', hammer: 'martelo', one_hand_sword: 'espada de uma mão', fire: 'foco de fogo', water_ice: 'foco de gelo',
+  earth: 'foco de terra', air_storm: 'foco de tempestade', arcane: 'foco arcano', shortbow: 'arco curto', longbow: 'arco longo',
+  crossbow: 'besta', mystic_bow: 'arco místico', holy_staff: 'cajado sagrado', censer: 'incensário', tome: 'tomo', nature_staff: 'cajado natural',
+};

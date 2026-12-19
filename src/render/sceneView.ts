@@ -23,6 +23,9 @@ export interface HitEntry {
   frame: () => string;
 }
 
+const HIT_SAMPLES = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const;
+const NO_HITS: readonly HitEntry[] = [];
+
 /** Gerador pseudoaleatório leve para variação visual (não afeta a simulação). */
 function vrng(seed: number) {
   let s = seed >>> 0;
@@ -46,6 +49,7 @@ export class SceneView {
   private steam: { a: Actor; t: number; x: number; y: number }[] = [];
   private particles: Particle[] = [];
   private emitAcc: number[] = [];
+  private particleCounts: number[] = [];
   private pool: Sprite[] = [];
   readonly hits: HitEntry[] = [];
   private rand = vrng(1234);
@@ -88,6 +92,7 @@ export class SceneView {
       this.hits.push({ sprite, frame });
     }
     this.emitAcc = scene.emitters.map(() => 0);
+    this.particleCounts = scene.emitters.map(() => 0);
     // pétalas iniciais já espalhadas, para a cena não "começar vazia"
     scene.emitters.forEach((e, i) => {
       if (e.type === 'petals') for (let k = 0; k < e.max / 2; k++) this.spawn(i, true);
@@ -109,12 +114,14 @@ export class SceneView {
     p.s.visible = false;
     this.fx.removeChild(p.s);
     this.pool.push(p.s);
+    this.particleCounts[p.emitter]--;
   }
 
   private spawn(i: number, scatter = false) {
     const e = this.scene.emitters[i];
-    const live = this.particles.filter((p) => p.emitter === i).length;
+    const live = this.particleCounts[i];
     if (live >= e.max * (this.reduced ? 0.4 : 1)) return;
+    this.particleCounts[i]++;
     const r = this.rand;
     if (e.type === 'petals') {
       const s = this.take('petal_0');
@@ -215,25 +222,30 @@ export class SceneView {
 
   private tmp = new Point();
   /** Teste de pixel em coordenadas do jogo (570x190). */
-  hitTest(x: number, y: number, extra: HitEntry[] = []): boolean {
-    const all = [...extra, ...this.hits];
-    for (const h of all) {
+  hitTest(x: number, y: number, extra: readonly HitEntry[] = NO_HITS): boolean {
+    this.tmp.set(x, y);
+    return this.hitEntries(extra) || this.hitEntries(this.hits);
+  }
+
+  private local = new Point();
+  private hitEntries(entries: readonly HitEntry[]): boolean {
+    for (const h of entries) {
       const s = h.sprite;
       if (!s.visible || s.alpha < 0.2 || !s.parent) continue;
       const f = h.frame();
       const fd = this.atlas.json.frames[f];
       if (!fd) continue;
-      this.tmp.set(x, y);
-      const local = s.toLocal(this.tmp);
+      const local = s.toLocal(this.tmp, undefined, this.local);
       const lx = local.x + fd.ax, ly = local.y + fd.ay;
       // tolerância de 1px (dilatação) para não exigir precisão absurda
-      for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]])
+      for (const [dx, dy] of HIT_SAMPLES)
         if (this.atlas.alphaAt(f, lx + dx, ly + dy) > 40) return true;
     }
     return false;
   }
 
   destroy() {
+    for (const sprite of this.pool) sprite.destroy();
     this.root.destroy({ children: true });
   }
 }

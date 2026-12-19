@@ -7,7 +7,7 @@ import talentsJson from './talents.json';
 import itemsJson from './items.json';
 import restScene from './scenes/rest_area.json';
 import chaos10 from './scenes/chaos_1_0.json';
-import type { ClassDef, ClassId, MonsterDef, SkillDef, StageDef, TalentNode, WorldDef, RarityId, SlotId, StatMod } from '../types';
+import type { AffixDef, ClassDef, ClassId, ItemBase, MonsterDef, SkillDef, StageDef, TalentNode, WorldDef, RarityId, SlotId } from '../types';
 
 export const CLASSES = classesJson as unknown as Record<ClassId, ClassDef>;
 export const SKILLS = skillsJson as unknown as Record<string, SkillDef>;
@@ -17,7 +17,8 @@ export const WORLDS = stagesJson.worlds as WorldDef[];
 export const TALENTS = talentsJson.nodes as unknown as TalentNode[];
 export const RARITIES = itemsJson.rarities as { id: RarityId; name: string; color: string; statMult: number }[];
 export const SLOTS = itemsJson.slots as { id: SlotId; name: string }[];
-export const ITEM_BASES = itemsJson.bases as { id: string; name: string; slot: SlotId; mods: StatMod[] }[];
+export const ITEM_BASES = itemsJson.bases as ItemBase[];
+export const AFFIXES = itemsJson.affixes as AffixDef[];
 export const DROP_TABLES = itemsJson.drops as Record<string, { base: string; chance: number }[]>;
 
 export interface SceneObject {

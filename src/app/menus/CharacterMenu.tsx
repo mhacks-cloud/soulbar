@@ -1,5 +1,5 @@
 import { CLASSES } from '@/game/data';
-import { heroStats } from '@/game/combat/factory';
+import { heroStats, heroWeapon } from '@/game/combat/factory';
 import { masteryLevel, soulLevel, xpToNext } from '@/game/progression/leveling';
 import type { GameSession } from '@/game/session';
 import type { AttributeKey } from '@/game/types';
@@ -22,7 +22,7 @@ export function CharacterMenu({ session }: { session: GameSession }) {
   const cls = CLASSES[st.classId];
   const s = heroStats(st);
   const prof = masteryLevel(c.classProficiency);
-  const weapon = cls.weapons[0];
+  const weapon = heroWeapon(st);
   const wm = masteryLevel(c.weaponMastery[weapon] ?? 0);
   return (
     <div className="sb-cols">
@@ -41,7 +41,7 @@ export function CharacterMenu({ session }: { session: GameSession }) {
           <div key={k} className="sb-row" title={name}>
             <span className="sb-k">{short}</span>
             <span className="sb-v">{c.attributes[k]}</span>
-            <button className="sb-plus" disabled={c.attrPoints <= 0} onClick={() => session.spendAttribute(k)}>
+            <button className="sb-plus" aria-label={`Aumentar ${name}`} disabled={c.attrPoints <= 0} onClick={() => session.spendAttribute(k)}>
               +
             </button>
           </div>
@@ -57,18 +57,33 @@ export function CharacterMenu({ session }: { session: GameSession }) {
         <div className="sb-grid2">
           <span>Vida</span><b>{Math.round(s.maxHp)}</b>
           <span>Mana</span><b>{Math.round(s.maxMp)}</b>
-          <span>Ataque</span><b>{s.atk.toFixed(1)}</b>
-          <span>Magia</span><b>{s.matk.toFixed(1)}</b>
-          <span>Armadura</span><b>{s.def.toFixed(1)}</b>
-          <span>Resistência</span><b>{s.res.toFixed(1)}</b>
+          <span>Dano físico</span><b>{s.atk.toFixed(1)}</b>
+          <span>Dano mágico</span><b>{s.matk.toFixed(1)}</b>
+          <span>Defesa física</span><b>{s.def.toFixed(1)}</b>
+          <span>Defesa mágica</span><b>{s.res.toFixed(1)}</b>
+          <span>Precisão</span><b>{pct(s.accuracy)}</b>
           <span>Crítico</span><b>{pct(s.crit)}</b>
           <span>Dano crítico</span><b>{pct(s.critDmg)}</b>
           <span>Esquiva</span><b>{pct(s.dodge)}</b>
           <span>Bloqueio</span><b>{pct(s.block)}</b>
-          <span>Velocidade</span><b>{pct(s.haste)}</b>
+          <span>Vel. de ataque</span><b>{pct(s.haste)}</b>
+          <span>Redução de recarga</span><b>{pct(s.cdr)}</b>
           <span>Regen. vida</span><b>{s.hpRegen.toFixed(1)}/s</b>
+          <span>Regen. mana</span><b>{s.mpRegen.toFixed(1)}/s</b>
         </div>
         <div className="sb-muted sb-small">Abates {st.stats.kills} · Chefes {st.stats.bossKills} · Quedas {st.stats.deaths}</div>
+      </div>
+      <div className="sb-col">
+        <div className="sb-section">Resistências elementais</div>
+        <div className="sb-grid2">
+          <span>Fogo</span><b>{pct(s.resFire)}</b>
+          <span>Gelo</span><b>{pct(s.resFrost)}</b>
+          <span>Terra</span><b>{pct(s.resEarth)}</b>
+          <span>Vento</span><b>{pct(s.resWind)}</b>
+          <span>Tempestade</span><b>{pct(s.resStorm)}</b>
+          <span>Arcano</span><b>{pct(s.resArcane)}</b>
+          <span>Sagrado</span><b>{pct(s.resHoly)}</b>
+        </div>
       </div>
     </div>
   );

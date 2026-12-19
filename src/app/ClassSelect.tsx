@@ -7,7 +7,7 @@ import { SpriteAnim } from './sprites';
 
 const ROW_LABEL = { front: 'Linha de frente', mid: 'Linha intermediária', back: 'Retaguarda' };
 
-export function ClassSelect({ session }: { session: GameSession }) {
+export function ClassSelect({ session, visible }: { session: GameSession; visible: boolean }) {
   const [sel, setSel] = useState<ClassId>('warrior');
   const [preview, setPreview] = useState('idle');
   const cls = CLASSES[sel];
@@ -20,7 +20,7 @@ export function ClassSelect({ session }: { session: GameSession }) {
         <div className="sb-class-cards">
           {CLASS_IDS.map((id) => (
             <button key={id} className={`sb-class-card ${sel === id ? 'sel' : ''}`} onClick={() => setSel(id)}>
-              <SpriteAnim anim={`hero_${id}_${sel === id ? preview : 'idle'}`} scale={1} box={64} />
+              <SpriteAnim anim={`hero_${id}_${sel === id ? preview : 'idle'}`} scale={1} box={64} playing={visible && (!session.state.settings.reducedEffects || sel === id)} />
               <span>{CLASSES[id].name}</span>
             </button>
           ))}

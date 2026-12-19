@@ -1,4 +1,4 @@
-# SOULBAR — Documento de Design (v0.0.1)
+# SOULBAR — Documento de Design (v0.0.2)
 
 ## Visão
 
@@ -9,7 +9,7 @@ Um RPG idle que mora na área de trabalho: uma faixa de pixel art de cerca de 15
 ## Áreas
 
 - **Área de Descanso**: santuário japonês com duas cerejeiras, torii, lanternas de pedra, fonte termal, flores e pétalas ao vento. Outros aventureiros (NPCs das demais classes) andam e descansam ali. No futuro será o ponto social do multiplayer.
-- **Mundo do Caos (1.0–1.9)**: dez estágios encadeados. Cada um tem ondas, uma meta de abates e um chefe. Na Fase 1 só o **1.0 — Entrada do Caos** está jogável (carniçais, lobos corrompidos, espectros e o chefe Cavaleiro Profano).
+- **Mundo do Caos (1.0–1.9)**: dez estágios encadeados. Cada um tem ondas, uma meta de abates e um chefe. O **1.0 — Entrada do Caos** é a etapa jogável da v0.0.2, com carniçais, lobos corrompidos, espectros, variantes de elite e o Cavaleiro Profano.
 - **Mundo 2 (2.0)**: aparece bloqueado; nova direção artística na Fase 4+.
 
 **Avanço automático**: ao derrotar o chefe, o personagem segue para o próximo estágio *disponível*. Se não houver, passa a coletar no atual. Nunca fica preso repetindo. Depois de 3 mortes seguidas, recua um estágio em modo coleta.
@@ -40,7 +40,7 @@ Um RPG idle que mora na área de trabalho: uma faixa de pixel art de cerca de 15
 - Lateral, em tempo real, automático. Heróis à esquerda, inimigos à direita.
 - **Fileiras**: frente, meio e trás, sem sobreposição; quem ataca à distância mantém distância.
 - **Prioridades configuráveis**: lista ordenada de regras do tipo "use *habilidade* quando *condição*" (sempre, vida própria abaixo de X, aliado abaixo de X, pelo menos N inimigos, alvo é chefe, chefe preparando golpe, alvo abaixo de X). Cada classe tem um padrão sensato.
-- **Builds salvas**: guardam as prioridades na Fase 1; equipamento e talentos ficam para a Fase 2.
+- **Builds salvas**: combinam equipamento, prioridades, habilidades ativas, configurações de combate e modo de caçada. A captura dos talentos registra a distribuição usada como referência.
 - **Status**: queimadura, sangramento, lentidão, atordoamento, escudo, guarda (com reflexo), esquiva, regeneração, aumento de ataque.
 
 ## Equipamentos (estrutura pronta, conteúdo mínimo)

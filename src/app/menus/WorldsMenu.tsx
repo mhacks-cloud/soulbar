@@ -1,6 +1,8 @@
 import { STAGES, WORLDS } from '@/game/data';
 import type { GameSession } from '@/game/session';
+import type { HuntMode } from '@/game/hunt/hunt';
 import { Icon } from '../sprites';
+import { HUNT_MODE_LABEL } from '../Hud';
 
 export function WorldsMenu({ session, onDone }: { session: GameSession; onDone: () => void }) {
   const w = session.state.world;
@@ -9,9 +11,10 @@ export function WorldsMenu({ session, onDone }: { session: GameSession; onDone: 
       <div className="sb-row">
         <span className="sb-strong">{WORLDS[0].name}</span>
         <span className="sb-spacer" />
-        <label className="sb-toggle">
-          <input type="checkbox" checked={session.state.settings.autoAdvance} onChange={(e) => session.setAutoAdvance(e.target.checked)} />
-          Avanço automático
+        <label className="sb-row">Após vencer o chefe
+          <select className="sb-input sb-field" value={session.hunt?.mode ?? session.state.character.huntMode ?? (session.state.settings.autoAdvance ? 'advance' : 'farm')} onChange={(e) => session.setHuntMode(e.target.value as HuntMode)}>
+            {(Object.keys(HUNT_MODE_LABEL) as HuntMode[]).map((mode) => <option key={mode} value={mode}>{HUNT_MODE_LABEL[mode]}</option>)}
+          </select>
         </label>
         {session.mode === 'hunt' && (
           <button className="sb-chip" onClick={() => { session.returnToRest(); onDone(); }}>Voltar ao descanso</button>
@@ -27,7 +30,7 @@ export function WorldsMenu({ session, onDone }: { session: GameSession; onDone: 
             <button
               key={id}
               className={`sb-stage-btn ${playable ? '' : 'locked'} ${current ? 'current' : ''} ${w.cleared.includes(id) ? 'cleared' : ''}`}
-              disabled={!playable}
+              disabled={!playable || current}
               onClick={() => { session.startHunt(id); onDone(); }}
               title={st.available ? `Nível recomendado ${st.level}` : 'Disponível na Fase 4'}
             >
@@ -35,11 +38,11 @@ export function WorldsMenu({ session, onDone }: { session: GameSession; onDone: 
               <span>{st.name}</span>
               {!playable && <Icon name="icon_lock" size={12} />}
               {w.cleared.includes(id) && <span className="sb-small">✓</span>}
+              {current && <span className="sb-small">Atual</span>}
             </button>
           );
         })}
       </div>
-      <div className="sb-muted sb-small">Ao concluir 1.9, o estágio 2.0 abre um novo mundo com outra direção artística.</div>
     </div>
   );
 }

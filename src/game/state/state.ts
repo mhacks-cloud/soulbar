@@ -1,9 +1,10 @@
 // Estado persistente do jogo + criação, migração e (de)serialização com checksum.
 import { CLASSES, SKILLS } from '../data';
-import type { Attributes, Build, ClassId, ItemInstance, PriorityRule, SlotId } from '../types';
+import { CLASS_IDS, type Attributes, type Build, type ClassId, type CombatSettings, type ItemInstance, type PriorityRule, type SlotId } from '../types';
+import type { HuntMode } from '../hunt/hunt';
 import type { SkillProgress } from '../progression/skills';
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 export interface Settings {
   /** Escala do jogo (multiplica 570x190 em px lógicos). */
@@ -42,6 +43,9 @@ export interface GameState {
     inventory: ItemInstance[];
     materials: Record<string, number>;
     priorities: PriorityRule[];
+    activeSkills?: string[];
+    combatSettings?: CombatSettings;
+    huntMode?: HuntMode;
     builds: Build[];
   };
   soul: { points: number; milestones: string[] };
@@ -68,7 +72,15 @@ export const DEFAULT_SETTINGS: Settings = {
   autoAdvance: true,
 };
 
-export function defaultPriorities(classId: ClassId): PriorityRule[] {
+export function normalizeCombatSettings(settings?: Partial<CombatSettings>): CombatSettings {
+  const reserve = settings?.manaReserve;
+  return {
+    manaReserve: typeof reserve === 'number' && Number.isFinite(reserve) ? Math.max(0, Math.min(1, reserve)) : 0,
+    targeting: settings?.targeting === 'weakest' || settings?.targeting === 'boss' ? settings.targeting : 'nearest',
+  };
+}
+
+function signaturePriorities(classId: ClassId): PriorityRule[] {
   switch (classId) {
     case 'warrior':
       return [
@@ -105,6 +117,27 @@ export function defaultPriorities(classId: ClassId): PriorityRule[] {
   }
 }
 
+export function defaultPriorities(classId: ClassId): PriorityRule[] {
+  const signature = signaturePriorities(classId);
+  const covered = new Set(signature.map((rule) => rule.skill));
+  const remaining = CLASSES[classId].skills
+    .map((id) => SKILLS[id])
+    .filter((skill) => !covered.has(skill.id))
+    .sort((a, b) => (b.priority ?? 0) - (a.priority ?? 0));
+  const custom = remaining.map((skill): PriorityRule => {
+    if (skill.kind === 'heal') return { skill: skill.id, condition: { type: 'allyHpBelow', value: 0.45 }, enabled: true };
+    if (skill.kind === 'defend') return { skill: skill.id, condition: { type: 'selfHpBelow', value: 0.35 }, enabled: true };
+    if (skill.id === 'h_purify') return { skill: skill.id, condition: { type: 'always' }, enabled: true };
+    if (skill.kind === 'buff') return { skill: skill.id, condition: { type: 'targetIsBoss' }, enabled: false };
+    if (skill.target === 'enemies') return {
+      skill: skill.id, condition: { type: 'enemiesAtLeast', value: Math.min(3, skill.maxTargets ?? 3) }, enabled: true,
+    };
+    return { skill: skill.id, condition: { type: 'always' }, enabled: true };
+  });
+  const fallback = signature.findIndex((rule) => rule.condition.type === 'always');
+  return [...signature.slice(0, fallback), ...custom, ...signature.slice(fallback)];
+}
+
 export function newGame(now = Date.now()): GameState {
   return {
     version: SAVE_VERSION,
@@ -118,6 +151,7 @@ export function newGame(now = Date.now()): GameState {
       attributes: { str: 0, dex: 0, int: 0, vit: 0, wis: 0 },
       talents: {}, skills: {}, weaponMastery: {}, classProficiency: 0,
       equipment: {}, inventory: [], materials: {}, priorities: [], builds: [],
+      combatSettings: normalizeCombatSettings(),
     },
     soul: { points: 0, milestones: [] },
     world: { location: 'rest', stage: '1.0', unlocked: ['1.0'], cleared: [], discovered: ['rest_area'] },
@@ -134,7 +168,16 @@ export function chooseClass(s: GameState, classId: ClassId): GameState {
   return {
     ...s,
     classId,
-    character: { ...s.character, skills, priorities: defaultPriorities(classId), talents: { root: 1 } },
+    character: {
+      ...s.character,
+      skills,
+      priorities: defaultPriorities(classId),
+      combatSettings: normalizeCombatSettings({
+        ...s.character.combatSettings,
+        targeting: classId === 'archer' ? 'weakest' : 'nearest',
+      }),
+      talents: { root: 1 },
+    },
   };
 }
 
@@ -157,15 +200,27 @@ export function serialize(s: GameState): string {
 
 export class SaveCorruptError extends Error {}
 
-export function deserialize(text: string): GameState {
+export function deserializeRecord(text: string): { state: GameState; version: number } {
   let env: { v: number; sum: string; body: string };
   try {
     env = JSON.parse(text);
+    if (!env || !Number.isInteger(env.v) || env.v < 0 || env.v > SAVE_VERSION
+      || typeof env.body !== 'string' || checksum(env.body) !== env.sum) {
+      throw new Error('Versão ou checksum inválido');
+    }
+    const raw = JSON.parse(env.body);
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)
+      || (raw.classId != null && !CLASS_IDS.includes(raw.classId))) {
+      throw new Error('Estado inválido');
+    }
+    return { state: migrate(raw), version: env.v };
   } catch {
-    throw new SaveCorruptError('JSON inválido');
+    throw new SaveCorruptError('Formato, versão ou checksum de save inválido');
   }
-  if (!env || typeof env.body !== 'string' || checksum(env.body) !== env.sum) throw new SaveCorruptError('checksum inválido');
-  return migrate(JSON.parse(env.body));
+}
+
+export function deserialize(text: string): GameState {
+  return deserializeRecord(text).state;
 }
 
 /** Migra saves antigos para o formato atual, preenchendo campos novos. */
@@ -174,13 +229,30 @@ export function migrate(raw: Partial<GameState> & { version?: number }): GameSta
   const s: GameState = {
     ...base,
     ...raw,
-    character: { ...base.character, ...(raw.character ?? {}) },
+    character: {
+      ...base.character,
+      ...raw.character,
+      attributes: { ...base.character.attributes, ...raw.character?.attributes },
+      skills: { ...raw.character?.skills },
+      combatSettings: normalizeCombatSettings(raw.character?.combatSettings),
+    },
     soul: { ...base.soul, ...(raw.soul ?? {}) },
     world: { ...base.world, ...(raw.world ?? {}) },
     stats: { ...base.stats, ...(raw.stats ?? {}) },
     settings: { ...DEFAULT_SETTINGS, ...(raw.settings ?? {}) },
     version: SAVE_VERSION,
   };
-  if (!s.world.unlocked.includes('1.0')) s.world.unlocked.push('1.0');
+  s.world.unlocked = Array.from(new Set(['1.0', ...s.world.unlocked]));
+  const c = s.character;
+  if (c.huntMode !== 'advance' && c.huntMode !== 'farm' && c.huntMode !== 'rest') {
+    c.huntMode = s.settings.autoAdvance ? 'advance' : 'farm';
+  }
+  s.settings.autoAdvance = c.huntMode === 'advance';
+  if (s.classId) {
+    for (const id of CLASSES[s.classId].skills) {
+      if (!c.skills[id] && SKILLS[id].unlockLevel <= c.level) c.skills[id] = { rank: 1, upgrades: {}, masteryXp: 0 };
+    }
+  }
+  if (c.activeSkills) c.activeSkills = [...new Set(c.activeSkills.filter((id) => s.classId === SKILLS[id]?.classId && !!c.skills[id]))];
   return s;
 }

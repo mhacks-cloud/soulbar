@@ -7,7 +7,7 @@ $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 $env:Path += ";$env:USERPROFILE\.cargo\bin"
 if (-not (Test-Path node_modules)) { npm install }
-if (-not (Test-Path public/assets/atlas.png)) { npm run assets }
+if (-not (Test-Path public/assets/atlas.png) -or -not (Test-Path public/assets/atlas.json)) { throw "Atlas aprovado ausente. Restaure public/assets/ do repositório." }
 if ($Web -or $Editor) {
   if ($Editor) { Write-Host "Abra http://localhost:1420/?editor" -ForegroundColor Cyan }
   npm run dev

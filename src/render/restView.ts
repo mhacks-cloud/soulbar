@@ -11,6 +11,7 @@ interface RestVisual { actor: Actor; shadow: Sprite; zTimer: number }
 export class RestView {
   readonly view: SceneView;
   private vis = new Map<string, RestVisual>();
+  private hits: HitEntry[] = [];
   private zs: { s: Sprite; t: number; x: number; y: number }[] = [];
 
   constructor(private atlas: Atlas, private sim: RestSim) {
@@ -27,6 +28,7 @@ export class RestView {
       const actor = new Actor(this.atlas, `hero_${cls}`, 'idle', Math.random() * 2);
       const shadow = new Sprite(this.atlas.tex('fx_shadow'));
       this.view.actors.addChild(shadow, actor.sprite);
+      this.hits.push({ sprite: actor.sprite, frame: () => actor.frame });
       v = { actor, shadow, zTimer: 1 + Math.random() * 2 };
       this.vis.set(id, v);
     }
@@ -68,12 +70,8 @@ export class RestView {
     this.view.update(dt);
   }
 
-  hitEntries(): HitEntry[] {
-    return [...this.vis.values()].map((v) => ({ sprite: v.actor.sprite, frame: () => v.actor.frame }));
-  }
-
   hitTest(x: number, y: number) {
-    return this.view.hitTest(x, y, this.hitEntries());
+    return this.view.hitTest(x, y, this.hits);
   }
 
   destroy() {

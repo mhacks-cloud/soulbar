@@ -18,13 +18,17 @@
 - [x] Editor de cenas com o limite 570×190
 - [x] Testes de infraestrutura, documentação e scripts
 
-## Fase 2 — Combate, progressão, habilidades e equipamentos
+## Fase 2 — v0.0.2 · Combate, progressão, habilidades e equipamentos (em revisão)
 
-- Combate completo, com elites
-- Habilidades restantes de cada classe
-- Equipamentos: geração de afixos, comparação e efeitos sobre atributos e habilidades
-- Builds salvando talentos e equipamento, além das prioridades
-- Melhorias técnicas conhecidas: reduzir o uso de CPU e trocar o texto pequeno por fonte bitmap
+- [x] Combate em tempo real com alcance, fileiras, efeitos elementais, elites e chefe com golpes próprios
+- [x] 39 habilidades para as quatro classes, com barra manual e regras automáticas por contexto
+- [x] Equipamentos com afixos, comparação, favoritos e bônus sobre atributos e habilidades
+- [x] Presets com equipamento, habilidades ativas, prioridades e referência à distribuição de talentos
+- [x] Avanço, coleta, retorno ao descanso e desbloqueio de etapas
+- [x] Migração de saves v0.0.1 com cópia independente e recuperação
+- [x] Redução de trabalho por quadro e ajustes de legibilidade na escala da janela
+- [ ] Aprovação do proprietário após revisão da v0.0.2
+- [ ] Fonte bitmap própria e ícones individuais adicionais, sujeitos à aprovação artística
 
 ## Fase 3 — Talentos, especializações, maestrias e aprimoramentos
 

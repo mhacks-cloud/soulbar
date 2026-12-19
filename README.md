@@ -1,4 +1,4 @@
-# SOULBAR — v0.0.1 (Fase 1)
+# SOULBAR — v0.0.2 (Fase 2)
 
 RPG idle para desktop que vive numa faixa transparente de pixel art sobre a área de trabalho do Windows, acima da barra de tarefas. O personagem descansa num santuário japonês, caça no Mundo do Caos e evolui enquanto você usa o computador normalmente.
 
@@ -14,7 +14,9 @@ RPG idle para desktop que vive numa faixa transparente de pixel art sobre a áre
 - **Seleção de classe** (permanente) com prévia das animações.
 - **Menus que expandem para cima**: Personagem, Inventário, Talentos (árvore com zoom e arraste), Habilidades (árvore de aprimoramentos e prioridades), Builds, Party (prévia), Mundos e Configurações.
 - **Combate lateral em tempo real** no estágio 1.0 "Entrada do Caos": ondas, chefe, números de dano, avanço automático ou modo coleta, e recuo automático após mortes seguidas.
-- **Save local em SQLite** com checksum e 10 backups. Se o save mais recente estiver corrompido, o jogo volta ao backup anterior.
+- **Combate configurável** com 39 habilidades de classe, barra manual, reserva de mana, seleção de alvos e regras para monstros comuns e chefes. Elites e o chefe usam os sprites existentes.
+- **Equipamentos e builds**: itens de sete raridades, afixos, comparações de atributos, favoritos protegidos e presets para alternar equipamento e regras de combate.
+- **Save local em SQLite** com checksum, 10 versões por slot e uma cópia independente do original na migração dos saves v0.0.1.
 - **Editor de cenas** (`?editor`) mostrando o limite 570×190.
 
 ## Requisitos
@@ -41,7 +43,7 @@ cd soulbar
 .\scripts\install.ps1
 ```
 
-O script confere os pré-requisitos e avisa o que falta, sem instalar nada no sistema. Depois baixa as dependências npm e gera o atlas de sprites.
+O script confere os pré-requisitos, baixa as dependências npm e valida a presença do atlas aprovado que acompanha o repositório.
 
 Se o PowerShell bloquear os scripts, libere só para a sessão atual:
 
@@ -81,7 +83,7 @@ Roda a checagem de tipos, o Vitest e o `cargo test`. Para testar também a passa
 Roda os testes e gera:
 
 - `src-tauri/target/release/soulbar.exe`
-- `src-tauri/target/release/bundle/nsis/SOULBAR_0.0.1_x64-setup.exe` (instalador, sem assinatura digital)
+- `src-tauri/target/release/bundle/nsis/SOULBAR_0.0.2_x64-setup.exe` (instalador, sem assinatura digital)
 
 ## Comandos npm
 
@@ -92,18 +94,19 @@ Roda os testes e gera:
 | `npm run typecheck` | Checagem de tipos |
 | `npm test` | Vitest |
 | `npm run test:rust` | Testes do lado Rust |
-| `npm run assets` | Regenera `public/assets/atlas.png` e `atlas.json` |
 | `npm run build` | Executável e instalador |
 
 ## Usando
 
 - **Arrastar** a janela: segure em qualquer parte desenhada do cenário (chão, árvores, personagens).
 - **Menus**: ícones no canto superior direito da faixa. Cada menu abre acima da faixa e fecha com o × ou clicando no mesmo ícone.
-- **Caçar**: Mundos → 1.0. **AUTO ▸** avança sozinho de estágio; **COLETA** repete o estágio atual. A casinha volta ao descanso.
+- **Caçar**: Mundos → 1.0. Escolha avançar, repetir a etapa para coletar recursos ou voltar ao descanso depois do chefe. A casinha permite parar a qualquer momento.
+- **Habilidades**: use a barra manual durante a caçada. No menu Habilidades, escolha as habilidades ativas, a reserva de mana e as regras automáticas. Configure cada regra com uma condição de vida, número de inimigos ou contexto de chefe.
+- **Equipar**: filtre o inventário, confira os atributos que mudam e equipe a peça escolhida. Use Favorito para impedir descarte, substituição e desequipagem acidentais. O menu Builds permite gravar e aplicar presets com as peças que você já possui.
 - **Bandeja**: um clique no ícone mostra a janela. O menu (botão direito) tem "Mostrar / Ocultar", "Reposicionar no canto", "Sempre no topo" e "Sair do SOULBAR".
 - **Save**: automático a cada 30 s, ao trocar de área e ao sair. Fica em `%APPDATA%\com.soulbar.desktop\soulbar.db`.
 
-## Capturas reais (Windows 10, 125% de DPI)
+## Capturas da v0.0.1 (Windows 10, 125% de DPI)
 
 `docs/screenshots/`:
 
@@ -140,6 +143,8 @@ docs/           arquitetura, relatório de testes, capturas
 - [docs/VISUAL_REQUIREMENTS.md](docs/VISUAL_REQUIREMENTS.md): requisitos visuais obrigatórios (transparência, 3:1, arte)
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): camadas, janela nativa e laço de jogo
 - [docs/TEST_REPORT.md](docs/TEST_REPORT.md): o que foi validado e o que está pendente
+- [docs/TEST_REPORT_PHASE2.md](docs/TEST_REPORT_PHASE2.md): evidências da v0.0.2
+- [CHANGELOG.md](CHANGELOG.md): mudanças por versão
 - [GAME_DESIGN.md](GAME_DESIGN.md) · [ROADMAP.md](ROADMAP.md) · [ASSET_LICENSES.md](ASSET_LICENSES.md)
 
 ## Licença

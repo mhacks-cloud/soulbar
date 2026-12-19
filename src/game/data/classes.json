@@ -9,7 +9,7 @@
     "perLevel": { "maxHp": 22, "maxMp": 3, "atk": 2.4, "def": 1.6, "res": 0.6 },
     "attributeScaling": { "str": { "atk": 1.2, "maxHp": 2 }, "vit": { "maxHp": 9, "def": 0.4 }, "dex": { "crit": 0.002, "accuracy": 0.002 }, "int": { "matk": 1 }, "wis": { "maxMp": 3, "mpRegen": 0.05 } },
     "basicAttack": { "range": 22, "cooldown": 1.1, "power": 1.0, "kind": "melee", "windup": 0.25 },
-    "skills": ["w_cleave", "w_guard", "w_warcry", "w_charge"],
+    "skills": ["w_cleave", "w_guard", "w_warcry", "w_charge", "w_heavy", "w_reprisal", "w_taunt", "w_stance", "w_spear", "w_crush"],
     "weapons": ["sword_shield", "dual_swords", "longsword", "spear", "halberd", "axe", "hammer", "one_hand_sword"],
     "specializations": [
       { "id": "knight", "name": "Cavaleiro", "focus": "Escudo, bloqueio e proteção" },
@@ -29,8 +29,8 @@
     "base": { "maxHp": 110, "maxMp": 120, "atk": 6, "matk": 20, "def": 5, "res": 12, "crit": 0.06, "critDmg": 1.6, "haste": 0, "accuracy": 0.97, "dodge": 0.04, "block": 0, "hpRegen": 0.6, "mpRegen": 2.2, "moveSpeed": 42 },
     "perLevel": { "maxHp": 12, "maxMp": 10, "matk": 2.8, "res": 1.2, "def": 0.6 },
     "attributeScaling": { "int": { "matk": 1.4, "maxMp": 4 }, "wis": { "mpRegen": 0.08, "res": 0.4 }, "vit": { "maxHp": 7 }, "dex": { "crit": 0.002 }, "str": { "atk": 0.6 } },
-    "basicAttack": { "range": 150, "cooldown": 1.4, "power": 0.9, "kind": "magic", "projectile": "fx_fireball", "windup": 0.35 },
-    "skills": ["m_fireball", "m_frostnova", "m_arcanebolt", "m_meteor"],
+    "basicAttack": { "range": 150, "cooldown": 1.4, "power": 0.9, "kind": "magic", "element": "fire", "projectile": "fx_fireball", "windup": 0.35 },
+    "skills": ["m_fireball", "m_frostnova", "m_arcanebolt", "m_meteor", "m_ice", "m_earth", "m_stoneguard", "m_wind", "m_storm", "m_manashield"],
     "weapons": ["fire", "water_ice", "earth", "air_storm", "arcane"],
     "specializations": [
       { "id": "pyromancer", "name": "Piromante", "focus": "Fogo e queimaduras" },
@@ -51,7 +51,7 @@
     "perLevel": { "maxHp": 14, "maxMp": 4, "atk": 2.6, "def": 0.9, "res": 0.7 },
     "attributeScaling": { "dex": { "atk": 1, "crit": 0.003, "haste": 0.002 }, "str": { "atk": 0.5 }, "vit": { "maxHp": 7.5 }, "int": { "matk": 1 }, "wis": { "maxMp": 3, "mpRegen": 0.05 } },
     "basicAttack": { "range": 130, "cooldown": 0.95, "power": 0.85, "kind": "projectile", "projectile": "fx_arrow", "windup": 0.3 },
-    "skills": ["a_multishot", "a_piercing", "a_evade", "a_rain"],
+    "skills": ["a_multishot", "a_piercing", "a_evade", "a_rain", "a_precision", "a_trap", "a_mark", "a_firearrow", "a_icearrow"],
     "weapons": ["shortbow", "longbow", "crossbow", "mystic_bow"],
     "specializations": [
       { "id": "marksman", "name": "Atirador", "focus": "Crítico e precisão" },
@@ -71,8 +71,8 @@
     "base": { "maxHp": 125, "maxMp": 110, "atk": 7, "matk": 16, "def": 7, "res": 14, "crit": 0.05, "critDmg": 1.5, "haste": 0, "accuracy": 0.97, "dodge": 0.04, "block": 0.04, "hpRegen": 1.4, "mpRegen": 2, "moveSpeed": 44 },
     "perLevel": { "maxHp": 15, "maxMp": 9, "matk": 2.3, "res": 1.4, "def": 0.8 },
     "attributeScaling": { "wis": { "matk": 1.1, "mpRegen": 0.08, "maxMp": 3 }, "int": { "matk": 0.8 }, "vit": { "maxHp": 8, "res": 0.3 }, "dex": { "crit": 0.002 }, "str": { "atk": 0.6 } },
-    "basicAttack": { "range": 120, "cooldown": 1.3, "power": 0.85, "kind": "magic", "projectile": "fx_holy", "windup": 0.3 },
-    "skills": ["h_heal", "h_smite", "h_barrier", "h_judgment"],
+    "basicAttack": { "range": 120, "cooldown": 1.3, "power": 0.85, "kind": "magic", "element": "holy", "projectile": "fx_holy", "windup": 0.3 },
+    "skills": ["h_heal", "h_smite", "h_barrier", "h_judgment", "h_groupheal", "h_renew", "h_purify", "h_bless", "h_bolt", "h_aegis"],
     "weapons": ["holy_staff", "censer", "tome", "nature_staff"],
     "specializations": [
       { "id": "priest", "name": "Sacerdote", "focus": "Curas poderosas" },

@@ -3,17 +3,17 @@
 // e os eventos emitidos.
 import { Rng } from '../core/rng';
 import { Emitter } from '../core/emitter';
-import type { BasicAttackDef, EffectiveSkill, PriorityRule, Row, Stats } from '../types';
+import { bounded } from '../progression/stats';
+import { elementalMultiplier, healAmount, rollDamage } from './formulas';
+import type { BasicAttackDef, CombatSettings, EffectiveSkill, Element, PriorityRule, Row, SkillEffect, Stats } from '../types';
 
 export type Side = 'hero' | 'enemy';
 export type ActState = 'idle' | 'move' | 'attack' | 'cast' | 'defend' | 'hurt' | 'dead';
-export type BuffKind = 'atkUp' | 'guard' | 'slow' | 'burn' | 'bleed' | 'regen' | 'evade' | 'stun' | 'shield';
+export type BuffKind = 'atkUp' | 'guard' | 'slow' | 'burn' | 'bleed' | 'regen' | 'evade' | 'stun' | 'freeze' | 'shield' | 'mark' | 'taunt';
 
-export interface Buff { kind: BuffKind; t: number; value: number; src?: number; extra?: number }
+export interface Buff { kind: BuffKind; t: number; value: number; src?: number; extra?: number; damageSinceReport?: number }
 
-export interface Action {
-  kind: 'basic' | 'skill';
-  skill?: EffectiveSkill;
+interface ActionTiming {
   targets: number[];
   hitAt: number;
   endAt: number;
@@ -21,6 +21,11 @@ export interface Action {
   anim: 'attack' | 'cast' | 'defend';
   heavy?: boolean;
 }
+
+export type Action = ActionTiming & (
+  | { kind: 'basic'; basic: BasicAttackDef; skill?: undefined }
+  | { kind: 'skill'; skill: EffectiveSkill; basic?: undefined }
+);
 
 export interface Combatant {
   id: number;
@@ -46,6 +51,7 @@ export interface Combatant {
   skills: EffectiveSkill[];
   cds: Record<string, number>;
   priorities: PriorityRule[];
+  combatSettings?: CombatSettings;
   state: ActState;
   stateT: number;
   action: Action | null;
@@ -53,6 +59,7 @@ export interface Combatant {
   facing: 1 | -1;
   isBoss: boolean;
   isElite: boolean;
+  eliteName?: string;
   deadT: number;
   removed: boolean;
   attackCount: number;
@@ -77,7 +84,16 @@ interface HitPayload {
   scaling: 'atk' | 'matk' | 'def';
   aoe: number;
   skill?: EffectiveSkill;
-  heal?: boolean;
+  element?: Element;
+  range?: number;
+}
+
+interface Trap {
+  from: number;
+  x: number;
+  radius: number;
+  expires: number;
+  payload: HitPayload;
 }
 
 export type CombatEvent =
@@ -101,6 +117,12 @@ export interface CombatOptions {
 }
 
 export const GROUND_SPACING = 3;
+const ROW_RANK: Record<Row, number> = { front: 0, mid: 1, back: 2 };
+const DEBUFFS: readonly BuffKind[] = ['burn', 'bleed', 'slow', 'freeze', 'stun', 'mark', 'taunt'];
+
+function present(u: Combatant): boolean {
+  return u.state !== 'dead' && !u.removed;
+}
 
 export class CombatSim {
   readonly rng: Rng;
@@ -109,6 +131,10 @@ export class CombatSim {
   projectiles: Projectile[] = [];
   time = 0;
   private nextId = 1;
+  private readonly byId = new Map<number, Combatant>();
+  private readonly traps: Trap[] = [];
+  private readonly sortedHeroes: Combatant[] = [];
+  private readonly sortedEnemies: Combatant[] = [];
   readonly minX: number;
   readonly maxX: number;
   readonly heroMaxX: number;
@@ -136,15 +162,16 @@ export class CombatSim {
       basicCd: u.basicCd ?? 0.3,
     };
     this.units.push(c);
+    this.byId.set(c.id, c);
     this.events.emit({ type: 'spawn', id: c.id });
     return c;
   }
 
   get(id: number) {
-    return this.units.find((u) => u.id === id);
+    return this.byId.get(id);
   }
   alive(side?: Side) {
-    return this.units.filter((u) => u.state !== 'dead' && !u.removed && (!side || u.side === side));
+    return this.units.filter((u) => present(u) && (!side || u.side === side));
   }
 
   // ------------------------------------------------------------ passo
@@ -164,26 +191,42 @@ export class CombatSim {
       this.tickUnit(u, dt);
     }
     this.tickProjectiles(dt);
-    for (const u of this.units) if (!u.removed && u.state !== 'dead') this.think(u, dt);
+    this.tickTraps();
+    for (const u of this.units) if (present(u)) this.think(u, dt);
     this.separate();
-    this.units = this.units.filter((u) => !u.removed || u.side === 'hero');
+    let kept = 0;
+    for (const u of this.units) {
+      if (u.removed && u.side === 'enemy') this.byId.delete(u.id);
+      else this.units[kept++] = u;
+    }
+    this.units.length = kept;
   }
 
   private tickUnit(u: Combatant, dt: number) {
     const haste = 1 + u.stats.haste;
     u.basicCd = Math.max(0, u.basicCd - dt * haste);
-    for (const k of Object.keys(u.cds)) u.cds[k] = Math.max(0, u.cds[k] - dt);
-    u.hp = Math.min(u.stats.maxHp, u.hp + u.stats.hpRegen * dt);
-    u.mp = Math.min(u.stats.maxMp, u.mp + u.stats.mpRegen * dt);
+    for (const k in u.cds) if (u.cds[k] > 0) u.cds[k] = Math.max(0, u.cds[k] - dt);
+    const recovery = u.side === 'hero' && !this.hasEnemies() ? 2 : 1;
+    u.hp = Math.min(u.stats.maxHp, u.hp + u.stats.hpRegen * dt * recovery);
+    u.mp = Math.min(u.stats.maxMp, u.mp + u.stats.mpRegen * dt * recovery);
+    let kept = 0;
     for (const b of u.buffs) {
+      const appliedFor = Math.min(dt, b.t);
       b.t -= dt;
       if (b.kind === 'burn' || b.kind === 'bleed') {
-        const dmg = b.value * dt;
-        this.applyRaw(u, dmg, b.src ?? 0, true);
+        const applied = this.applyRaw(u, b.value * appliedFor, b.src ?? 0);
+        b.damageSinceReport = (b.damageSinceReport ?? 0) + applied;
+        const elapsed = Math.floor(this.time * 2) !== Math.floor((this.time - dt) * 2);
+        if ((elapsed || b.t <= 0 || !present(u)) && b.damageSinceReport >= 1) {
+          this.events.emit({ type: 'damage', id: u.id, src: b.src ?? 0, amount: Math.round(b.damageSinceReport), crit: false, dodged: false, blocked: false, dot: true });
+          b.damageSinceReport = 0;
+        }
+        if (!present(u)) return;
       }
-      if (b.kind === 'regen') this.heal(u, b.value * dt, true);
+      if (b.kind === 'regen') this.heal(u, b.value * appliedFor, true);
+      if (b.t > 0 && !(b.kind === 'shield' && b.value <= 0)) u.buffs[kept++] = b;
     }
-    u.buffs = u.buffs.filter((b) => b.t > 0 && !(b.kind === 'shield' && b.value <= 0));
+    u.buffs.length = kept;
     if (u.state === 'hurt' && u.stateT > 0.25) this.setState(u, 'idle');
     // ação em andamento
     const a = u.action;
@@ -192,6 +235,7 @@ export class CombatSim {
       if (!a.hit && t >= a.hitAt) {
         a.hit = true;
         this.resolveAction(u, a);
+        if (!present(u)) return;
       }
       if (t >= a.endAt) {
         u.action = null;
@@ -208,7 +252,13 @@ export class CombatSim {
   }
 
   private hasBuff(u: Combatant, k: BuffKind) {
-    return u.buffs.find((b) => b.kind === k);
+    for (const buff of u.buffs) if (buff.kind === k) return buff;
+    return undefined;
+  }
+
+  hasEnemies() {
+    for (const unit of this.units) if (unit.side === 'enemy' && present(unit)) return true;
+    return false;
   }
 
   // ------------------------------------------------------------ IA
@@ -216,74 +266,141 @@ export class CombatSim {
   private enemiesOf(u: Combatant) {
     return this.alive(u.side === 'hero' ? 'enemy' : 'hero');
   }
-  private alliesOf(u: Combatant) {
-    return this.alive(u.side);
-  }
+
   private dist(a: Combatant, b: Combatant) {
     return Math.max(0, Math.abs(a.x - b.x) - (a.width + b.width) / 2);
   }
 
-  private nearestEnemy(u: Combatant) {
-    let best: Combatant | undefined, bd = Infinity;
-    for (const e of this.enemiesOf(u)) {
-      const d = this.dist(u, e);
-      if (d < bd) { bd = d; best = e; }
+  private pickTarget(u: Combatant, range: number, rule?: PriorityRule, tracking = false) {
+    const taunted = this.get(this.hasBuff(u, 'taunt')?.src ?? 0);
+    if (taunted && present(taunted)) return this.dist(u, taunted) <= range ? taunted : undefined;
+    const targeting = tracking ? 'nearest' : u.combatSettings?.targeting ?? (u.classId === 'archer' ? 'weakest' : 'nearest');
+    let best: Combatant | undefined;
+    let bestScore = Infinity;
+    let bestDistance = Infinity;
+    for (const e of this.units) {
+      if (e.side === u.side || !present(e)) continue;
+      if ((rule?.context === 'boss' || rule?.condition.type === 'targetIsBoss') && !e.isBoss) continue;
+      if ((rule?.context === 'normal' || rule?.condition.type === 'targetIsNormal') && e.isBoss) continue;
+      const dist = this.dist(u, e);
+      if (dist > range) continue;
+      const hp = e.hp / e.stats.maxHp;
+      if (rule?.condition.type === 'targetHpBelow' && hp >= rule.condition.value) continue;
+      const score = targeting === 'boss' ? Number(!e.isBoss) : targeting === 'weakest' ? hp : 0;
+      if (score < bestScore || (score === bestScore && dist < bestDistance)) {
+        best = e;
+        bestScore = score;
+        bestDistance = dist;
+      }
     }
     return best;
   }
 
-  /** Alvo preferido: inimigo enfraquecido ao alcance, senão o mais próximo. */
-  private pickTarget(u: Combatant, range: number) {
-    const inRange = this.enemiesOf(u).filter((e) => this.dist(u, e) <= range);
-    if (!inRange.length) return undefined;
-    const weak = inRange.filter((e) => e.hp / e.stats.maxHp < 0.3);
-    const pool = weak.length ? weak : inRange;
-    return pool.reduce((a, b) => (this.dist(u, a) <= this.dist(u, b) ? a : b));
+  private skillTargets(u: Combatant, sk: EffectiveSkill, rule?: PriorityRule): Combatant[] {
+    if (sk.target === 'self') return [u];
+    if (sk.target === 'ally' || sk.target === 'allies') {
+      const team = this.alive(u.side).filter((a) => this.dist(a, u) <= sk.range);
+      if (sk.target === 'allies') return team;
+      team.sort((a, b) => a.hp / a.stats.maxHp - b.hp / b.stats.maxHp);
+      return team.slice(0, 1);
+    }
+    const target = this.pickTarget(u, sk.range, rule);
+    if (!target) return [];
+    if (sk.target === 'enemy' || !sk.maxTargets) return [target];
+    const additional = this.enemiesOf(u)
+      .filter((e) => e !== target && this.dist(u, e) <= sk.range)
+      .sort((a, b) => this.dist(u, a) - this.dist(u, b));
+    return [target, ...additional.slice(0, sk.maxTargets - 1)];
   }
 
-  private conditionOk(u: Combatant, rule: PriorityRule, target?: Combatant): boolean {
+  private conditionOk(u: Combatant, rule: PriorityRule, sk: EffectiveSkill, targets: Combatant[]) {
     const c = rule.condition;
+    const offensive = sk.target === 'enemy' || sk.target === 'enemies';
+    if (!offensive && rule.context && rule.context !== 'all' && !this.pickTarget(u, Infinity, rule)) return false;
     switch (c.type) {
       case 'always': return true;
       case 'selfHpBelow': return u.hp / u.stats.maxHp < c.value;
-      case 'allyHpBelow': return this.alliesOf(u).some((a) => a.hp / a.stats.maxHp < c.value);
-      case 'enemiesAtLeast': return this.enemiesOf(u).filter((e) => this.dist(u, e) <= 200).length >= c.value;
-      case 'targetIsBoss': return !!target?.isBoss;
-      case 'targetHpBelow': return !!target && target.hp / target.stats.maxHp < c.value;
-      case 'bossCasting': return this.enemiesOf(u).some((e) => e.isBoss && e.action?.heavy && !e.action.hit);
+      case 'allyHpBelow': return targets.some((a) => a.side === u.side && a.hp / a.stats.maxHp < c.value);
+      case 'enemiesAtLeast': {
+        if (!offensive) return this.enemiesOf(u).filter((e) => this.dist(u, e) <= (sk.range || 130)).length >= c.value;
+        if (!sk.aoe) return targets.length >= c.value;
+        return this.areaVictims(u, targets[0], sk.aoe, sk.anim === 'attack' && !sk.projectile && sk.range < 55 ? sk.range : undefined).length >= c.value;
+      }
+      case 'targetIsBoss':
+      case 'targetIsNormal':
+      case 'targetHpBelow': return offensive ? targets.length > 0 : !!this.pickTarget(u, Infinity, rule);
+      case 'bossCasting': return this.units.some((e) => e.side !== u.side && present(e) && e.isBoss && e.action?.heavy && !e.action.hit);
     }
+  }
+
+  private skillReady(u: Combatant, sk: EffectiveSkill, reserve = 0): boolean {
+    return (u.cds[sk.id] ?? 0) <= 1e-9 && u.mp - sk.mpCost + 1e-9 >= reserve;
+  }
+
+  private manualAction(u: Combatant, id: string) {
+    if (u.side !== 'hero' || this.get(u.id) !== u || !this.canAct(u)) return undefined;
+    const sk = u.skills.find((candidate) => candidate.id === id);
+    if (!sk || !this.skillReady(u, sk)) return undefined;
+    const targets = this.skillTargets(u, sk);
+    return targets.length ? { sk, targets } : undefined;
+  }
+
+  canUseSkill(u: Combatant, skillId: string): boolean {
+    return !!this.manualAction(u, skillId);
+  }
+
+  useSkill(u: Combatant, skillId: string): boolean {
+    const command = this.manualAction(u, skillId);
+    if (!command) return false;
+    this.beginSkill(u, command.sk, command.targets);
+    return true;
+  }
+
+  private canAct(u: Combatant) {
+    return present(u) && !u.action && u.state !== 'hurt' && !this.hasBuff(u, 'stun') && !this.hasBuff(u, 'freeze');
+  }
+
+  private usefulSkill(sk: EffectiveSkill, targets: Combatant[]) {
+    if (sk.kind === 'heal' && !targets.some((a) => a.hp < a.stats.maxHp * 0.95)) return false;
+    if (sk.effects?.some((effect) => effect.kind === 'purify'))
+      return targets.some((a) => a.buffs.some((b) => DEBUFFS.includes(b.kind)));
+    return true;
   }
 
   private think(u: Combatant, dt: number) {
-    if (u.action || u.state === 'hurt') return;
-    if (this.hasBuff(u, 'stun')) return;
+    if (!this.canAct(u)) return;
+    const nearby = this.pickTarget(u, Infinity, undefined, true);
 
-    if (u.side === 'hero') {
-      // 1) regras de prioridade configuradas pelo jogador
+    if (u.side === 'hero' && nearby) {
+      const reserve = bounded(u.combatSettings?.manaReserve ?? 0, 0, 1) * u.stats.maxMp;
       for (const rule of u.priorities) {
         if (!rule.enabled) continue;
         const sk = u.skills.find((s) => s.id === rule.skill);
-        if (!sk || (u.cds[sk.id] ?? 0) > 0 || u.mp < sk.mpCost) continue;
-        const target = sk.target === 'enemy' || sk.target === 'enemies' ? this.pickTarget(u, sk.range) : undefined;
-        if ((sk.target === 'enemy' || sk.target === 'enemies') && !target) continue;
-        if (!this.conditionOk(u, rule, target)) continue;
-        if (sk.target === 'ally' && !this.alliesOf(u).some((a) => a.hp < a.stats.maxHp * 0.95)) continue;
-        this.beginSkill(u, sk, target);
+        if (!sk || !this.skillReady(u, sk, reserve)) continue;
+        const targets = this.skillTargets(u, sk, rule);
+        if (!targets.length || !this.conditionOk(u, rule, sk, targets) || !this.usefulSkill(sk, targets)) continue;
+        this.beginSkill(u, sk, targets);
+        return;
+      }
+    } else if (nearby) {
+      for (const sk of u.skills) {
+        if (!this.skillReady(u, sk) || (sk.kind === 'defend' && u.hp > u.stats.maxHp * 0.72)) continue;
+        const targets = this.skillTargets(u, sk);
+        if (!targets.length) continue;
+        this.beginSkill(u, sk, targets);
         return;
       }
     }
-    // 2) ataque básico
+
     const target = this.pickTarget(u, u.basic.range);
-    if (target && u.basicCd <= 0) {
+    if (target && u.basicCd <= 1e-9) {
       this.beginBasic(u, target);
       return;
     }
-    // 3) movimento / posicionamento
-    this.move(u, dt, target);
+    this.move(u, dt, nearby, target);
   }
 
-  private move(u: Combatant, dt: number, targetInRange?: Combatant) {
-    const enemy = this.nearestEnemy(u);
+  private move(u: Combatant, dt: number, enemy?: Combatant, targetInRange?: Combatant) {
     let desired = u.x;
     if (!enemy) {
       desired = u.homeX;
@@ -291,7 +408,7 @@ export class CombatSim {
       const d = this.dist(u, enemy);
       const range = u.basic.range;
       if (targetInRange) desired = u.x;
-      else desired = enemy.x - (u.width + enemy.width) / 2 - range * 0.8;
+      else desired = enemy.x + Math.sign(u.x - enemy.x || -1) * ((u.width + enemy.width) / 2 + range * 0.8);
       // recuar quando um inimigo encosta em quem é de longo alcance
       if (u.row !== 'front' && d < Math.min(30, range * 0.3)) desired = u.x - 40;
       // limite de avanço: só vale enquanto nenhum inimigo está engajado
@@ -323,8 +440,13 @@ export class CombatSim {
    * partir do mais próximo. Depois garante a frente de batalha entre os lados.
    */
   private separate() {
-    const heroes = this.alive('hero').sort((a, b) => b.x - a.x);
-    const foes = this.alive('enemy').sort((a, b) => a.x - b.x);
+    const heroes = this.sortedHeroes;
+    const foes = this.sortedEnemies;
+    heroes.length = 0;
+    foes.length = 0;
+    for (const u of this.units) if (present(u)) (u.side === 'hero' ? heroes : foes).push(u);
+    heroes.sort((a, b) => ROW_RANK[a.row] - ROW_RANK[b.row] || b.x - a.x);
+    foes.sort((a, b) => a.x - b.x);
     const sweepFoes = () => {
       for (let i = 1; i < foes.length; i++) {
         const a = foes[i - 1], b = foes[i];
@@ -337,6 +459,11 @@ export class CombatSim {
       const min = (a.width + b.width) / 2 + GROUND_SPACING;
       if (a.x - b.x < min) b.x = a.x - min;
     }
+    const rear = heroes.at(-1);
+    if (rear && rear.x < this.minX) {
+      const offset = this.minX - rear.x;
+      for (const u of heroes) u.x += offset;
+    }
     sweepFoes();
     if (heroes.length && foes.length) {
       const hMax = heroes[0], eMin = foes[0];
@@ -346,95 +473,152 @@ export class CombatSim {
         sweepFoes();
       }
     }
-    for (const u of heroes) u.x = Math.max(this.minX, u.x);
   }
 
   // ------------------------------------------------------------ ações
 
   private beginBasic(u: Combatant, target: Combatant) {
+    const basic = u.basic;
     u.attackCount++;
-    const heavy = u.isBoss && u.attackCount % 3 === 0;
-    const wind = u.basic.windup * (heavy ? 2.2 : 1);
-    const anim = u.basic.kind === 'magic' ? 'cast' : 'attack';
-    u.action = { kind: 'basic', targets: [target.id], hitAt: wind, endAt: wind + 0.3, hit: false, anim, heavy };
-    u.basicCd = u.basic.cooldown * (heavy ? 1.5 : 1);
+    const heavy = u.isBoss && !u.skills.some((sk) => sk.heavy) && u.attackCount % 3 === 0;
+    const wind = basic.windup * (heavy ? 2.2 : 1);
+    const anim = basic.kind === 'magic' ? 'cast' : 'attack';
+    u.action = { kind: 'basic', basic, targets: [target.id], hitAt: wind, endAt: wind + 0.3, hit: false, anim, heavy };
+    u.basicCd = basic.cooldown * (heavy ? 1.5 : 1);
     u.facing = target.x > u.x ? 1 : -1;
     this.setState(u, anim === 'cast' ? 'cast' : 'attack');
+    u.stateT = 0;
     this.events.emit({ type: 'action', id: u.id, anim, heavy });
   }
 
-  private beginSkill(u: Combatant, sk: EffectiveSkill, target?: Combatant) {
-    u.mp -= sk.mpCost;
-    u.cds[sk.id] = sk.cooldown * (1 - u.stats.cdr);
-    const targets: number[] = [];
-    if (sk.target === 'self') targets.push(u.id);
-    else if (sk.target === 'ally') {
-      const ally = this.alliesOf(u).reduce((a, b) => (a.hp / a.stats.maxHp <= b.hp / b.stats.maxHp ? a : b));
-      targets.push(ally.id);
-    } else if (target) {
-      if (sk.target === 'enemies' && sk.maxTargets) {
-        const list = this.enemiesOf(u).filter((e) => this.dist(u, e) <= sk.range).sort((a, b) => this.dist(u, a) - this.dist(u, b));
-        targets.push(...list.slice(0, sk.maxTargets).map((e) => e.id));
-      } else targets.push(target.id);
-    }
-    const hitAt = sk.anim === 'defend' ? 0.1 : sk.anim === 'cast' ? 0.45 : 0.25;
-    u.action = { kind: 'skill', skill: sk, targets, hitAt, endAt: hitAt + 0.35, hit: false, anim: sk.anim };
-    if (target) u.facing = target.x > u.x ? 1 : -1;
-    this.setState(u, sk.anim === 'defend' ? 'defend' : sk.anim === 'cast' ? 'cast' : 'attack');
-    this.events.emit({ type: 'action', id: u.id, anim: sk.anim, skill: sk.id, skillName: sk.name });
+  private beginSkill(u: Combatant, sk: EffectiveSkill, targets: Combatant[]) {
+    u.mp = Math.max(0, u.mp - sk.mpCost);
+    u.cds[sk.id] = Math.max(0.25, sk.cooldown * (1 - u.stats.cdr));
+    const hitAt = sk.windup ?? (sk.anim === 'defend' ? 0.1 : sk.anim === 'cast' ? 0.45 : 0.25);
+    u.action = { kind: 'skill', skill: sk, targets: targets.map((target) => target.id), hitAt, endAt: hitAt + 0.35, hit: false, anim: sk.anim, heavy: sk.heavy };
+    this.face(u, targets[0]);
+    this.setState(u, sk.anim);
+    u.stateT = 0;
+    this.events.emit({ type: 'action', id: u.id, anim: sk.anim, skill: sk.id, skillName: sk.name, heavy: sk.heavy });
+  }
+
+  private face(u: Combatant, t: Combatant) {
+    if (t.x !== u.x) u.facing = t.x > u.x ? 1 : -1;
   }
 
   private resolveAction(u: Combatant, a: Action) {
+    const first = this.get(a.targets[0]);
+    if (a.kind === 'basic') {
+      const basic = a.basic;
+      if (!first || !present(first) || this.dist(u, first) > basic.range) return;
+      this.face(u, first);
+      const payload: HitPayload = {
+        power: basic.power * (a.heavy ? 1.8 : 1), scaling: basic.kind === 'magic' ? 'matk' : 'atk',
+        aoe: a.heavy ? 40 : basic.aoe ?? 0, element: basic.element,
+        range: basic.projectile ? undefined : basic.range,
+      };
+      if (basic.projectile) this.spawnProjectile(u, first, basic.projectile, payload);
+      else this.hit(u, first, payload);
+      return;
+    }
+
     const sk = a.skill;
-    if (!sk) {
-      const t = this.get(a.targets[0]);
-      if (!t || t.state === 'dead') return;
-      const payload: HitPayload = { power: u.basic.power * (a.heavy ? 1.8 : 1), scaling: u.basic.kind === 'magic' ? 'matk' : 'atk', aoe: a.heavy ? 40 : u.basic.aoe ?? 0 };
-      if (u.basic.projectile) this.spawnProjectile(u, t, u.basic.projectile, payload);
-      else this.hit(u, t, payload);
-      return;
-    }
-    if (sk.kind === 'buff') {
-      u.buffs.push({ kind: 'atkUp', t: sk.duration ?? 5, value: sk.power });
-      this.events.emit({ type: 'buff', id: u.id, kind: 'atkUp' });
-      return;
-    }
-    if (sk.kind === 'defend') {
-      if (sk.scaling === 'matk') {
-        const amount = u.stats.matk * sk.power * 3;
-        u.buffs.push({ kind: 'shield', t: sk.duration ?? 5, value: amount });
-        this.events.emit({ type: 'buff', id: u.id, kind: 'shield' });
-      } else if (u.classId === 'archer') {
-        u.x = Math.max(this.minX, u.x - 40);
-        u.buffs.push({ kind: 'evade', t: sk.duration ?? 2, value: sk.power });
-        this.events.emit({ type: 'buff', id: u.id, kind: 'evade' });
-      } else {
-        u.buffs.push({ kind: 'guard', t: sk.duration ?? 3, value: sk.power, extra: sk.reflect });
-        this.events.emit({ type: 'buff', id: u.id, kind: 'guard' });
-      }
-      return;
-    }
-    if (sk.kind === 'heal') {
-      const t = this.get(a.targets[0]);
-      if (!t || t.state === 'dead') return;
-      this.heal(t, u.stats.matk * sk.power);
-      if (sk.behaviors.includes('regen') && sk.dot > 0) t.buffs.push({ kind: 'regen', t: 4, value: (u.stats.matk * sk.dot) / 2 });
-      return;
-    }
-    // dano
-    const payload: HitPayload = { power: sk.power, scaling: sk.scaling, aoe: sk.aoe ?? 0, skill: sk };
-    if (sk.id === 'w_charge') {
-      const t = this.get(a.targets[0]);
-      if (t) {
-        u.x = Math.min(this.heroMaxX + 40, t.x - (u.width + t.width) / 2 - 2);
-        t.buffs.push({ kind: 'stun', t: 1, value: 1 });
-      }
-    }
+    const trap = sk.effects?.find((effect) => effect.kind === 'trap');
+    const payload: HitPayload = {
+      power: sk.power, scaling: sk.scaling, aoe: sk.aoe ?? 0, skill: sk, element: sk.element,
+      range: sk.anim === 'attack' && !sk.projectile && sk.range < 55 ? sk.range : undefined,
+    };
     for (const id of a.targets) {
-      const t = this.get(id);
-      if (!t || t.state === 'dead') continue;
-      if (sk.projectile) this.spawnProjectile(u, t, sk.projectile, payload);
-      else this.hit(u, t, payload);
+      const target = this.get(id);
+      if (!target || !present(target) || this.dist(u, target) > sk.range) continue;
+      if (sk.kind !== 'damage') {
+        if (sk.kind === 'heal') this.heal(target, u.stats[sk.scaling] * sk.power);
+        this.applyEffects(u, target, sk);
+        continue;
+      }
+
+      this.face(u, target);
+      const dash = sk.effects?.find((effect) => effect.kind === 'dash');
+      if (dash?.kind === 'dash') {
+        const near = target.x - u.facing * ((u.width + target.width) / 2 + 2);
+        const amount = bounded((near - u.x) * u.facing, 0, dash.value);
+        u.x = bounded(u.x + u.facing * amount, this.minX, this.maxX);
+      }
+      if (trap) {
+        this.traps.push({ from: u.id, x: u.x + (target.x - u.x) * 0.7, radius: trap.radius,
+          expires: this.time + trap.duration, payload });
+      } else if (sk.projectile) this.spawnProjectile(u, target, sk.projectile, payload);
+      else this.hit(u, target, payload);
+    }
+  }
+
+  private addBuff(u: Combatant, buff: Buff) {
+    if (!present(u) || buff.t <= 0 || buff.value <= 0) return;
+    const existing = this.hasBuff(u, buff.kind);
+    if (existing && existing.value > buff.value && existing.t >= buff.t) return;
+    if (existing) Object.assign(existing, buff);
+    else u.buffs.push(buff);
+    if ((buff.kind === 'stun' || buff.kind === 'freeze') && !u.isBoss) {
+      u.action = null;
+      if (u.state !== 'hurt') this.setState(u, 'idle');
+    }
+    this.events.emit({ type: 'buff', id: u.id, kind: buff.kind });
+  }
+
+  private applyEffects(u: Combatant, target: Combatant, sk: EffectiveSkill) {
+    if (!present(target)) return;
+    for (const effect of sk.effects ?? []) this.applyEffect(u, target, sk, effect);
+    if (sk.dot > 0 && sk.behaviors.includes('regen')) {
+      this.addBuff(target, { kind: 'regen', t: 4, value: u.stats[sk.scaling] * sk.dot / 2 });
+    }
+    const burn = sk.behaviors.includes('burn');
+    if (sk.dot > 0 && (burn || sk.behaviors.includes('bleed'))) {
+      const base = sk.effects?.find((effect) => effect.kind === (burn ? 'burn' : 'bleed'));
+      const baseValue = base && 'value' in base ? base.value : 0;
+      const value = (baseValue + sk.dot / 2) * u.stats[sk.scaling] * elementalMultiplier(target.stats, sk.element);
+      this.addBuff(target, { kind: burn ? 'burn' : 'bleed', t: 4, value, src: u.id });
+    }
+  }
+
+  private applyEffect(u: Combatant, target: Combatant, sk: EffectiveSkill, effect: SkillEffect) {
+    switch (effect.kind) {
+      case 'purify':
+        target.buffs = target.buffs.filter((b) => !DEBUFFS.includes(b.kind));
+        return;
+      case 'retreat':
+        target.x = bounded(target.x - target.facing * effect.value, this.minX, this.maxX);
+        return;
+      case 'dash':
+      case 'trap':
+      case 'pierce':
+      case 'undeadBonus':
+        return;
+      case 'attackUp':
+        this.addBuff(target, { kind: 'atkUp', t: effect.duration, value: effect.value });
+        return;
+      case 'guard':
+        this.addBuff(target, { kind: 'guard', t: sk.duration ?? effect.duration, value: effect.value, extra: effect.reflect ?? sk.reflect });
+        return;
+      case 'shield':
+        this.addBuff(target, { kind: 'shield', t: effect.duration, value: u.stats[sk.scaling] * sk.power * effect.value });
+        return;
+      case 'burn':
+      case 'bleed':
+      case 'regen': {
+        const resist = effect.kind === 'regen' ? 1 : elementalMultiplier(target.stats, sk.element);
+        this.addBuff(target, { kind: effect.kind, t: effect.duration, value: u.stats[sk.scaling] * effect.value * resist, src: u.id });
+        return;
+      }
+      case 'stun':
+      case 'freeze':
+      case 'taunt':
+        this.addBuff(target, { kind: effect.kind, t: effect.duration * (target.isBoss ? 0.35 : 1), value: effect.value, src: u.id });
+        return;
+      case 'evade':
+      case 'mark':
+      case 'slow':
+        this.addBuff(target, { kind: effect.kind, t: effect.duration, value: effect.value, src: u.id });
+        return;
     }
   }
 
@@ -445,13 +629,11 @@ export class CombatSim {
   }
 
   private tickProjectiles(dt: number) {
+    let kept = 0;
     for (const p of this.projectiles) {
       const t = this.get(p.target);
       const src = this.get(p.from);
-      if (!t || t.state === 'dead' || !src) {
-        p.done = true;
-        continue;
-      }
+      if (!t || !present(t) || !src || src.removed) continue;
       const dx = t.x - p.x;
       const step = p.speed * dt;
       p.y += ((18 + t.fly) - p.y) * Math.min(1, dt * 6);
@@ -459,97 +641,116 @@ export class CombatSim {
         p.done = true;
         this.events.emit({ type: 'projectileHit', pid: p.id, x: t.x, y: p.y, sprite: p.sprite });
         this.hit(src, t, p.payload);
-      } else p.x += Math.sign(dx) * step;
+      } else {
+        p.x += Math.sign(dx) * step;
+        this.projectiles[kept++] = p;
+      }
     }
-    this.projectiles = this.projectiles.filter((p) => !p.done);
+    this.projectiles.length = kept;
   }
 
-  /** Aplica um acerto (com área, se houver). */
+  private tickTraps() {
+    let kept = 0;
+    for (const trap of this.traps) {
+      const src = this.get(trap.from);
+      if (!src || !present(src) || this.time >= trap.expires) continue;
+      const hit = this.units.find((u) => u.side !== src.side && present(u) && Math.abs(u.x - trap.x) <= trap.radius);
+      if (hit) this.hit(src, hit, trap.payload);
+      else this.traps[kept++] = trap;
+    }
+    this.traps.length = kept;
+  }
+
+  private areaVictims(src: Combatant, primary: Combatant, radius: number, range?: number) {
+    return this.enemiesOf(src).filter((e) => Math.abs(e.x - primary.x) <= radius && (range === undefined || this.dist(src, e) <= range));
+  }
+
+  /** Um projétil em área aplica a explosão uma vez; tiros múltiplos atingem alvos distintos. */
   private hit(src: Combatant, primary: Combatant, pl: HitPayload) {
-    const victims = pl.aoe > 0 ? this.enemiesOf(src).filter((e) => Math.abs(e.x - primary.x) <= pl.aoe) : [primary];
+    const sk = pl.skill;
+    const victims = pl.aoe > 0 ? this.areaVictims(src, primary, pl.aoe, pl.range) : [primary];
     if (pl.aoe > 0) {
-      const kind = pl.skill?.id.startsWith('h_') ? 'holy' : pl.skill?.id === 'm_frostnova' ? 'frost' : pl.skill?.id.startsWith('m_') ? 'fire' : 'slash';
+      const kind = pl.element === 'holy' ? 'holy' : pl.element === 'frost' ? 'frost' : pl.element === 'fire' ? 'fire' : 'slash';
       this.events.emit({ type: 'aoe', x: primary.x, radius: pl.aoe, kind });
     }
+    let hitPrimary = false;
     for (const v of victims) {
-      this.damage(src, v, pl);
-      const sk = pl.skill;
-      if (sk?.effect === 'slow') v.buffs.push({ kind: 'slow', t: 3, value: 0.5 });
-      if (sk && sk.dot > 0 && (sk.behaviors.includes('burn') || sk.behaviors.includes('bleed'))) {
-        v.buffs.push({ kind: sk.behaviors.includes('burn') ? 'burn' : 'bleed', t: 4, value: (src.stats[sk.scaling === 'matk' ? 'matk' : 'atk'] * sk.dot) / 2, src: src.id });
-      }
+      if (!this.damage(src, v, pl)) continue;
+      if (v === primary) hitPrimary = true;
+      if (sk) this.applyEffects(src, v, sk);
     }
-    // explosões secundárias (comportamento alterado por aprimoramento)
-    const sk = pl.skill;
-    if (sk && sk.secondary > 0 && sk.behaviors.includes('secondary')) {
-      const others = this.enemiesOf(src).filter((e) => e.id !== primary.id).slice(0, sk.secondary);
+    const pierce = sk?.effects?.find((effect) => effect.kind === 'pierce');
+    if (hitPrimary && sk?.projectile && pierce?.carry) {
+      const direction = Math.sign(primary.x - src.x);
+      const others = this.enemiesOf(src).filter((e) => {
+        const behind = (e.x - primary.x) * direction;
+        return behind > 0 && this.dist(src, e) <= sk.range && behind <= 42;
+      }).sort((a, b) => Math.abs(a.x - primary.x) - Math.abs(b.x - primary.x));
+      for (const extra of others.slice(0, pierce.carry)) this.damage(src, extra, { ...pl, power: pl.power * 0.65, aoe: 0 });
+    }
+    // As explosões secundárias aprovadas continuam disponíveis para os saves antigos.
+    if (hitPrimary && sk && sk.secondary > 0 && sk.behaviors.includes('secondary')) {
+      const others = this.areaVictims(src, primary, (sk.aoe ?? 22) + 42).filter((e) => e.id !== primary.id).slice(0, sk.secondary);
       for (const o of others) {
         this.events.emit({ type: 'aoe', x: o.x, radius: 14, kind: 'fire' });
-        this.damage(src, o, { power: sk.power * 0.4, scaling: sk.scaling, aoe: 0 });
+        this.damage(src, o, { power: sk.power * 0.4, scaling: sk.scaling, aoe: 0, element: sk.element });
       }
     }
   }
 
-  damage(src: Combatant, t: Combatant, pl: HitPayload) {
-    if (t.state === 'dead') return;
-    const r = this.rng;
-    const evade = this.hasBuff(t, 'evade')?.value ?? 0;
-    const hitChance = src.stats.accuracy - t.stats.dodge - evade;
-    if (!r.chance(Math.max(0.05, hitChance))) {
-      this.events.emit({ type: 'damage', id: t.id, src: src.id, amount: 0, crit: false, dodged: true, blocked: false });
-      return;
-    }
-    const atkUp = this.hasBuff(src, 'atkUp')?.value ?? 0;
-    const base = pl.scaling === 'matk' ? src.stats.matk : src.stats.atk;
-    let dmg = base * pl.power * (1 + atkUp) * r.range(0.9, 1.1);
-    if (pl.skill && pl.skill.vsUndead > 0 && t.tags.includes('undead')) dmg *= 1 + pl.skill.vsUndead;
-    const mit = (pl.scaling === 'matk' ? t.stats.res : t.stats.def) * (1 - src.stats.penetration);
-    dmg *= 60 / (60 + Math.max(0, mit));
-    const crit = r.chance(src.stats.crit);
-    if (crit) dmg *= src.stats.critDmg;
-    const blocked = r.chance(t.stats.block);
-    if (blocked) dmg *= 0.5;
+  damage(src: Combatant, t: Combatant, pl: HitPayload): boolean {
+    if (!present(t)) return false;
+    const sk = pl.skill;
     const guard = this.hasBuff(t, 'guard');
-    let reflected = 0;
-    if (guard) {
-      reflected = dmg * guard.value * (guard.extra ?? 0);
-      dmg *= 1 - guard.value;
+    const pierce = sk?.effects?.find((effect) => effect.kind === 'pierce');
+    const undeadBonus = sk?.effects?.find((effect) => effect.kind === 'undeadBonus');
+    const holyBonus = undeadBonus?.kind === 'undeadBonus' ? undeadBonus.value : 0;
+    const damageTaken = (this.hasBuff(t, 'mark')?.value ?? 0) + (t.tags.includes('undead') ? (sk?.vsUndead ?? 0) + holyBonus : 0);
+    const { amount, guarded, crit, dodged, blocked } = rollDamage(this.rng, src.stats, t.stats, {
+      power: pl.power,
+      scaling: pl.scaling,
+      element: pl.element,
+      evade: this.hasBuff(t, 'evade')?.value ?? 0,
+      attackUp: this.hasBuff(src, 'atkUp')?.value ?? 0,
+      damageTaken,
+      pierce: pierce?.value ?? 0,
+      guard: guard?.value ?? 0,
+    });
+    if (dodged) {
+      this.events.emit({ type: 'damage', id: t.id, src: src.id, amount, crit, dodged, blocked });
+      return false;
     }
-    dmg = Math.max(1, Math.round(dmg));
-    if (reflected >= 1) {
-      this.events.emit({ type: 'damage', id: src.id, src: t.id, amount: Math.round(reflected), crit: false, dodged: false, blocked: false });
-      this.applyRaw(src, Math.round(reflected), t.id, false);
-    }
-    this.events.emit({ type: 'damage', id: t.id, src: src.id, amount: dmg, crit, dodged: false, blocked });
-    this.applyRaw(t, dmg, src.id, false);
-    if ((t.state as ActState) !== 'dead' && !t.action && !t.isBoss && t.state !== 'defend' && dmg > t.stats.maxHp * 0.08) this.setState(t, 'hurt');
+    const reflected = Math.round(guarded * (guard?.extra ?? 0));
+    if (reflected > 0) this.applyRaw(src, reflected, t.id, { crit: false, dodged: false, blocked: false });
+    const dealt = this.applyRaw(t, amount, src.id, { crit, dodged, blocked });
+    if (present(t) && !t.action && !t.isBoss && t.state !== 'defend' && dealt > t.stats.maxHp * 0.08) this.setState(t, 'hurt');
+    return true;
   }
 
-  private applyRaw(t: Combatant, dmg: number, srcId: number, dot: boolean) {
-    if (t.state === 'dead') return;
+  private applyRaw(t: Combatant, damage: number, srcId: number, hit?: { crit: boolean; dodged: boolean; blocked: boolean }): number {
+    if (!present(t)) return 0;
+    let dmg = bounded(damage, 0, 250_000);
     const shield = this.hasBuff(t, 'shield');
     if (shield) {
-      const abs = Math.min(shield.value, dmg);
-      shield.value -= abs;
-      dmg -= abs;
+      const absorbed = Math.min(shield.value, dmg);
+      shield.value -= absorbed;
+      dmg -= absorbed;
     }
-    t.hp -= dmg;
-    if (dot && dmg >= 1 && Math.floor(this.time * 2) !== Math.floor((this.time - 0.05) * 2)) {
-      this.events.emit({ type: 'damage', id: t.id, src: srcId, amount: Math.round(dmg * 10), crit: false, dodged: false, blocked: false, dot: true });
-    }
+    t.hp = Math.max(0, t.hp - dmg);
+    if (hit) this.events.emit({ type: 'damage', id: t.id, src: srcId, amount: Math.round(dmg), ...hit });
     if (t.hp <= 0) {
-      t.hp = 0;
       t.action = null;
       this.setState(t, 'dead');
       this.events.emit({ type: 'death', id: t.id, side: t.side, killer: srcId });
     }
+    return dmg;
   }
 
   heal(t: Combatant, amount: number, quiet = false) {
-    if (t.state === 'dead') return;
-    const before = t.hp;
-    t.hp = Math.min(t.stats.maxHp, t.hp + amount);
-    if (!quiet && t.hp - before >= 1) this.events.emit({ type: 'heal', id: t.id, amount: Math.round(t.hp - before) });
+    if (!present(t)) return;
+    const healed = healAmount(t.stats, t.hp, amount);
+    t.hp += healed;
+    if (!quiet && healed >= 1) this.events.emit({ type: 'heal', id: t.id, amount: Math.round(healed) });
   }
 
   /** Revive um herói (usado pelo controlador de caçada). */
@@ -559,6 +760,8 @@ export class CombatSim {
     u.removed = false;
     u.deadT = 0;
     u.buffs = [];
+    this.traps.length = 0;
+    this.projectiles.length = 0;
     u.action = null;
     u.state = 'idle';
     u.stateT = 0;

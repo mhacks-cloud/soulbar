@@ -4,6 +4,7 @@ export type ClassId = 'warrior' | 'mage' | 'archer' | 'healer';
 export const CLASS_IDS: ClassId[] = ['warrior', 'mage', 'archer', 'healer'];
 
 export type Row = 'front' | 'mid' | 'back';
+export type Element = 'fire' | 'frost' | 'earth' | 'wind' | 'storm' | 'arcane' | 'holy';
 
 export interface Stats {
   maxHp: number;
@@ -21,6 +22,13 @@ export interface Stats {
   hpRegen: number;
   mpRegen: number;
   moveSpeed: number;
+  resFire: number;
+  resFrost: number;
+  resEarth: number;
+  resWind: number;
+  resStorm: number;
+  resArcane: number;
+  resHoly: number;
   /** Estatísticas secundárias (talentos/equipamentos). */
   penetration: number;
   cdr: number;
@@ -50,6 +58,7 @@ export interface BasicAttackDef {
   projectile?: string;
   windup: number;
   aoe?: number;
+  element?: Element;
 }
 
 export interface ClassDef {
@@ -78,13 +87,19 @@ export interface SkillUpgradeDef {
   behavior?: string;
 }
 
-export interface SkillDef {
+export type SkillEffect =
+  | { kind: 'burn' | 'bleed' | 'regen' | 'shield' | 'slow' | 'freeze' | 'stun' | 'mark' | 'taunt' | 'attackUp' | 'evade' | 'guard'; duration: number; value: number; reflect?: number }
+  | { kind: 'purify' }
+  | { kind: 'dash' | 'retreat' | 'undeadBonus'; value: number }
+  | { kind: 'pierce'; value: number; carry?: number }
+  | { kind: 'trap'; duration: number; radius: number };
+
+export interface ActionSkillDef {
   id: string;
-  classId: ClassId;
   name: string;
   description: string;
   kind: 'damage' | 'heal' | 'buff' | 'defend';
-  target: 'enemy' | 'enemies' | 'self' | 'ally';
+  target: 'enemy' | 'enemies' | 'self' | 'ally' | 'allies';
   range: number;
   aoe?: number;
   maxTargets?: number;
@@ -96,12 +111,24 @@ export interface SkillDef {
   anim: 'attack' | 'cast' | 'defend';
   projectile?: string;
   effect?: string;
+  element?: Element;
+  effects?: SkillEffect[];
+  priority?: number;
+  windup?: number;
+  heavy?: boolean;
+}
+
+export interface SkillDef extends ActionSkillDef {
+  classId: ClassId;
+  weapons: string[];
+  effects: SkillEffect[];
+  priority: number;
   unlockLevel: number;
   upgrades: SkillUpgradeDef[];
 }
 
 /** Habilidade com aprimoramentos aplicados (valores efetivos). */
-export interface EffectiveSkill extends SkillDef {
+export interface EffectiveSkill extends ActionSkillDef {
   dot: number;
   secondary: number;
   reflect: number;
@@ -121,6 +148,14 @@ export interface MonsterDef {
   xp: number;
   gold: number;
   width: number;
+  skills?: ActionSkillDef[];
+  elites?: EliteDef[];
+}
+
+export interface EliteDef {
+  name: string;
+  stats: StatMod[];
+  skills?: ActionSkillDef[];
 }
 
 export interface StageDef {
@@ -163,6 +198,32 @@ export type SlotId = 'mainHand' | 'offHand' | 'head' | 'chest' | 'hands' | 'legs
 
 export type RarityId = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'profane' | 'ancestral';
 
+export interface SkillEffectMod {
+  field: 'power' | 'cooldown' | 'mpCost' | 'range';
+  op: 'add' | 'mul';
+  value: number;
+}
+
+export interface ItemBase {
+  id: string;
+  name: string;
+  description: string;
+  slot: SlotId;
+  minLevel?: number;
+  classes?: ClassId[];
+  mods: StatMod[];
+  secondaryMods?: StatMod[];
+  weapon?: { id: string; attack?: Partial<BasicAttackDef> };
+  skillMods?: { skill: string; mod: SkillEffectMod }[];
+}
+
+export interface AffixDef {
+  id: string;
+  name: string;
+  slots?: SlotId[];
+  mods: StatMod[];
+}
+
 export interface ItemInstance {
   uid: string;
   base: string;
@@ -171,7 +232,12 @@ export interface ItemInstance {
   rarity: RarityId;
   level: number;
   mods: StatMod[];
+  affixes?: string[];
+  favorite?: boolean;
 }
+
+export type EquipmentMap = Partial<Record<SlotId, ItemInstance | null>>;
+export type EquipmentPreset = Partial<Record<SlotId, string | null>>;
 
 /** Regras de prioridade configuráveis pelo jogador. */
 export type PriorityCondition =
@@ -180,6 +246,7 @@ export type PriorityCondition =
   | { type: 'allyHpBelow'; value: number }
   | { type: 'enemiesAtLeast'; value: number }
   | { type: 'targetIsBoss' }
+  | { type: 'targetIsNormal' }
   | { type: 'bossCasting' }
   | { type: 'targetHpBelow'; value: number };
 
@@ -187,7 +254,16 @@ export interface PriorityRule {
   skill: string;
   condition: PriorityCondition;
   enabled: boolean;
+  context?: 'all' | 'boss' | 'normal';
 }
+
+export interface CombatSettings {
+  /** Fração da mana máxima que o modo automático deve preservar. */
+  manaReserve: number;
+  targeting: 'nearest' | 'weakest' | 'boss';
+}
+
+export type BuildPurpose = 'solo' | 'farm' | 'boss' | 'defense' | 'support' | 'area';
 
 export interface Build {
   id: string;
@@ -196,4 +272,9 @@ export interface Build {
   skills: Record<string, { rank: number; upgrades: Record<string, number> }>;
   priorities: PriorityRule[];
   attributes: Attributes;
+  purpose?: BuildPurpose;
+  equipment?: EquipmentPreset;
+  activeSkills?: string[];
+  combatSettings?: CombatSettings;
+  huntMode?: import('./hunt/hunt').HuntMode;
 }

@@ -1,4 +1,4 @@
-# Arquitetura — SOULBAR 0.0.1
+# Arquitetura — SOULBAR 0.0.2
 
 ## Camadas
 
@@ -11,7 +11,7 @@
 | Persistência | `src/persistence/` | simulação (tipos) | `SaveStore` plugável: SQLite (Tauri), localStorage, memória |
 | Renderização | `src/render/` | simulação (leitura) | PixiJS v8; só observa o estado e os eventos |
 | Interface | `src/app/` | simulação, renderização | React 19; menus e HUD em px do jogo, escalados por CSS |
-| Multiplayer (futuro) | `src/net/` | tipos | Só o contrato; nada é usado na Fase 1 |
+| Multiplayer (futuro) | `src/net/` | tipos | Contrato reservado |
 
 A simulação nunca importa render, app ou desktop, por isso o combate inteiro é testado em Node (`tests/combat.test.ts`). A renderização lê `session.hunt.sim` e consome eventos (`damage`, `heal`, `projectile`...) para efeitos visuais, sem alterar o estado.
 
@@ -36,18 +36,33 @@ A simulação nunca importa render, app ou desktop, por isso o combate inteiro �
 
 ## Laço de jogo
 
-- A **simulação** roda em passo fixo de 50 ms (20 Hz, `FixedStepClock`, no máximo 2 passos de recuperação), independente do FPS.
-- A **renderização** é limitada por `ticker.maxFPS` (padrão 30, configurável para 15/24/30/60). Ela pausa quando a janela está oculta e interpola posições entre passos.
+- A **simulação** roda em passo fixo de 50 ms (20 Hz, `FixedStepClock`, até 2 segundos de recuperação por atualização), independente do FPS.
+- A **renderização** interpola posições e respeita `ticker.maxFPS` (padrão 30, configurável para 15/24/30/60). Para o PixiJS quando a janela ou a página está oculta e libera as visualizações ao trocar de área.
+- A **interface** atualiza os dados contínuos do HUD visível em combate até 5 vezes por segundo, com valores quantizados. Notificações de estado atualizam menus, e o componente da janela observa apenas configurações de desktop e renderização.
+- A **sonda nativa** mantém os intervalos e os eventos da Fase 1. O teste de máscara no frontend reutiliza as coordenadas, as amostras e as listas do cenário. Os efeitos passam pela camada visual sem participar da máscara de clique.
 - **Autosave** a cada 30 s quando houver mudança, ao trocar de área e no `quit-requested` (o Rust espera até 2,5 s pelo flush).
 - **Offline**: no carregamento, até 8 h ausente rendem 35% da eficiência estimada.
 
 ## Combate
 
 - `CombatSim` controla unidades, projéteis, buffs e eventos.
-- `think()` de cada unidade segue a ordem: regras de prioridade configuráveis (`always`, `selfHpBelow`, `allyHpBelow`, `enemiesAtLeast`, `targetIsBoss`, `bossCasting`, `targetHpBelow`), depois ataque básico, depois movimento.
+- `think()` tenta as regras automáticas habilitadas em ordem, considerando contexto, mana restante, recarga, arma, alcance e alvos. Em seguida tenta ataque básico e movimento. A barra manual usa as mesmas validações de habilidade e ignora a reserva de mana automática.
 - Posicionamento em fileiras: frente 210, meio 175 e trás 140 (px do jogo). `separate()` faz uma varredura determinística que impede sobreposição e mantém a linha de frente.
-- Mitigação: `dano × 60 / (60 + defesa)`. O chefe faz um golpe pesado a cada 3 ataques, com preparação maior; a IA do Guerreiro usa Muralha nesse momento.
-- `Hunt` orquestra ondas, a contagem de abates até o chefe, a liberação do estágio e o avanço automático. O avanço só segue para um estágio disponível; se não houver, troca para coleta, e nunca fica preso repetindo o estágio. Depois de 3 mortes seguidas, recua para o estágio anterior em modo coleta.
+- As 39 habilidades de classe ficam em `skills.json`; as habilidades de chefes e as variações de elite ficam em `monsters.json`. Efeitos tipados descrevem dano periódico, controle, escudos, regeneração, marca, investida e purificação. Projéteis e efeitos visuais usam quadros do atlas aprovado.
+- `Hunt` orquestra ondas, elites, chefe e a transição após a vitória. Avanço entra na etapa disponível seguinte ou troca para coleta. Coleta reinicia o ciclo do estágio. Voltar ao vencer encerra a caçada e reabre a Área de Descanso. Após três derrotas seguidas no avanço, a caçada cai para coleta e recua para a etapa anterior quando existe.
+
+### Progressão e recompensas
+
+- Os atributos, as fórmulas e os limites ficam no [guia de combate](COMBAT.md).
+- Cada nível exige `arredondar(40 × nível^1,6 + 20)` XP e rende 3 pontos de atributo, 1 de talento e 1 de habilidade.
+- XP e ouro dos monstros escalam com dificuldade. Elites valem três vezes o monstro comum equivalente. Chefes têm valores próprios, materiais e um equipamento garantido na tabela disponível da etapa.
+- A maestria de habilidade avança na conjuração. Maestria de arma e proficiência de classe avançam por abate, com peso maior para elites e chefes. A Alma avança por marcos únicos.
+
+### Equipamento, inventário e builds
+
+- `equipment.ts` valida nível, classe, mão principal/secundária e opções de anel. Oferece a arma efetiva ao combate e reúne afixos específicos de habilidade. `loot.ts` gera itens com a semente da sessão, escalando modificadores por `raridade × (1 + 0,035 × (nível − 1))`. O nível do drop considera a região e o tipo de encontro.
+- O inventário tem 60 vagas. Itens favoritos ficam protegidos contra descarte, troca e retirada acidental. Um drop acima da capacidade gera aviso.
+- Presets referenciam os identificadores das peças que o jogador possui. A aplicação valida a movimentação inteira, atualiza as regras e preserva vida, mana e recargas existentes dentro dos novos limites. A distribuição de pontos salvos é uma referência de leitura.
 
 ## Arte
 
@@ -57,4 +72,5 @@ Toda a arte vem de `tools/sprites/`, um gerador em TypeScript que desenha pixel 
 
 - **Tauri**: `rusqlite` (embutido) em `%APPDATA%\com.soulbar.desktop\soulbar.db` com WAL. Cada gravação é uma linha nova, e o banco guarda as 10 últimas por slot.
 - **Envelope** `{v, sum, body}` com FNV-1a. Na leitura, `SaveManager.load()` tenta do mais recente para o mais antigo e informa `source: latest | backup | new`.
-- `migrate()` preenche campos novos em saves antigos.
+- `migrate()` preenche os campos novos e desbloqueia habilidades compatíveis com classe e nível do personagem. Conserva o progresso, os itens e as preferências antigos.
+- Antes da primeira gravação no formato v2, `SaveManager` preserva o envelope antigo no slot `main:pre-migration-v1`, fora da rotação normal. Se a cópia falhar, a gravação aguarda nova tentativa. Se o histórico principal ficar ilegível, a leitura tenta também a cópia da migração.

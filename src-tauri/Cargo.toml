@@ -1,6 +1,6 @@
 [package]
 name = "soulbar"
-version = "0.0.1"
+version = "0.0.2"
 description = "SOULBAR - Desktop Idle RPG"
 authors = ["SOULBAR Team"]
 edition = "2021"

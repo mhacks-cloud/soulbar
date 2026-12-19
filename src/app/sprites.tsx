@@ -42,36 +42,50 @@ export function Icon({ name, size = 16 }: { name: string; size?: number }) {
 }
 
 /** Sprite animado do atlas desenhado num canvas pequeno (retratos, seletor de classe). */
-export function SpriteAnim({ anim, scale = 2, box = 64, flip = false }: { anim: string; scale?: number; box?: number; flip?: boolean }) {
+export function SpriteAnim({ anim, scale = 2, box = 64, flip = false, playing = true }: { anim: string; scale?: number; box?: number; flip?: boolean; playing?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    let raf = 0;
+    const cv = ref.current;
+    const animation = meta?.animations[anim];
+    const ctx = cv?.getContext('2d');
+    const texture = img;
+    if (!cv || !animation || !ctx || !texture) return;
+    ctx.imageSmoothingEnabled = false;
+    const frameMs = 1000 / animation.fps;
+    const ox = Math.round(box / 2 - 4), oy = box - 4;
+    let timer = 0;
     let lastI = -1;
-    const start = performance.now();
-    const draw = () => {
-      const cv = ref.current;
-      const a = meta?.animations[anim];
-      const idx = a ? Math.floor(((performance.now() - start) / 1000) * a.fps) % a.frames.length : -1;
-      if (cv && a && img && idx !== lastI) {
-        lastI = idx;
-        const ctx = cv.getContext('2d')!;
-        ctx.imageSmoothingEnabled = false;
+    let start = performance.now();
+    const tick = () => {
+      const elapsed = performance.now() - start;
+      const index = playing ? Math.floor(elapsed / frameMs) % animation.frames.length : 0;
+      if (index !== lastI) {
+        lastI = index;
         ctx.clearRect(0, 0, cv.width, cv.height);
-        const i = Math.floor(((performance.now() - start) / 1000) * a.fps) % a.frames.length;
-        const f = meta!.frames[a.frames[i]];
-        const ox = Math.round(box / 2 - 4), oy = box - 4;
+        const f = meta!.frames[animation.frames[index]];
         ctx.save();
         if (flip) {
           ctx.translate(cv.width, 0);
           ctx.scale(-1, 1);
         }
-        ctx.drawImage(img, f.x, f.y, f.w, f.h, (ox - f.ax) * scale, (oy - f.ay) * scale, f.w * scale, f.h * scale);
+        ctx.drawImage(texture, f.x, f.y, f.w, f.h, (ox - f.ax) * scale, (oy - f.ay) * scale, f.w * scale, f.h * scale);
         ctx.restore();
       }
-      raf = requestAnimationFrame(draw);
+      if (playing && !document.hidden) timer = window.setTimeout(tick, Math.ceil(frameMs - elapsed % frameMs));
     };
-    draw();
-    return () => cancelAnimationFrame(raf);
-  }, [anim, scale, box, flip]);
+    const visibility = () => {
+      clearTimeout(timer);
+      if (!document.hidden) {
+        start = performance.now();
+        tick();
+      }
+    };
+    tick();
+    document.addEventListener('visibilitychange', visibility);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', visibility);
+    };
+  }, [anim, scale, box, flip, playing]);
   return <canvas ref={ref} width={box * scale} height={box * scale} className="sb-sprite-anim" />;
 }

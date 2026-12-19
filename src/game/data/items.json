@@ -22,22 +22,45 @@
     { "id": "artifact", "name": "Artefato" }
   ],
   "bases": [
-    { "id": "rusted_blade", "name": "Lâmina Enferrujada", "slot": "mainHand", "mods": [{ "stat": "atk", "op": "add", "value": 4 }] },
-    { "id": "ash_staff", "name": "Cajado de Cinzas", "slot": "mainHand", "mods": [{ "stat": "matk", "op": "add", "value": 4 }] },
-    { "id": "bone_bow", "name": "Arco de Osso", "slot": "mainHand", "mods": [{ "stat": "atk", "op": "add", "value": 4 }, { "stat": "crit", "op": "add", "value": 0.01 }] },
-    { "id": "cracked_buckler", "name": "Broquel Rachado", "slot": "offHand", "mods": [{ "stat": "def", "op": "add", "value": 3 }, { "stat": "block", "op": "add", "value": 0.03 }] },
-    { "id": "pilgrim_hood", "name": "Capuz do Peregrino", "slot": "head", "mods": [{ "stat": "maxHp", "op": "add", "value": 15 }] },
-    { "id": "ashen_mail", "name": "Cota Cinzenta", "slot": "chest", "mods": [{ "stat": "def", "op": "add", "value": 5 }] },
-    { "id": "grave_gloves", "name": "Luvas do Coveiro", "slot": "hands", "mods": [{ "stat": "haste", "op": "add", "value": 0.02 }] },
-    { "id": "wanderer_boots", "name": "Botas Errantes", "slot": "feet", "mods": [{ "stat": "moveSpeed", "op": "add", "value": 4 }] },
-    { "id": "soul_ring", "name": "Anel da Alma Partida", "slot": "ring1", "mods": [{ "stat": "mpRegen", "op": "add", "value": 0.5 }] },
-    { "id": "crimson_charm", "name": "Amuleto Carmesim", "slot": "neck", "mods": [{ "stat": "crit", "op": "add", "value": 0.02 }] }
+    { "id": "rusted_blade", "name": "Lâmina Enferrujada", "slot": "mainHand", "description": "Espada de uma mão com gume irregular.", "classes": ["warrior"], "weapon": { "id": "one_hand_sword" }, "mods": [{ "stat": "atk", "op": "add", "value": 4 }] },
+    { "id": "watch_spear", "name": "Lança da Vigília", "slot": "mainHand", "description": "A haste longa amplia o alcance básico e permite golpes de lança.", "classes": ["warrior"], "weapon": { "id": "spear", "attack": { "range": 36, "cooldown": 1.25 } }, "mods": [{ "stat": "atk", "op": "add", "value": 4 }], "secondaryMods": [{ "stat": "penetration", "op": "add", "value": 0.035 }] },
+    { "id": "gravestone_hammer", "name": "Martelo Lapidar", "slot": "mainHand", "minLevel": 3, "description": "Martelo mais lento que fortalece o esmagamento.", "classes": ["warrior"], "weapon": { "id": "hammer", "attack": { "range": 24, "power": 1.12, "cooldown": 1.4 } }, "mods": [{ "stat": "atk", "op": "add", "value": 6 }], "skillMods": [{ "skill": "w_crush", "mod": { "field": "power", "op": "mul", "value": 0.12 } }] },
+    { "id": "ash_staff", "name": "Cajado de Cinzas", "slot": "mainHand", "description": "Madeira carbonizada que amplia o poder da Bola de Fogo.", "classes": ["mage"], "weapon": { "id": "fire" }, "mods": [{ "stat": "matk", "op": "add", "value": 4 }], "skillMods": [{ "skill": "m_fireball", "mod": { "field": "power", "op": "mul", "value": 0.12 } }] },
+    { "id": "obsidian_rod", "name": "Vara de Obsidiana", "slot": "mainHand", "minLevel": 3, "description": "Condutor arcano que reduz o custo do Dardo Arcano.", "classes": ["mage"], "weapon": { "id": "arcane", "attack": { "projectile": "fx_holy" } }, "mods": [{ "stat": "matk", "op": "add", "value": 4 }], "secondaryMods": [{ "stat": "maxMp", "op": "add", "value": 8 }], "skillMods": [{ "skill": "m_arcanebolt", "mod": { "field": "mpCost", "op": "mul", "value": -0.18 } }] },
+    { "id": "bone_bow", "name": "Arco de Osso", "slot": "mainHand", "description": "Arco curto que favorece disparos críticos.", "classes": ["archer"], "weapon": { "id": "shortbow" }, "mods": [{ "stat": "atk", "op": "add", "value": 4 }], "secondaryMods": [{ "stat": "crit", "op": "add", "value": 0.01 }] },
+    { "id": "blackthorn_bow", "name": "Arco de Espinheiro", "slot": "mainHand", "minLevel": 3, "description": "Arco longo de alcance maior com disparos mais espaçados.", "classes": ["archer"], "weapon": { "id": "longbow", "attack": { "range": 155, "cooldown": 1.1 } }, "mods": [{ "stat": "atk", "op": "add", "value": 5 }], "secondaryMods": [{ "stat": "accuracy", "op": "add", "value": 0.015 }] },
+    { "id": "silver_staff", "name": "Cajado de Prata Velha", "slot": "mainHand", "description": "Catalisador sagrado que fortalece a Luz Restauradora.", "classes": ["healer"], "weapon": { "id": "holy_staff" }, "mods": [{ "stat": "matk", "op": "add", "value": 4 }], "skillMods": [{ "skill": "h_heal", "mod": { "field": "power", "op": "mul", "value": 0.12 } }] },
+    { "id": "cracked_buckler", "name": "Broquel Rachado", "slot": "offHand", "description": "Escudo que melhora a defesa e o bloqueio. Com espada, ativa o conjunto espada e escudo.", "classes": ["warrior"], "weapon": { "id": "sword_shield" }, "mods": [{ "stat": "def", "op": "add", "value": 3 }], "secondaryMods": [{ "stat": "block", "op": "add", "value": 0.03 }] },
+    { "id": "ossuary_tome", "name": "Tomo do Ossuário", "slot": "offHand", "description": "Foco de conjuração que amplia a reserva de mana.", "classes": ["mage", "healer"], "mods": [{ "stat": "maxMp", "op": "add", "value": 12 }], "secondaryMods": [{ "stat": "mpRegen", "op": "add", "value": 0.18 }] },
+    { "id": "bone_quiver", "name": "Aljava de Osso", "slot": "offHand", "description": "Aljava leve que acelera a preparação de disparos.", "classes": ["archer"], "mods": [{ "stat": "haste", "op": "add", "value": 0.04 }], "secondaryMods": [{ "stat": "penetration", "op": "add", "value": 0.025 }] },
+    { "id": "pilgrim_hood", "name": "Capuz do Peregrino", "slot": "head", "description": "Capuz prático que amplia a reserva de vida.", "mods": [{ "stat": "maxHp", "op": "add", "value": 15 }] },
+    { "id": "ashen_mail", "name": "Cota Cinzenta", "slot": "chest", "description": "Malha escura que absorve parte dos golpes físicos.", "mods": [{ "stat": "def", "op": "add", "value": 5 }] },
+    { "id": "grave_gloves", "name": "Luvas do Coveiro", "slot": "hands", "description": "Luvas leves para atacar com mais rapidez.", "mods": [{ "stat": "haste", "op": "add", "value": 0.02 }] },
+    { "id": "pilgrim_leggings", "name": "Calças do Peregrino", "slot": "legs", "description": "Tecido reforçado que ajuda a sobreviver a ataques.", "mods": [{ "stat": "maxHp", "op": "add", "value": 10 }], "secondaryMods": [{ "stat": "dodge", "op": "add", "value": 0.015 }] },
+    { "id": "wanderer_boots", "name": "Botas Errantes", "slot": "feet", "description": "Botas resistentes para se deslocar mais depressa.", "mods": [{ "stat": "moveSpeed", "op": "add", "value": 4 }] },
+    { "id": "soul_ring", "name": "Anel da Alma Partida", "slot": "ring1", "description": "Fragmento de alma que restaura mana aos poucos.", "mods": [{ "stat": "mpRegen", "op": "add", "value": 0.5 }] },
+    { "id": "silver_ring", "name": "Anel de Prata Fosca", "slot": "ring2", "description": "A prata atenua o impacto das conjurações inimigas.", "mods": [{ "stat": "res", "op": "add", "value": 3 }], "secondaryMods": [{ "stat": "hpRegen", "op": "add", "value": 0.22 }] },
+    { "id": "crimson_charm", "name": "Amuleto Carmesim", "slot": "neck", "description": "Talismã rubro que favorece acertos críticos.", "mods": [{ "stat": "crit", "op": "add", "value": 0.02 }] },
+    { "id": "ember_relic", "name": "Relicário de Brasa", "slot": "artifact", "description": "Relíquia que abrevia a recarga e melhora a defesa mágica.", "mods": [{ "stat": "cdr", "op": "add", "value": 0.04 }], "secondaryMods": [{ "stat": "res", "op": "add", "value": 3 }] }
+  ],
+  "affixes": [
+    { "id": "stout", "name": "da Fortitude", "mods": [{ "stat": "maxHp", "op": "add", "value": 8 }] },
+    { "id": "renewing", "name": "da Renovação", "mods": [{ "stat": "mpRegen", "op": "add", "value": 0.2 }] },
+    { "id": "warded", "name": "da Salvaguarda", "mods": [{ "stat": "res", "op": "add", "value": 2 }] },
+    { "id": "keen", "name": "da Precisão", "mods": [{ "stat": "crit", "op": "add", "value": 0.012 }] },
+    { "id": "vigil", "name": "da Vigília", "mods": [{ "stat": "cdr", "op": "add", "value": 0.014 }] },
+    { "id": "resolute", "name": "da Firmeza", "slots": ["head", "chest", "legs", "offHand"], "mods": [{ "stat": "def", "op": "add", "value": 2 }] },
+    { "id": "emberward", "name": "das Brasas", "slots": ["chest", "neck", "ring1", "ring2", "artifact"], "mods": [{ "stat": "resFire", "op": "add", "value": 0.04 }, { "stat": "resStorm", "op": "add", "value": 0.02 }] },
+    { "id": "veilward", "name": "do Véu", "slots": ["head", "offHand", "neck", "ring1", "ring2", "artifact"], "mods": [{ "stat": "resArcane", "op": "add", "value": 0.04 }, { "stat": "resHoly", "op": "add", "value": 0.02 }] },
+    { "id": "swift", "name": "dos Passos Leves", "slots": ["hands", "legs", "feet"], "mods": [{ "stat": "dodge", "op": "add", "value": 0.012 }, { "stat": "moveSpeed", "op": "add", "value": 2 }] }
   ],
   "drops": {
     "1.0": [
       { "base": "rusted_blade", "chance": 0.04 }, { "base": "ash_staff", "chance": 0.04 }, { "base": "bone_bow", "chance": 0.04 },
       { "base": "cracked_buckler", "chance": 0.03 }, { "base": "pilgrim_hood", "chance": 0.04 }, { "base": "ashen_mail", "chance": 0.03 },
-      { "base": "grave_gloves", "chance": 0.03 }, { "base": "wanderer_boots", "chance": 0.03 }, { "base": "soul_ring", "chance": 0.015 }, { "base": "crimson_charm", "chance": 0.015 }
+      { "base": "grave_gloves", "chance": 0.03 }, { "base": "wanderer_boots", "chance": 0.03 }, { "base": "soul_ring", "chance": 0.015 }, { "base": "crimson_charm", "chance": 0.015 },
+      { "base": "watch_spear", "chance": 0.04 }, { "base": "gravestone_hammer", "chance": 0.025 }, { "base": "obsidian_rod", "chance": 0.025 }, { "base": "blackthorn_bow", "chance": 0.025 }, { "base": "silver_staff", "chance": 0.04 },
+      { "base": "ossuary_tome", "chance": 0.025 }, { "base": "bone_quiver", "chance": 0.025 }, { "base": "pilgrim_leggings", "chance": 0.025 }, { "base": "silver_ring", "chance": 0.015 }, { "base": "ember_relic", "chance": 0.015 }
     ]
   }
 }

@@ -14,9 +14,11 @@ export type HuntEvent =
   | { type: 'stageChanged'; stage: string }
   | { type: 'heroDied'; stage: string }
   | { type: 'heroRevived' }
-  | { type: 'retreat'; from: string; to: string };
+  | { type: 'retreat'; from: string; to: string }
+  | { type: 'modeChanged'; mode: HuntMode }
+  | { type: 'restRequested' };
 
-export type HuntMode = 'advance' | 'farm';
+export type HuntMode = 'advance' | 'farm' | 'rest';
 
 export interface HuntOptions {
   seed?: number;
@@ -35,6 +37,7 @@ export class Hunt {
   private waveDelay = 0;
   private reviveIn = 0;
   private consecutiveDeaths = 0;
+  private completed = false;
   private unsub: (() => void) | null = null;
   readonly simEvents = new Emitter<CombatEvent>();
   private readonly stages: Record<string, StageDef>;
@@ -60,7 +63,9 @@ export class Hunt {
     this.bossAlive = false;
     this.bossDefeated = false;
     this.waveDelay = 1.2;
+    this.reviveIn = 0;
     this.consecutiveDeaths = 0;
+    this.completed = false;
     this.events.emit({ type: 'stageChanged', stage: st.id });
   }
 
@@ -97,10 +102,12 @@ export class Hunt {
     const st = this.stage;
     const w = st.waves[this.wave % st.waves.length];
     let x = 600;
+    let first = true;
     for (const [id, count] of w.monsters)
       for (let i = 0; i < count; i++) {
-        const elite = this.wave > 0 && this.wave % 4 === 3 && i === 0;
+        const elite = this.wave % 4 === 2 && first;
         addMonster(this.sim, id, x, st.difficulty, { elite });
+        first = false;
         x += 26;
       }
     this.events.emit({ type: 'wave', stage: st.id, index: this.wave });
@@ -108,6 +115,7 @@ export class Hunt {
   }
 
   step(dt: number) {
+    if (this.completed) return;
     this.sim.step(dt);
     // morte do herói: revive e recomeça a onda; evita travar em estágios difíceis
     if (this.hero.state === 'dead') {
@@ -125,35 +133,44 @@ export class Hunt {
             this.enter(prev.id);
             return;
           }
-          this.mode = 'farm';
+          this.setMode('farm');
         }
         this.waveDelay = 1.5;
       }
       return;
     }
-    // estágio concluído: avançar automaticamente ou continuar farmando
-    if (this.bossDefeated && this.waveDelay <= 0) {
-      const next = this.stage.next;
-      if (this.mode === 'advance' && next && this.stages[next]?.available) {
-        this.enter(next);
+    if (this.sim.hasEnemies()) return;
+    this.waveDelay -= dt;
+    if (this.waveDelay > 0) return;
+
+    if (this.bossDefeated) {
+      if (this.mode === 'rest') {
+        this.completed = true;
+        this.events.emit({ type: 'restRequested' });
         return;
+      }
+      const next = this.stage.next;
+      if (this.mode === 'advance') {
+        if (next && this.stages[next]?.available) {
+          this.enter(next);
+          return;
+        }
+        this.setMode('farm');
       }
       this.bossDefeated = false;
       this.kills = 0;
     }
-    if (this.sim.alive('enemy').length === 0) {
-      this.waveDelay -= dt;
-      if (this.waveDelay <= 0 && !this.bossDefeated) {
-        if (this.kills >= this.stage.killsToBoss && !this.bossAlive) {
-          addMonster(this.sim, this.stage.boss, 610, this.stage.difficulty, { boss: true });
-          this.bossAlive = true;
-          this.events.emit({ type: 'bossSpawned', stage: this.stage.id, name: this.sim.alive('enemy')[0]?.name ?? '' });
-        } else this.spawnWave();
-        this.waveDelay = 1.4;
-      }
-    } else if (this.bossDefeated) {
-      this.waveDelay -= dt;
-    }
+    if (this.kills >= this.stage.killsToBoss && !this.bossAlive) {
+      const boss = addMonster(this.sim, this.stage.boss, 610, this.stage.difficulty, { boss: true });
+      this.bossAlive = true;
+      this.events.emit({ type: 'bossSpawned', stage: this.stage.id, name: boss.name });
+    } else this.spawnWave();
+    this.waveDelay = 1.4;
+  }
+
+  private setMode(mode: HuntMode) {
+    this.mode = mode;
+    this.events.emit({ type: 'modeChanged', mode });
   }
 
   dispose() {

@@ -51,11 +51,9 @@ export class LocalStorageStore implements SaveStore {
     return `soulbar:${slot}`;
   }
   private read(slot: string): SaveRecord[] {
-    try {
-      return JSON.parse(localStorage.getItem(this.key(slot)) ?? '[]');
-    } catch {
-      return [];
-    }
+    const records = JSON.parse(localStorage.getItem(this.key(slot)) ?? '[]');
+    if (!Array.isArray(records)) throw new Error('Histórico local inválido');
+    return records;
   }
   async write(slot: string, data: string) {
     const list = this.read(slot);

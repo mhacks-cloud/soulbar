@@ -1,13 +1,14 @@
 // Constrói combatentes a partir do estado do jogador e das definições de monstros.
 import { CLASSES, MONSTERS, SKILLS } from '../data';
-import { applyMods, baseStatsFor, equipmentMods, makeStats } from '../progression/stats';
+import { applyMods, baseStatsFor, bounded, equipmentMods, makeStats } from '../progression/stats';
 import { talentMods } from '../progression/talents';
 import { effectiveSkill } from '../progression/skills';
+import { equippedAttack, equippedSkillMods, equippedWeapon } from '../equipment';
 import type { GameState } from '../state/state';
 import type { CombatSim, Combatant } from './engine';
-import type { Stats } from '../types';
+import type { Row, Stats } from '../types';
 
-export const ROW_HOME: Record<string, number> = { front: 210, mid: 175, back: 140 };
+export const ROW_HOME: Record<Row, number> = { front: 210, mid: 175, back: 140 };
 
 export function heroStats(s: GameState): Stats {
   if (!s.classId) throw new Error('sem classe');
@@ -16,34 +17,66 @@ export function heroStats(s: GameState): Stats {
   return applyMods(base, [...talentMods(s.character.talents), ...equipmentMods(s.character.equipment)]);
 }
 
+export function heroWeapon(s: GameState): string {
+  return s.classId ? equippedWeapon(s.classId, s.character.equipment) : '';
+}
+
+function heroLoadout(s: GameState) {
+  const cls = CLASSES[s.classId!];
+  const { equipment, activeSkills, skills, priorities, combatSettings } = s.character;
+  const weapon = heroWeapon(s);
+  const usable = Object.keys(skills).filter((id) => {
+    const sk = SKILLS[id];
+    return sk?.classId === cls.id && sk.unlockLevel <= s.character.level
+      && (!activeSkills || activeSkills.includes(id)) && (!sk.weapons?.length || sk.weapons.includes(weapon));
+  }).map((id) => effectiveSkill(SKILLS[id], skills[id], equippedSkillMods(equipment, id)));
+  return {
+    stats: heroStats(s), skills: usable, basic: equippedAttack(cls.id, equipment), priorities, combatSettings,
+  };
+}
+
+/** Mantém recursos em valores absolutos, alvo, efeitos e recargas ao trocar o equipamento. */
+export function refreshHeroLoadout(hero: Combatant, s: GameState) {
+  Object.assign(hero, heroLoadout(s));
+  hero.hp = hero.state === 'dead' ? 0 : bounded(hero.hp, 0, hero.stats.maxHp);
+  hero.mp = bounded(hero.mp, 0, hero.stats.maxMp);
+}
+
 export function addHero(sim: CombatSim, s: GameState, ownerId = 'local'): Combatant {
   const cls = CLASSES[s.classId!];
-  const stats = heroStats(s);
-  const skills = Object.entries(s.character.skills)
-    .filter(([id]) => SKILLS[id])
-    .map(([id, prog]) => effectiveSkill(SKILLS[id], prog));
+  const loadout = heroLoadout(s);
   return sim.add({
     side: 'hero', name: s.name, sprite: `hero_${cls.id}`, classId: cls.id, ownerId, tags: [],
     x: ROW_HOME[cls.row] - 60, homeX: ROW_HOME[cls.row], fly: 0, width: 16, row: cls.row,
-    stats, hp: stats.maxHp, mp: stats.maxMp, basic: cls.basicAttack, skills,
-    priorities: s.character.priorities, facing: 1, isBoss: false, isElite: false, xp: 0, gold: 0,
+    ...loadout, hp: loadout.stats.maxHp, mp: loadout.stats.maxMp,
+    facing: 1, isBoss: false, isElite: false, xp: 0, gold: 0,
   });
 }
 
 export function addMonster(sim: CombatSim, id: string, x: number, difficulty: number, opts: { boss?: boolean; elite?: boolean } = {}): Combatant {
   const m = MONSTERS[id];
   if (!m) throw new Error(`monstro desconhecido: ${id}`);
-  const st = makeStats({ accuracy: 0.9, critDmg: 1.5, ...m.stats });
-  const mult = opts.boss ? 1 : opts.elite ? 2.5 : 1;
-  st.maxHp *= difficulty * mult;
-  st.atk *= Math.pow(difficulty, 0.85) * (opts.elite ? 1.3 : 1);
-  st.matk = st.atk;
-  st.def *= Math.pow(difficulty, 0.7);
+  const boss = !!opts.boss || m.tags.includes('boss');
+  const isElite = !boss && !!opts.elite;
+  const elite = isElite && m.elites?.length ? sim.rng.pick(m.elites) : undefined;
+  const scale = bounded(difficulty, 0.1, 100, 1);
+  const st = makeStats({
+    accuracy: 0.9, critDmg: 1.5, ...m.stats,
+    maxHp: (m.stats.maxHp ?? 1) * scale * (isElite ? 2.2 : 1),
+    atk: (m.stats.atk ?? 0) * Math.pow(scale, 0.85) * (isElite ? 1.25 : 1),
+    matk: (m.stats.matk ?? m.stats.atk ?? 0) * Math.pow(scale, 0.85) * (isElite ? 1.25 : 1),
+    def: (m.stats.def ?? 0) * Math.pow(scale, 0.7),
+    res: (m.stats.res ?? 0) * Math.pow(scale, 0.7),
+  });
+  const stats = applyMods(st, elite?.stats ?? []);
+  const skills = (boss ? m.skills ?? [] : elite?.skills ?? []).map((sk) => effectiveSkill(sk));
+  const cds = Object.fromEntries(skills.map((sk, i) => [sk.id, 2 + i * 2]));
+  const rewards = isElite ? 3 : 1;
   return sim.add({
     side: 'enemy', name: m.name, sprite: `mon_${m.sprite}`, monsterId: id, tags: m.tags,
     x, homeX: x, fly: m.flying ?? 0, width: m.width, row: 'front',
-    stats: st, hp: st.maxHp, mp: 0, basic: m.attack, skills: [], priorities: [], facing: -1,
-    isBoss: !!opts.boss || m.tags.includes('boss'), isElite: !!opts.elite,
-    xp: Math.round(m.xp * difficulty * (opts.elite ? 3 : 1)), gold: Math.round(m.gold * difficulty * (opts.elite ? 3 : 1)),
+    stats, hp: stats.maxHp, mp: stats.maxMp, basic: m.attack, skills, cds, priorities: [], facing: -1,
+    isBoss: boss, isElite, eliteName: elite?.name,
+    xp: Math.round(m.xp * scale * rewards), gold: Math.round(m.gold * scale * rewards),
   });
 }

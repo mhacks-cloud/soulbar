@@ -1,11 +1,11 @@
 ﻿# SOULBAR — build de produção.
-# Roda os testes, regenera os sprites e gera o executável + instalador NSIS em
+# Roda os testes e usa o atlas versionado para gerar o executável + instalador NSIS em
 # src-tauri\target\release\ (soulbar.exe) e src-tauri\target\release\bundle\nsis\.
 param([switch]$SkipTests)
 $ErrorActionPreference = "Stop"
 Set-Location (Split-Path $PSScriptRoot -Parent)
 $env:Path += ";$env:USERPROFILE\.cargo\bin"
-npm run assets
+if (-not (Test-Path public/assets/atlas.png) -or -not (Test-Path public/assets/atlas.json)) { throw "Atlas aprovado ausente. Restaure public/assets/ do repositório." }
 if (-not $SkipTests) {
   npm test
   if ($LASTEXITCODE) { throw "testes TypeScript falharam" }

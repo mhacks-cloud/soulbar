@@ -1,6 +1,6 @@
 // Visualização do combate: observa a simulação (estado + eventos) e anima.
 import { Container, Graphics, Sprite } from 'pixi.js';
-import { SCENES } from '@/game/data';
+import { SCENES, SKILLS } from '@/game/data';
 import type { Combatant, CombatEvent } from '@/game/combat/engine';
 import type { Hunt } from '@/game/hunt/hunt';
 import { Actor } from './actor';
@@ -11,21 +11,29 @@ interface UnitVisual {
   actor: Actor;
   shadow: Sprite;
   bar: Graphics;
+  barKey: number;
+  hit: HitEntry;
+  elite: Sprite | null;
   flash: number;
   lastState: string;
   shield: Sprite | null;
 }
 
 interface Floater { c: Container; t: number; x: number; y: number; life: number }
-interface Fx { a: Actor; x: number; y: number }
+const ELEMENT_TINT: Record<string, number> = {
+  fire: 0xff9350, frost: 0x9fdcff, earth: 0xd3ac78, wind: 0xacdfda,
+  storm: 0xd0a0ff, arcane: 0xd7adff, holy: 0xffdf9a,
+};
 
 export class CombatView {
   view: SceneView;
   private units = new Map<number, UnitVisual>();
   private projectiles = new Map<number, Actor>();
+  private hits: HitEntry[] = [];
   private floaters: Floater[] = [];
-  private fxs: Fx[] = [];
+  private fxs: Actor[] = [];
   private unsub: () => void;
+  private paused = false;
   showNumbers = true;
 
   constructor(private atlas: Atlas, private hunt: Hunt) {
@@ -44,9 +52,18 @@ export class CombatView {
       const shadow = new Sprite(this.atlas.tex('fx_shadow'));
       if (u.isBoss) shadow.scale.set(1.6, 1.3);
       const bar = new Graphics();
+      const hit = { sprite: actor.sprite, frame: () => actor.frame };
       this.view.actors.addChild(shadow, actor.sprite);
       this.view.overlay.addChild(bar);
-      v = { actor, shadow, bar, flash: 0, lastState: '', shield: null };
+      const elite = u.isElite && !u.isBoss ? new Sprite(this.atlas.tex('icon_swords')) : null;
+      if (elite) {
+        elite.anchor.set(0.5);
+        elite.scale.set(0.4375);
+        elite.tint = 0xffcf77;
+        this.view.overlay.addChild(elite);
+      }
+      v = { actor, shadow, bar, barKey: -1, hit, elite, flash: 0, lastState: '', shield: null };
+      this.hits.push(hit);
       this.units.set(u.id, v);
     }
     return v;
@@ -65,29 +82,28 @@ export class CombatView {
   }
 
   private onEvent(e: CombatEvent) {
+    if (this.paused) return;
     const sim = this.hunt.sim;
+    const gy = this.view.scene.groundY;
     if (e.type === 'damage') {
       const u = sim.get(e.id);
       const v = this.units.get(e.id);
       if (!u || !v) return;
       if (!e.dodged) v.flash = 0.12;
-      if (!e.dot) this.spawnFx('fx_hit', u.x + (Math.random() - 0.5) * 6, 172 - 22 - u.fly);
+      if (!e.dot && !e.dodged) this.spawnFx('fx_hit', u.x + (Math.random() - 0.5) * 6, gy - 22 - u.fly, e.blocked ? 0xa8cbe5 : undefined);
       if (this.showNumbers) {
         const variant = e.dodged ? 'w' : u.side === 'hero' ? 'r' : e.crit ? 'y' : 'w';
-        this.floatText(e.dodged ? '0' : `${e.amount}${e.crit ? '!' : ''}`, variant, u.x, 172 - 46 - u.fly - (u.isBoss ? 26 : 0));
+        this.floatText(e.dodged ? '0' : `${e.amount}${e.crit ? '!' : ''}`, variant, u.x, gy - 46 - u.fly - (u.isBoss ? 26 : 0));
       }
     } else if (e.type === 'heal') {
       const u = sim.get(e.id);
       if (!u) return;
-      this.spawnFx('fx_heal', u.x, 172);
-      if (this.showNumbers) this.floatText(`+${e.amount}`, 'g', u.x, 172 - 48);
-    } else if (e.type === 'projectile') {
-      const p = sim.projectiles.find((q) => q.id === e.pid);
-      if (!p) return;
-      if (!this.atlas.json.animations[e.sprite]) return;
-      const actor = new Actor(this.atlas, '', e.sprite);
-      this.view.fx.addChild(actor.sprite);
-      this.projectiles.set(e.pid, actor);
+      this.spawnFx('fx_heal', u.x, gy);
+      if (this.showNumbers) this.floatText(`+${e.amount}`, 'g', u.x, gy - 48);
+    } else if (e.type === 'action' && e.anim === 'cast' && e.skill && !this.view.reduced) {
+      const u = sim.get(e.id);
+      const element = SKILLS[e.skill]?.element;
+      if (u && element) this.spawnFx('fx_hit', u.x + 12 * u.facing, gy - 24 - u.fly, ELEMENT_TINT[element]);
     } else if (e.type === 'projectileHit') {
       const a = this.projectiles.get(e.pid);
       if (a) {
@@ -95,20 +111,22 @@ export class CombatView {
         this.projectiles.delete(e.pid);
       }
     } else if (e.type === 'aoe') {
-      const n = Math.max(1, Math.round(e.radius / 16));
-      for (let i = 0; i < n; i++) this.spawnFx('fx_hit', e.x + (i - (n - 1) / 2) * 14, 172 - 10 - Math.random() * 14);
+      const n = this.view.reduced ? 1 : Math.max(1, Math.min(8, Math.round(e.radius / 16)));
+      for (let i = 0; i < n; i++) this.spawnFx('fx_hit', e.x + (i - (n - 1) / 2) * 14, gy - 10 - Math.random() * 14, ELEMENT_TINT[e.kind]);
     }
   }
 
-  private spawnFx(anim: string, x: number, y: number) {
-    if (this.view.reduced && this.fxs.length > 6) return;
+  private spawnFx(anim: string, x: number, y: number, tint = 0xffffff) {
+    if (this.fxs.length >= (this.view.reduced ? 6 : 24) || x < -16 || x > this.view.scene.width + 16) return;
     const a = new Actor(this.atlas, '', anim);
     a.sprite.position.set(Math.round(x), Math.round(y));
+    a.sprite.tint = tint;
     this.view.fx.addChild(a.sprite);
-    this.fxs.push({ a, x, y });
+    this.fxs.push(a);
   }
 
   private floatText(text: string, variant: string, x: number, y: number) {
+    if (this.floaters.length >= (this.view.reduced ? 6 : 24) || x < 0 || x >= this.view.scene.width) return;
     const c = new Container();
     let cx = 0;
     for (const ch of text) {
@@ -129,10 +147,8 @@ export class CombatView {
   update(dt: number, alpha: number) {
     const sim = this.hunt.sim;
     const gy = this.view.scene.groundY;
-    const alive = new Set<number>();
     for (const u of sim.units) {
       if (u.removed && u.side !== 'hero') continue;
-      alive.add(u.id);
       const v = this.ensure(u);
       const anim = this.animFor(u);
       if (u.state !== v.lastState || (anim !== 'idle' && anim !== 'walk' && anim !== 'run' && v.actor.done && u.state !== 'dead')) {
@@ -151,14 +167,24 @@ export class CombatView {
       v.shadow.position.set(x, gy);
       v.shadow.visible = u.state !== 'dead';
       // barra de vida compacta (o chefe usa a barra grande do HUD)
-      v.bar.clear();
-      if (u.state !== 'dead' && !u.isBoss) {
+      v.bar.visible = u.state !== 'dead' && !u.isBoss;
+      if (v.elite) v.elite.visible = v.bar.visible;
+      if (v.bar.visible) {
         const w = 16, frac = Math.max(0, u.hp / u.stats.maxHp);
         const top = gy - (u.side === 'hero' ? 54 : u.monsterId === 'wolf' ? 34 : 46) - u.fly;
-        v.bar.rect(x - w / 2 - 1, top - 1, w + 2, 4).fill(0x1a1418);
-        v.bar.rect(x - w / 2, top, w, 2).fill(0x3a2f36);
-        v.bar.rect(x - w / 2, top, Math.max(1, Math.round(w * frac)), 2).fill(u.side === 'hero' ? 0x86cc48 : 0xd93a4b);
-        if (u.side === 'hero' && u.stats.maxMp > 0) v.bar.rect(x - w / 2, top + 2, Math.round(w * (u.mp / u.stats.maxMp)), 1).fill(0x7cc3d8);
+        const hp = Math.max(1, Math.round(w * frac));
+        const mp = u.side === 'hero' && u.stats.maxMp > 0 ? Math.round(w * (u.mp / u.stats.maxMp)) : 0;
+        const key = hp * (w + 1) + mp;
+        v.bar.position.set(x, top);
+        if (v.elite) v.elite.position.set(x, top - 6);
+        if (v.barKey !== key) {
+          v.barKey = key;
+          v.bar.clear();
+          v.bar.rect(-w / 2 - 1, -1, w + 2, 4).fill(0x1a1418);
+          v.bar.rect(-w / 2, 0, w, 2).fill(0x3a2f36);
+          v.bar.rect(-w / 2, 0, hp, 2).fill(u.side === 'hero' ? 0x86cc48 : u.isElite ? 0xffcf77 : 0xd93a4b);
+          if (mp > 0) v.bar.rect(-w / 2, 2, mp, 1).fill(0x7cc3d8);
+        }
       }
       // escudo/guarda visível
       const guarded = u.buffs.some((b) => b.kind === 'guard' || b.kind === 'shield');
@@ -176,18 +202,26 @@ export class CombatView {
       }
     }
     for (const [id, v] of this.units) {
-      if (!alive.has(id)) {
+      const u = sim.get(id);
+      if (!u || (u.removed && u.side !== 'hero')) {
         v.actor.sprite.destroy();
         v.shadow.destroy();
         v.bar.destroy();
         v.shield?.destroy();
+        v.elite?.destroy();
+        this.hits.splice(this.hits.indexOf(v.hit), 1);
         this.units.delete(id);
       }
     }
     // projéteis seguem a posição simulada
     for (const p of sim.projectiles) {
-      const a = this.projectiles.get(p.id);
-      if (!a) continue;
+      let a = this.projectiles.get(p.id);
+      if (!a) {
+        if (!this.atlas.json.animations[p.sprite]) continue;
+        a = new Actor(this.atlas, '', p.sprite);
+        this.view.fx.addChild(a.sprite);
+        this.projectiles.set(p.id, a);
+      }
       a.update(dt);
       const t = sim.get(p.target);
       a.flip = !!t && t.x < p.x;
@@ -199,33 +233,38 @@ export class CombatView {
         this.projectiles.delete(id);
       }
     }
-    this.fxs = this.fxs.filter((f) => {
-      f.a.update(dt);
-      if (f.a.done) {
-        f.a.sprite.destroy();
-        return false;
+    for (let i = this.fxs.length - 1; i >= 0; i--) {
+      const a = this.fxs[i];
+      a.update(dt);
+      if (a.done) {
+        a.sprite.destroy();
+        this.fxs.splice(i, 1);
       }
-      return true;
-    });
-    this.floaters = this.floaters.filter((f) => {
+    }
+    for (let i = this.floaters.length - 1; i >= 0; i--) {
+      const f = this.floaters[i];
       f.t += dt;
       f.c.position.set(Math.round(f.x), Math.round(f.y - f.t * 14));
       f.c.alpha = f.t < f.life * 0.6 ? 1 : Math.max(0, 1 - (f.t - f.life * 0.6) / (f.life * 0.4));
       if (f.t > f.life) {
         f.c.destroy({ children: true });
-        return false;
+        this.floaters.splice(i, 1);
       }
-      return true;
-    });
+    }
     this.view.update(dt);
   }
 
-  hitEntries(): HitEntry[] {
-    return [...this.units.values()].map((v) => ({ sprite: v.actor.sprite, frame: () => v.actor.frame }));
+  setPaused(paused: boolean) {
+    this.paused = paused;
+    if (!paused) return;
+    for (const a of this.fxs) a.sprite.destroy();
+    for (const f of this.floaters) f.c.destroy({ children: true });
+    this.fxs.length = 0;
+    this.floaters.length = 0;
   }
 
   hitTest(x: number, y: number) {
-    return this.view.hitTest(x, y, this.hitEntries());
+    return this.view.hitTest(x, y, this.hits);
   }
 
   destroy() {

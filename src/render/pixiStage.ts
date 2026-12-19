@@ -19,12 +19,16 @@ export class PixiStage {
   private paused = false;
   private reduced = false;
   private ready = false;
+  private destroyed = false;
+  private stopMode?: () => void;
+  private stopStage?: () => void;
   frames = 0;
 
   constructor(private session: GameSession) {}
 
   async init(host: HTMLElement, scale: number, fps: number) {
     this.atlas = await Atlas.load('./assets/');
+    if (this.destroyed) return;
     this.scale = scale;
     await this.app.init({
       width: STAGE_W,
@@ -36,8 +40,13 @@ export class PixiStage {
       roundPixels: true,
       preference: 'webgl',
       powerPreference: 'low-power',
+      autoStart: false,
       hello: false,
     });
+    if (this.destroyed) {
+      this.app.destroy(true, { children: true });
+      return;
+    }
     this.canvas = this.app.canvas;
     this.canvas.style.imageRendering = 'pixelated';
     this.canvas.style.display = 'block';
@@ -45,9 +54,12 @@ export class PixiStage {
     this.applyCssSize();
     this.setFps(fps);
     this.app.ticker.add((t) => this.render(t.deltaMS / 1000));
-    this.session.modeChanged.on(() => this.rebuild());
+    this.stopMode = this.session.modeChanged.on(() => this.rebuild());
     this.ready = true;
     this.rebuild();
+    this.render(0);
+    this.app.renderer.render(this.app.stage);
+    if (!this.paused) this.app.ticker.start();
   }
 
   /** A simulação avisa quando avançou, para a interpolação começar do zero. */
@@ -56,24 +68,28 @@ export class PixiStage {
   }
 
   private rebuild() {
+    if (!this.ready || this.destroyed) return;
+    this.stopStage?.();
+    this.stopStage = undefined;
     this.view?.destroy();
     this.view = null;
     const s = this.session;
     if (s.mode === 'hunt' && s.hunt) {
       const v = new CombatView(this.atlas, s.hunt);
       v.showNumbers = s.state.settings.showDamageNumbers;
+      v.setPaused(this.paused);
       this.view = v;
       // a caçada pode trocar de estágio (avanço automático): recria a cena
-      const unsub = s.hunt.events.on((e) => {
+      this.stopStage = s.hunt.events.on((e) => {
         if (e.type === 'stageChanged' && this.view === v) {
-          unsub();
-          queueMicrotask(() => this.rebuild());
+          queueMicrotask(() => {
+            if (this.view === v) this.rebuild();
+          });
         }
       });
     } else this.view = new RestView(this.atlas, s.rest);
     this.view.root.label = 'scene';
-    (this.view instanceof CombatView ? this.view.view : this.view.view).reduced = this.reduced;
-    this.app.stage.removeChildren();
+    this.view.view.reduced = this.reduced;
     this.app.stage.addChild(this.view.root);
   }
 
@@ -91,7 +107,7 @@ export class PixiStage {
 
   setReducedEffects(on: boolean) {
     this.reduced = on;
-    if (this.view) (this.view instanceof CombatView ? this.view.view : this.view.view).reduced = on;
+    if (this.view) this.view.view.reduced = on;
   }
 
   setShowNumbers(on: boolean) {
@@ -113,9 +129,10 @@ export class PixiStage {
 
   /** Pausa só a renderização; a simulação continua no seu próprio relógio. */
   setPaused(p: boolean) {
-    if (!this.ready) return;
     if (p === this.paused) return;
     this.paused = p;
+    if (!this.ready) return;
+    if (this.view instanceof CombatView) this.view.setPaused(p);
     if (p) this.app.ticker.stop();
     else this.app.ticker.start();
   }
@@ -129,5 +146,16 @@ export class PixiStage {
   snapshot(): string {
     this.app.renderer.render(this.app.stage);
     return this.canvas.toDataURL('image/png');
+  }
+
+  destroy() {
+    if (this.destroyed) return;
+    this.destroyed = true;
+    this.stopMode?.();
+    this.stopStage?.();
+    this.view?.destroy();
+    this.view = null;
+    if (this.ready) this.app.destroy(true, { children: true });
+    this.ready = false;
   }
 }

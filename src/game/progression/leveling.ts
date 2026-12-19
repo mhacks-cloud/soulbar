@@ -7,7 +7,8 @@ export const TALENT_POINTS_PER_LEVEL = 1;
 export const SKILL_POINTS_PER_LEVEL = 1;
 
 export function xpToNext(level: number): number {
-  return Math.round(40 * Math.pow(level, 1.6) + 20);
+  const safeLevel = Number.isFinite(level) ? Math.min(MAX_LEVEL, Math.max(1, Math.trunc(level))) : 1;
+  return Math.round(40 * Math.pow(safeLevel, 1.6) + 20);
 }
 
 export interface LevelState {
@@ -20,7 +21,8 @@ export interface LevelState {
 
 /** Aplica XP e retorna quantos níveis foram ganhos (mutando o estado). */
 export function gainXp(s: LevelState, amount: number): number {
-  if (!(amount > 0)) return 0;
+  if (!Number.isFinite(amount) || amount <= 0) return 0;
+  if (!Number.isFinite(s.level) || !Number.isFinite(s.xp) || s.level < 1 || s.xp < 0) return 0;
   s.xp += amount;
   let gained = 0;
   while (s.level < MAX_LEVEL && s.xp >= xpToNext(s.level)) {
@@ -37,7 +39,7 @@ export function gainXp(s: LevelState, amount: number): number {
 
 /** Maestria (habilidade, arma, proficiência de classe): nível a partir do XP acumulado. */
 export function masteryLevel(xp: number): { level: number; into: number; need: number } {
-  let level = 0, rest = xp;
+  let level = 0, rest = Number.isFinite(xp) ? Math.max(0, xp) : 0;
   for (;;) {
     const need = Math.round(30 * Math.pow(level + 1, 1.45));
     if (rest < need || level >= 50) return { level, into: rest, need };
@@ -55,5 +57,5 @@ export const SOUL_SOURCES = {
 } as const;
 
 export function soulLevel(points: number): number {
-  return Math.floor(Math.sqrt(points * 2));
+  return Number.isFinite(points) && points > 0 ? Math.floor(Math.sqrt(points) * Math.SQRT2) : 0;
 }
