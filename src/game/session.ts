@@ -35,6 +35,7 @@ export class GameSession {
   private dirty = false;
   private saveTimer = 0;
   private playAcc = 0;
+  private bagFullWarned = false;
   version = 0;
 
   constructor(state: GameState = newGame(), private saver?: SaveManager) {
@@ -279,9 +280,12 @@ export class GameSession {
     const c = this.state.character;
     if ([...c.inventory, ...equippedItems(c.equipment)].some((owned) => owned.uid === item.uid)) return false;
     if (c.inventory.length >= INVENTORY_CAPACITY) {
-      this.toast('A mochila está cheia.', 'warn');
+      // um aviso por vez que a mochila enche: repetir a cada item cobriria a tela em caçadas longas
+      if (!this.bagFullWarned) this.toast('A mochila está cheia. Novos itens serão perdidos até você liberar espaço.', 'warn');
+      this.bagFullWarned = true;
       return false;
     }
+    this.bagFullWarned = false;
     c.inventory.push(item);
     this.toast(`Item: ${item.name}`, 'loot');
     if (publish) this.notify();

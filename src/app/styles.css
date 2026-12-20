@@ -302,7 +302,7 @@ button { font-family: inherit; }
 
 /* inventário */
 .sb-inventory-grid { display: grid; grid-template-columns: 122px 147px minmax(0, 1fr); gap: 6px; margin-block: 3px; }
-.sb-slot { display: flex; flex-direction: column; align-items: flex-start; padding: 1px 3px; text-align: left; min-height: 18px; }
+.sb-slot { display: flex; flex: none; flex-direction: column; align-items: flex-start; padding: 1px 3px; text-align: left; min-height: 18px; }
 .sb-slot.sel { border-color: var(--crimson2); }
 .sb-slot-name { font-size: 9px; color: var(--silver); }
 .sb-list { display: flex; flex-direction: column; gap: 2px; max-height: 150px; overflow: auto; }
@@ -325,7 +325,7 @@ button { font-family: inherit; }
 /* habilidades */
 .sb-tabs { display: flex; gap: 3px; align-items: center; margin-bottom: 4px; }
 .sb-skill-list { width: 157px; max-height: 176px; overflow: auto; }
-.sb-skill { display: flex; justify-content: space-between; gap: 3px; padding: 2px 4px; text-align: left; }
+.sb-skill { display: flex; flex: none; justify-content: space-between; gap: 3px; padding: 2px 4px; text-align: left; }
 .sb-skill .sb-small { white-space: nowrap; }
 .sb-skill.sel { border-color: var(--crimson2); background: #2a1219; }
 .sb-skill.locked { opacity: 0.55; }

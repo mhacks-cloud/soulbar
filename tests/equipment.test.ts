@@ -124,6 +124,21 @@ describe('mochila e equipamento', () => {
     expect(session.state.character.inventory).toEqual(existing);
   });
 
+  it('avisa uma vez quando a mochila enche e volta a avisar só depois de liberar espaço', () => {
+    const session = sessionFor('warrior');
+    const rng = new Rng(21);
+    const boot = () => makeItem('wanderer_boots', 'common', 1, rng);
+    const warnings: string[] = [];
+    session.toasts.on((toast) => { if (toast.kind === 'warn') warnings.push(toast.text); });
+    for (let count = 0; count < INVENTORY_CAPACITY; count++) session.addItem(boot());
+    for (let count = 0; count < 50; count++) expect(session.addItem(boot())).toBe(false);
+    expect(warnings).toHaveLength(1);
+    session.discardItem(session.state.character.inventory[0].uid);
+    expect(session.addItem(boot())).toBe(true);
+    expect(session.addItem(boot())).toBe(false);
+    expect(warnings).toHaveLength(2);
+  });
+
   it('altera alcance e compatibilidade da arma e expõe bônus específicos de habilidade', () => {
     const spear = item('watch_spear');
     const hammer = item('gravestone_hammer', 'common', 3, 2);

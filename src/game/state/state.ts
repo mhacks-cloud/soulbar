@@ -138,6 +138,20 @@ export function defaultPriorities(classId: ClassId): PriorityRule[] {
   return [...signature.slice(0, fallback), ...custom, ...signature.slice(fallback)];
 }
 
+/**
+ * Saves anteriores à v2 não têm regras para as habilidades novas, e sem regra o
+ * combate automático nunca as usa. Quem não mexeu nas regras recebe o padrão
+ * atual; quem personalizou mantém tudo e ganha as novas no fim da lista.
+ */
+function upgradePriorities(classId: ClassId, rules: PriorityRule[]): PriorityRule[] {
+  const key = (list: PriorityRule[]) => JSON.stringify(list.map((r) => [r.skill, r.condition.type, 'value' in r.condition ? r.condition.value : null, r.enabled]));
+  if (key(rules) === key(signaturePriorities(classId))) return defaultPriorities(classId);
+  const covered = new Set(rules.map((rule) => rule.skill));
+  // regras antigas removidas de propósito não voltam: só entram habilidades que a v0.0.1 não tinha
+  const previous = new Set(signaturePriorities(classId).map((rule) => rule.skill));
+  return [...rules, ...defaultPriorities(classId).filter((rule) => !covered.has(rule.skill) && !previous.has(rule.skill))];
+}
+
 export function newGame(now = Date.now()): GameState {
   return {
     version: SAVE_VERSION,
@@ -249,6 +263,7 @@ export function migrate(raw: Partial<GameState> & { version?: number }): GameSta
   }
   s.settings.autoAdvance = c.huntMode === 'advance';
   if (s.classId) {
+    if ((raw.version ?? 0) < 2) c.priorities = upgradePriorities(s.classId, c.priorities);
     for (const id of CLASSES[s.classId].skills) {
       if (!c.skills[id] && SKILLS[id].unlockLevel <= c.level) c.skills[id] = { rank: 1, upgrades: {}, masteryXp: 0 };
     }

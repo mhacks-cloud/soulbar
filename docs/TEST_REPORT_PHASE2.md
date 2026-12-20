@@ -1,6 +1,84 @@
 # Relatório de testes — SOULBAR v0.0.2
 
-## Execução em 19/12/2026
+## Auditoria nativa no Windows em 20/12/2026
+
+Feita em clones separados, com identificadores de teste próprios e cópia de um save v0.0.1 real (Guerreiro nível 16, mochila 60/60). Windows 10 Pro 22H2, tela de 1920×1200 a 125% de DPI, 12 threads. Nesta seção, **0.0.2 original** é o commit `c56e322` e **0.0.2 corrigida** inclui as correções abaixo. A seção seguinte conserva o relatório original, feito sem janela nativa.
+
+### Defeitos encontrados e corrigidos
+
+| Defeito | Efeito medido | Correção |
+|---|---|---|
+| Saves migrados não recebiam regras para as habilidades novas | De 5 a 6 habilidades por classe eram aprendidas, mas nunca usadas pelo combate automático | `migrate()` cria as regras que faltam. Regras personalizadas são mantidas, na mesma ordem |
+| Aviso de mochila cheia repetido a cada item perdido | De 333 a 413 avisos em 2 h simuladas | Um aviso por vez que a mochila enche |
+| Linhas do Inventário espremidas | Nome do item equipado e raridade cortados | As linhas mantêm a altura e a lista rola. Nenhuma das 71 linhas cortada |
+
+### Erro "Acesso negado" do Tauri
+
+O defeito não está no SOULBAR. Na inicialização, o Tauri cria a pasta de dados do WebView2 em `%LOCALAPPDATA%\<identificador>` (`create_dir_all` em `tauri-2.13.1/src/manager/webview.rs:595`). O ensaio anterior rodou numa sandbox `workspace-write`, que só permite gravar na pasta de trabalho. Essa criação falha e o processo termina com `Failed to setup app: Acesso negado. (os error 5)`, em `app.rs:1573`.
+
+O erro foi reproduzido com a mesma mensagem e a mesma linha executando o binário com integridade baixa, que também não pode gravar em `%LOCALAPPDATA%`. O mesmo binário, com permissões normais, abre. Para testar a janela nativa, execute o SOULBAR fora da sandbox.
+
+### Resultados
+
+| Verificação | Resultado |
+|---|---|
+| TypeScript, Vitest e Rust | Passaram: 93/93 e 9/9 na corrigida |
+| 49 hashes visuais | 49/49 iguais à v0.0.1 |
+| Transparência | Passou, com capturas reais sobre outras janelas |
+| Passagem de cliques (0.0.2 original) | 1.658 de 1.662 pontos, em 10 situações: descanso, oito menus e combate. Os 4 divergentes ficam na altura dos personagens, que se movem entre o cálculo e a leitura. Nos 3 do descanso e dos menus, a releitura deu resultado diferente. O do combate não foi relido |
+| Passagem de cliques (0.0.2 corrigida) | 1.652 de 1.657 pontos nas mesmas 10 situações. Dois divergentes são da altura dos personagens e três são descritos abaixo |
+| Proporção 3:1 e posição | Base e borda direita fixas nas escalas de 0,75× a 3×. Arredondamento de até 1 px em 0,75× e 1,25× |
+| Arraste, reposicionar, sempre no topo e mostrar na barra de tarefas | Passaram |
+| Ocultar por tempo | A janela voltou sozinha depois de 1 min |
+| Oito menus | Abrem acima da faixa, sem mover o chão |
+| Quatro classes | Seleção, caçada e chefe na janela nativa, sem erros de console |
+| 39 habilidades | 39/39 disparam, consomem mana, entram em recarga e têm efeito (simulação) |
+| Equipamentos e presets | Equipar, melhor conjunto, atributos e troca de preset sem perder nem duplicar itens |
+| Caçadas | 2 h simuladas por classe com três sementes: sem travas nem valores inválidos |
+| Save e migração em SQLite | Progresso preservado, cópia `main:pre-migration-v1` gravada e estado igual ao reabrir |
+
+### Ocorrência isolada, sem causa confirmada
+
+Em uma abertura da 0.0.2 corrigida, durante uma compilação, três pontos da copa da cerejeira deixaram o clique passar por cerca de 0,6 s cada. Os pontos seguintes responderam normalmente. Não se repetiu em 15 aberturas posteriores (10 da corrigida e 5 da v0.0.1) com o computador livre, sob carga artificial e durante outra compilação. Nessas 15, o único ponto divergente foi o de um personagem que anda, nas duas versões. Vale observar no uso diário.
+
+### Desempenho nas mesmas condições
+
+Executáveis de release, mesmo save, escala 1×, 30 FPS, sem uso do computador durante a amostra. Soma do processo do jogo e do WebView2. CPU em porcentagem de um núcleo, uma entrada por rodada.
+
+| Cenário | Métrica | v0.0.1 | 0.0.2 original | 0.0.2 corrigida |
+|---|---|---:|---:|---:|
+| Descanso | CPU | 10,0 · 8,3 | 9,3 · 8,1 | 8,4 · 8,9 |
+| Descanso | RAM privada (MB) | 181 · 191 | 191 · 190 | 185 · 196 |
+| Caçada | CPU | 9,7 · 8,4 · 10,9 | 10,1 · 8,9 · 10,9 | 9,8 · 9,4 · 8,9 |
+| Caçada | RAM privada (MB) | 207 · 203 · 203 | 211 · 212 · 212 | 206 · 209 · 211 |
+| Seleção de classe | CPU | 9,3 · 9,2 · 9,3 | 9,8 · 8,4 · 9,3 | 9,1 · 9,4 · 9,3 |
+| Seleção de classe | RAM privada (MB) | 209 · 206 · 200 | 206 · 212 · 207 | 204 · 208 · 208 |
+
+A GPU ficou entre 1% e 3% em todas as versões. As diferenças de CPU são menores que a variação entre rodadas: não há melhora nem piora mensurável. A 0.0.2 usa alguns MB a mais de RAM na caçada. Uma rodada de descanso foi descartada porque houve uso do mouse durante a medição.
+
+### Uso prolongado
+
+45 min reais, com a v0.0.1 e a 0.0.2 corrigida abertas ao mesmo tempo, ambas em caçada. Do minuto 21 ao 31 as janelas ficaram ocultas.
+
+| | v0.0.1 | 0.0.2 corrigida |
+|---|---:|---:|
+| RAM privada no minuto 1 e no 45 | 202 → 208 MB | 204 → 212 MB |
+| Heap JavaScript | 7,0 → 7,7 MB | 7,2 → 8,2 MB |
+| Ritmo da simulação (1 = tempo real) | 0,999–1,001 | 0,999–1,001 |
+| Erros | 0 | 0 |
+
+### Pontos para decisão de design
+
+- **Mochila cheia:** a 0.0.2 perde todo item novo, mesmo um mais raro. A v0.0.1 descartava o mais antigo.
+- **Guerreiro:** em 2 h simuladas, caiu 17–18 vezes, contra 12–13 na v0.0.1, e chegou ao nível 10 cerca de 11% mais tarde.
+- **Habilidades em área com condição de 3 inimigos** (Meteoro, Chuva de Flechas, Julgamento e outras) não disparam sozinhas no estágio 1.0, porque as ondas raramente juntam três alvos. Já era assim com as três citadas na v0.0.1.
+- Na barra de combate, os nomes longos aparecem cortados. O nome completo fica na dica do botão.
+
+### Não testado
+
+Windows 11, mais de um monitor, outros DPIs, barra de tarefas em outra posição ou com ocultação automática, itens do menu da bandeja e execução do instalador.
+
+## Relatório original, em 19/12/2026
 
 Comparação com a tag anotada `v0.0.1`, cujo commit é `4ed1a0b2c80c08ea70f08e8d06c7809e4c437bf9`. As duas versões foram executadas no mesmo ambiente Windows, com Node.js 26.14.0, Vitest 5.1.2 e Rust 1.100.1 (MSVC).
 

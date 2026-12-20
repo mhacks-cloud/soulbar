@@ -4,6 +4,7 @@ import { checksum, chooseClass, deserialize, migrate, newGame, SAVE_VERSION, Sav
 import { MemoryStore } from '../src/persistence/store';
 import { SaveManager } from '../src/persistence/saveManager';
 import { GameSession } from '../src/game/session';
+import { CLASSES } from '../src/game/data';
 import v1 from './fixtures/save-v0.0.1.json';
 
 const v1Save = JSON.stringify(v1);
@@ -46,13 +47,35 @@ describe('serialização', () => {
     expect(v1.v).toBe(1);
     expect(state.version).toBe(SAVE_VERSION);
     expect(state.classId).toBe(old.classId);
-    expect(state.character).toMatchObject(old.character);
+    const { priorities, ...progress } = old.character;
+    expect(state.character).toMatchObject(progress);
+    // regras antigas continuam todas na mesma ordem, agora com as habilidades novas
+    const known = new Set(priorities.map((rule: { skill: string }) => rule.skill));
+    expect(state.character.priorities.filter((rule) => known.has(rule.skill))).toEqual(priorities);
+    expect(new Set(state.character.priorities.map((rule) => rule.skill))).toEqual(new Set(CLASSES.warrior.skills));
     expect(state.character.huntMode).toBe('farm');
     expect(state.character.combatSettings).toEqual({ manaReserve: 0, targeting: 'nearest' });
     expect(state.soul).toEqual(old.soul);
     expect(state.settings).toEqual(old.settings);
     expect(state.world).toEqual(old.world);
     expect(deserialize(serialize(state))).toEqual(state);
+  });
+
+  it('mantém regras personalizadas da v0.0.1 e acrescenta as habilidades novas depois delas', () => {
+    const old = JSON.parse(v1.body);
+    // o jogador removeu w_charge, desligou w_warcry e inverteu a ordem
+    const custom = old.character.priorities
+      .filter((rule: { skill: string }) => rule.skill !== 'w_charge')
+      .map((rule: { skill: string }) => (rule.skill === 'w_warcry' ? { ...rule, enabled: false } : rule))
+      .reverse();
+    const state = migrate({ ...old, character: { ...old.character, priorities: custom } });
+    expect(state.character.priorities.slice(0, custom.length)).toEqual(custom);
+    const added = state.character.priorities.slice(custom.length).map((rule) => rule.skill);
+    expect(added).toContain('w_heavy');
+    expect(added).not.toContain('w_charge');
+    // um save que já é v2 não é alterado, mesmo com regras removidas pelo jogador
+    const again = migrate({ ...state, character: { ...state.character, priorities: custom } });
+    expect(again.character.priorities).toEqual(custom);
   });
 
   it('preserva a seleção explícita e as configurações novas no round trip', () => {

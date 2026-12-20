@@ -72,5 +72,5 @@ Toda a arte vem de `tools/sprites/`, um gerador em TypeScript que desenha pixel 
 
 - **Tauri**: `rusqlite` (embutido) em `%APPDATA%\com.soulbar.desktop\soulbar.db` com WAL. Cada gravação é uma linha nova, e o banco guarda as 10 últimas por slot.
 - **Envelope** `{v, sum, body}` com FNV-1a. Na leitura, `SaveManager.load()` tenta do mais recente para o mais antigo e informa `source: latest | backup | new`.
-- `migrate()` preenche os campos novos e desbloqueia habilidades compatíveis com classe e nível do personagem. Conserva o progresso, os itens e as preferências antigos.
+- `migrate()` preenche os campos novos e desbloqueia habilidades compatíveis com classe e nível do personagem. Conserva o progresso, os itens e as preferências antigos. Em saves anteriores à v2, também cria regras de combate automático para as habilidades que a v0.0.1 não tinha: quem usava as regras padrão recebe o padrão atual, e quem personalizou mantém as suas e ganha as novas no fim da lista.
 - Antes da primeira gravação no formato v2, `SaveManager` preserva o envelope antigo no slot `main:pre-migration-v1`, fora da rotação normal. Se a cópia falhar, a gravação aguarda nova tentativa. Se o histórico principal ficar ilegível, a leitura tenta também a cópia da migração.
