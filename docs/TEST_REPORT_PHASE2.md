@@ -2,7 +2,7 @@
 
 ## Auditoria nativa no Windows em 20/12/2026
 
-Feita em clones separados, com identificadores de teste próprios e cópia de um save v0.0.1 real (Guerreiro nível 16, mochila 60/60). Windows 10 Pro 22H2, tela de 1920×1200 a 125% de DPI, 12 threads. Nesta seção, **0.0.2 original** é o commit `c56e322` e **0.0.2 corrigida** inclui as correções abaixo (commit `5a6fb30`). O loot automático e o ajuste do Guerreiro vieram depois e têm [seção própria](#loot-automático-e-guerreiro-em-20122026). A seção seguinte conserva o relatório original, feito sem janela nativa.
+Feita em clones separados, com identificadores de teste próprios e cópia de um save v0.0.1 real (Guerreiro nível 16, mochila 60/60). Windows 10 Pro 22H2, tela de 1920×1200 a 125% de DPI, 12 threads. Nesta seção, **0.0.2 original** é o commit `671ac95` e **0.0.2 corrigida** inclui as correções abaixo (commit `b83bdd5`). O loot automático e o ajuste do Guerreiro vieram depois e têm [seção própria](#loot-automático-e-guerreiro-em-20122026). A seção seguinte conserva o relatório original, feito sem janela nativa.
 
 ### Defeitos encontrados e corrigidos
 
