@@ -1,6 +1,7 @@
 // Estado persistente do jogo + criação, migração e (de)serialização com checksum.
 import { CLASSES, SKILLS } from '../data';
-import { CLASS_IDS, type Attributes, type Build, type ClassId, type CombatSettings, type ItemInstance, type PriorityRule, type SlotId } from '../types';
+import { newLootReport, normalizeLootReport, normalizeLootRules } from '../autoLoot';
+import { CLASS_IDS, type Attributes, type Build, type ClassId, type CombatSettings, type ItemInstance, type LootReport, type LootRules, type PriorityRule, type SlotId } from '../types';
 import type { HuntMode } from '../hunt/hunt';
 import type { SkillProgress } from '../progression/skills';
 
@@ -46,6 +47,8 @@ export interface GameState {
     activeSkills?: string[];
     combatSettings?: CombatSettings;
     huntMode?: HuntMode;
+    lootRules: LootRules;
+    lootReport: LootReport;
     builds: Build[];
   };
   soul: { points: number; milestones: string[] };
@@ -166,6 +169,8 @@ export function newGame(now = Date.now()): GameState {
       talents: {}, skills: {}, weaponMastery: {}, classProficiency: 0,
       equipment: {}, inventory: [], materials: {}, priorities: [], builds: [],
       combatSettings: normalizeCombatSettings(),
+      lootRules: normalizeLootRules(),
+      lootReport: newLootReport(now),
     },
     soul: { points: 0, milestones: [] },
     world: { location: 'rest', stage: '1.0', unlocked: ['1.0'], cleared: [], discovered: ['rest_area'] },
@@ -249,6 +254,8 @@ export function migrate(raw: Partial<GameState> & { version?: number }): GameSta
       attributes: { ...base.character.attributes, ...raw.character?.attributes },
       skills: { ...raw.character?.skills },
       combatSettings: normalizeCombatSettings(raw.character?.combatSettings),
+      lootRules: normalizeLootRules(raw.character?.lootRules),
+      lootReport: normalizeLootReport(raw.character?.lootReport, Date.now()),
     },
     soul: { ...base.soul, ...(raw.soul ?? {}) },
     world: { ...base.world, ...(raw.world ?? {}) },

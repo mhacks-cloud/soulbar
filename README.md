@@ -103,6 +103,7 @@ Roda os testes e gera:
 - **Caçar**: Mundos → 1.0. Escolha avançar, repetir a etapa para coletar recursos ou voltar ao descanso depois do chefe. A casinha permite parar a qualquer momento.
 - **Habilidades**: use a barra manual durante a caçada. No menu Habilidades, escolha as habilidades ativas, a reserva de mana e as regras automáticas. Configure cada regra com uma condição de vida, número de inimigos ou contexto de chefe.
 - **Equipar**: filtre o inventário, confira os atributos que mudam e equipe a peça escolhida. Use Favorito para impedir descarte, substituição e desequipagem acidentais. O menu Builds permite gravar e aplicar presets com as peças que você já possui.
+- **Loot automático**: em Inventário, use o botão **Loot** ao lado de "Mochila". Escolha as raridades que podem ser vendidas e se itens inferiores podem ser substituídos. As regras só agem com a mochila cheia, e o relatório mostra o que foi vendido, descartado ou perdido.
 - **Bandeja**: um clique no ícone mostra a janela. O menu (botão direito) tem "Mostrar / Ocultar", "Reposicionar no canto", "Sempre no topo" e "Sair do SOULBAR".
 - **Save**: automático a cada 30 s, ao trocar de área e ao sair. Fica em `%APPDATA%\com.soulbar.desktop\soulbar.db`.
 

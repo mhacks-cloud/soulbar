@@ -5,7 +5,7 @@
     "title": "Lâmina da Linha de Frente",
     "description": "Combatente resistente que protege o grupo na linha de frente. Domina espadas, escudos, lanças, machados e martelos.",
     "row": "front",
-    "base": { "maxHp": 180, "maxMp": 40, "atk": 16, "matk": 4, "def": 14, "res": 6, "crit": 0.05, "critDmg": 1.5, "haste": 0, "accuracy": 0.95, "dodge": 0.03, "block": 0.12, "hpRegen": 1.2, "mpRegen": 0.6, "moveSpeed": 46 },
+    "base": { "maxHp": 180, "maxMp": 40, "atk": 16, "matk": 4, "def": 14, "res": 6, "crit": 0.05, "critDmg": 1.5, "haste": 0, "accuracy": 0.95, "dodge": 0.03, "block": 0.12, "hpRegen": 1.2, "mpRegen": 1.5, "moveSpeed": 46 },
     "perLevel": { "maxHp": 22, "maxMp": 3, "atk": 2.4, "def": 1.6, "res": 0.6 },
     "attributeScaling": { "str": { "atk": 1.2, "maxHp": 2 }, "vit": { "maxHp": 9, "def": 0.4 }, "dex": { "crit": 0.002, "accuracy": 0.002 }, "int": { "matk": 1 }, "wis": { "maxMp": 3, "mpRegen": 0.05 } },
     "basicAttack": { "range": 22, "cooldown": 1.1, "power": 1.0, "kind": "melee", "windup": 0.25 },

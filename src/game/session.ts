@@ -12,8 +12,9 @@ import { canUpgrade } from './progression/skills';
 import { heroStats, refreshHeroLoadout } from './combat/factory';
 import { comparisonScore, equippedItems, equipmentPreset, equippedWeapon, INVENTORY_CAPACITY, planEquipment, slotsFor, statChanges, type EquipmentComparison } from './equipment';
 import { rollDrops } from './loot';
+import { newLootReport, normalizeLootRules, protectedUids, recordLoot, resolveFullBag, sellPrice } from './autoLoot';
 import { chooseClass, newGame, normalizeCombatSettings, type GameState, type Settings } from './state/state';
-import type { AttributeKey, Build, BuildPurpose, ClassId, CombatSettings, EquipmentPreset, ItemInstance, PriorityRule, SlotId } from './types';
+import type { AttributeKey, Build, BuildPurpose, ClassId, CombatSettings, EquipmentPreset, ItemInstance, LootRules, PriorityRule, SlotId } from './types';
 import type { SaveManager } from '../persistence/saveManager';
 
 export type Toast = { id: number; text: string; kind: 'info' | 'level' | 'loot' | 'stage' | 'warn' };
@@ -35,7 +36,8 @@ export class GameSession {
   private dirty = false;
   private saveTimer = 0;
   private playAcc = 0;
-  private bagFullWarned = false;
+  /** Avisos já dados desde que a mochila encheu: repetir a cada item cobriria a tela em caçadas longas. */
+  private bagNotices = new Set<'auto' | 'lost'>();
   version = 0;
 
   constructor(state: GameState = newGame(), private saver?: SaveManager) {
@@ -280,16 +282,43 @@ export class GameSession {
     const c = this.state.character;
     if ([...c.inventory, ...equippedItems(c.equipment)].some((owned) => owned.uid === item.uid)) return false;
     if (c.inventory.length >= INVENTORY_CAPACITY) {
-      // um aviso por vez que a mochila enche: repetir a cada item cobriria a tela em caçadas longas
-      if (!this.bagFullWarned) this.toast('A mochila está cheia. Novos itens serão perdidos até você liberar espaço.', 'warn');
-      this.bagFullWarned = true;
-      return false;
-    }
-    this.bagFullWarned = false;
+      if (!this.makeRoom(item)) {
+        if (publish) this.notify();
+        return false;
+      }
+    } else this.bagNotices.clear();
     c.inventory.push(item);
     this.toast(`Item: ${item.name}`, 'loot');
     if (publish) this.notify();
     return true;
+  }
+
+  /** Aplica as regras de loot na mochila cheia. Retorna se o achado pode entrar. */
+  private makeRoom(item: ItemInstance): boolean {
+    const { classId, character: c } = this.state;
+    const { action, removed } = resolveFullBag(classId, c.inventory, item, c.lootRules, protectedUids(c.builds));
+    const gold = action === 'sold' ? sellPrice(removed, classId ? heroStats(this.state).sellValue : 0) : undefined;
+    if (gold) c.gold += gold;
+    recordLoot(c.lootReport, action, removed, gold);
+    if (removed !== item) c.inventory.splice(c.inventory.indexOf(removed), 1);
+    const notice = action === 'lost' ? 'lost' : 'auto';
+    if (!this.bagNotices.has(notice)) {
+      this.bagNotices.add(notice);
+      if (notice === 'lost') this.toast('A mochila está cheia e itens estão sendo perdidos. Libere espaço ou ajuste o loot automático.', 'warn');
+      else this.toast('Mochila cheia: loot automático em ação. Veja o relatório no Inventário.', 'info');
+    }
+    return removed !== item;
+  }
+
+  setLootRules(rules: Partial<LootRules>) {
+    const c = this.state.character;
+    c.lootRules = normalizeLootRules({ ...c.lootRules, ...rules });
+    this.notify();
+  }
+
+  clearLootReport() {
+    this.state.character.lootReport = newLootReport(Date.now());
+    this.notify();
   }
 
   // ---------------------------------------------------------------- progressão (ações da UI)

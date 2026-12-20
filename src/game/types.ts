@@ -236,6 +236,35 @@ export interface ItemInstance {
   favorite?: boolean;
 }
 
+/** O que fazer com os achados quando a mochila está cheia. Tudo desligado por padrão. */
+export interface LootRules {
+  sellRarities: RarityId[];
+  replaceInferior: boolean;
+}
+
+/** `sold`: vendido. `replaced`: saiu da mochila para dar lugar a um melhor. `lost`: achado que não coube. */
+export type LootAction = 'sold' | 'replaced' | 'lost';
+
+export interface LootReportEntry {
+  action: LootAction;
+  name: string;
+  rarity: RarityId;
+  level: number;
+  gold?: number;
+}
+
+export interface LootReport {
+  since: number;
+  sold: number;
+  gold: number;
+  replaced: number;
+  lost: number;
+  /** Totais por raridade: a lista curta de itens não mostraria a perda de um raro horas atrás. */
+  rarities: Record<LootAction, Partial<Record<RarityId, number>>>;
+  /** Os mais recentes ficam no fim. */
+  entries: LootReportEntry[];
+}
+
 export type EquipmentMap = Partial<Record<SlotId, ItemInstance | null>>;
 export type EquipmentPreset = Partial<Record<SlotId, string | null>>;
 

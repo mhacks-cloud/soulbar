@@ -2,7 +2,7 @@
 
 ## Auditoria nativa no Windows em 20/12/2026
 
-Feita em clones separados, com identificadores de teste próprios e cópia de um save v0.0.1 real (Guerreiro nível 16, mochila 60/60). Windows 10 Pro 22H2, tela de 1920×1200 a 125% de DPI, 12 threads. Nesta seção, **0.0.2 original** é o commit `c56e322` e **0.0.2 corrigida** inclui as correções abaixo. A seção seguinte conserva o relatório original, feito sem janela nativa.
+Feita em clones separados, com identificadores de teste próprios e cópia de um save v0.0.1 real (Guerreiro nível 16, mochila 60/60). Windows 10 Pro 22H2, tela de 1920×1200 a 125% de DPI, 12 threads. Nesta seção, **0.0.2 original** é o commit `c56e322` e **0.0.2 corrigida** inclui as correções abaixo (commit `5a6fb30`). O loot automático e o ajuste do Guerreiro vieram depois e têm [seção própria](#loot-automático-e-guerreiro-em-20122026). A seção seguinte conserva o relatório original, feito sem janela nativa.
 
 ### Defeitos encontrados e corrigidos
 
@@ -69,14 +69,45 @@ A GPU ficou entre 1% e 3% em todas as versões. As diferenças de CPU são menor
 
 ### Pontos para decisão de design
 
-- **Mochila cheia:** a 0.0.2 perde todo item novo, mesmo um mais raro. A v0.0.1 descartava o mais antigo.
-- **Guerreiro:** em 2 h simuladas, caiu 17–18 vezes, contra 12–13 na v0.0.1, e chegou ao nível 10 cerca de 11% mais tarde.
 - **Habilidades em área com condição de 3 inimigos** (Meteoro, Chuva de Flechas, Julgamento e outras) não disparam sozinhas no estágio 1.0, porque as ondas raramente juntam três alvos. Já era assim com as três citadas na v0.0.1.
 - Na barra de combate, os nomes longos aparecem cortados. O nome completo fica na dica do botão.
 
 ### Não testado
 
 Windows 11, mais de um monitor, outros DPIs, barra de tarefas em outra posição ou com ocultação automática, itens do menu da bandeja e execução do instalador.
+
+## Loot automático e Guerreiro, em 20/12/2026
+
+### Loot automático
+
+| Verificação | Resultado |
+|---|---|
+| Testes automatizados | 12 testes em `tests/auto-loot.test.ts` |
+| Simulação: 4 classes × 4 combinações de regras × 6 h (96 h) | Nenhuma violação: no máximo um item sai por achado e só com a mochila cheia, nunca por um achado de raridade menor; favoritos, equipados e itens de builds preservados; ouro recebido igual ao do relatório |
+| Janela nativa, cópia de um save v0.0.1 (nível 16, mochila 60/60) | Regras vazias na migração. Com Comum, Incomum e substituição ligados, 1 h simulada dentro do jogo: 258 vendidos (+1.972 de ouro), 17 descartados e 8 perdidos, todos raros com outros iguais ou melhores na mochila. Item protegido e equipamento intactos; regras e relatório iguais ao reabrir |
+| Passagem de cliques | Painel de loot 169/170, descanso 158/159, Inventário 164/164, combate 169/169. O ponto divergente é o do personagem que anda |
+
+Com só a venda ligada, a mochila acaba cheia de raridades não escolhidas e até um épico pode ser perdido. Ligar também a substituição evita isso.
+
+### Guerreiro
+
+As habilidades foram de 4 para 10 sem mudar a regeneração de mana. O Guerreiro passava 84% do tempo sem mana para o Talho Carmesim (66% na v0.0.1) e o usava 37% menos. O golpe pesado do novo chefe somava cerca de 3 quedas em 2 h. A correção muda um número: regeneração de mana de 0,6 para 1,5 por segundo. Mudar a ordem das regras ou o custo da Investida quase não teve efeito.
+
+Médias de 16 sementes que não foram usadas na escolha do valor, 2 h simuladas cada:
+
+| Perfil | Métrica | v0.0.1 | 0.0.2 antes | 0.0.2 ajustada |
+|---|---|---:|---:|---:|
+| Sem gastar pontos nem equipar | Quedas | 12,2 | 16,4 | 7,6 |
+| | Minutos até o nível 10 | 22,6 | 25,3 | 23,0 |
+| Com atributos distribuídos | Quedas | 3,5 | 5,4 | 2,6 |
+| | Minutos até o nível 10 | 18,9 | 21,5 | 19,2 |
+| Com atributos e equipamento | Quedas | não medido | 2,2 | 1,4 |
+
+O golpe pesado do chefe não mudou. O ajuste não altera as outras classes, e `tests/balance.test.ts` acompanha esses limites.
+
+### Encerramento da v0.0.1
+
+Uma v0.0.1 aberta em modo de desenvolvimento (`tauri dev`) fechou durante a auditoria. Não foi falha do jogo: o Windows não registrou erro, não há arquivo de crash do WebView2 e o processo foi interrompido de fora, por volta de 01:11. Ao sair pelo menu o jogo sempre grava o save, e dessa vez ele não foi gravado. Reproduzidos na v0.0.1 de teste, os dois casos deixam exatamente essas marcas. Em modo de desenvolvimento o jogo depende do terminal que o abriu e fecha junto com ele; o executável gerado pelo build não depende.
 
 ## Relatório original, em 19/12/2026
 

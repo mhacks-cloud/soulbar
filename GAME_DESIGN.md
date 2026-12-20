@@ -47,6 +47,7 @@ Um RPG idle que mora na área de trabalho: uma faixa de pixel art de cerca de 15
 
 - **11 slots**: arma principal, mão secundária, cabeça, peito, mãos, pernas, pés, colar, anel 1, anel 2, artefato.
 - **7 raridades**: Comum, Incomum, Raro, Épico, Lendário, Profano, Ancestral.
+- **Loot automático** (opcional): com a mochila cheia, vende as raridades escolhidas e pode substituir itens inferiores. Preserva os mais raros e nunca toca em itens equipados, protegidos ou de builds salvas.
 - Drops raros: elites e chefes rolam com bônus de raridade. Materiais servem para o futuro crafting.
 
 ## Interface

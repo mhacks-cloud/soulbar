@@ -1,12 +1,12 @@
 {
   "rarities": [
-    { "id": "common", "name": "Comum", "color": "#c4bcba", "statMult": 1.0 },
-    { "id": "uncommon", "name": "Incomum", "color": "#86cc48", "statMult": 1.15 },
-    { "id": "rare", "name": "Raro", "color": "#7cc3d8", "statMult": 1.35 },
-    { "id": "epic", "name": "Épico", "color": "#b07ce0", "statMult": 1.6 },
-    { "id": "legendary", "name": "Lendário", "color": "#e0b04f", "statMult": 1.9 },
-    { "id": "profane", "name": "Profano", "color": "#d93a4b", "statMult": 2.3 },
-    { "id": "ancestral", "name": "Ancestral", "color": "#fbf8f4", "statMult": 2.8 }
+    { "id": "common", "name": "Comum", "color": "#c4bcba", "statMult": 1.0, "sell": 4 },
+    { "id": "uncommon", "name": "Incomum", "color": "#86cc48", "statMult": 1.15, "sell": 8 },
+    { "id": "rare", "name": "Raro", "color": "#7cc3d8", "statMult": 1.35, "sell": 20 },
+    { "id": "epic", "name": "Épico", "color": "#b07ce0", "statMult": 1.6, "sell": 60 },
+    { "id": "legendary", "name": "Lendário", "color": "#e0b04f", "statMult": 1.9, "sell": 180 },
+    { "id": "profane", "name": "Profano", "color": "#d93a4b", "statMult": 2.3, "sell": 500 },
+    { "id": "ancestral", "name": "Ancestral", "color": "#fbf8f4", "statMult": 2.8, "sell": 1500 }
   ],
   "slots": [
     { "id": "mainHand", "name": "Arma principal" },

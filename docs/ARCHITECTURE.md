@@ -61,7 +61,8 @@ A simulação nunca importa render, app ou desktop, por isso o combate inteiro �
 ### Equipamento, inventário e builds
 
 - `equipment.ts` valida nível, classe, mão principal/secundária e opções de anel. Oferece a arma efetiva ao combate e reúne afixos específicos de habilidade. `loot.ts` gera itens com a semente da sessão, escalando modificadores por `raridade × (1 + 0,035 × (nível − 1))`. O nível do drop considera a região e o tipo de encontro.
-- O inventário tem 60 vagas. Itens favoritos ficam protegidos contra descarte, troca e retirada acidental. Um drop acima da capacidade gera aviso.
+- O inventário tem 60 vagas. Itens favoritos ficam protegidos contra descarte, troca e retirada acidental.
+- `autoLoot.ts` decide o que sai quando um achado encontra a mochila cheia, um item por achado: vende o mais fraco entre as raridades escolhidas (o achado também concorre); se não houver, e a substituição estiver ligada, descarta um item inferior; senão, o achado é perdido. A ordem de valor é raridade, servir para a classe e nível, e um item nunca sai para dar lugar a outro de menor valor. Favoritos e peças de builds salvas ficam de fora, e o equipamento vestido nem chega à função. Regras (`lootRules`) e relatório (`lootReport`) ficam no save; os dois vêm desligados e vazios em saves antigos.
 - Presets referenciam os identificadores das peças que o jogador possui. A aplicação valida a movimentação inteira, atualiza as regras e preserva vida, mana e recargas existentes dentro dos novos limites. A distribuição de pontos salvos é uma referência de leitura.
 
 ## Arte

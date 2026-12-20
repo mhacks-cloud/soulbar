@@ -308,6 +308,12 @@ button { font-family: inherit; }
 .sb-list { display: flex; flex-direction: column; gap: 2px; max-height: 150px; overflow: auto; }
 .sb-equip-list { max-height: 144px; }
 .sb-item-details { border-left: 1px solid var(--ink3); padding-left: 6px; }
+.sb-loot { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 6px; margin-top: 3px; }
+.sb-loot .sb-col { gap: 4px; }
+.sb-loot .sb-loot-summary { row-gap: 0; column-gap: 6px; }
+.sb-loot-list { height: 100px; flex: none; }
+.sb-loot-list .sb-row { flex: none; white-space: nowrap; }
+.sb-loot-action { width: 64px; flex: none; }
 .sb-stat-changes { display: flex; flex-wrap: wrap; gap: 2px 7px; list-style: none; margin: 0; padding: 0; }
 .sb-material { margin-inline: 4px; }
 

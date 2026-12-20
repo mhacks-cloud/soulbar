@@ -4,6 +4,7 @@ import { describeItem, equipRestriction, INVENTORY_CAPACITY, slotsFor } from '@/
 import type { GameSession } from '@/game/session';
 import type { ItemInstance, RarityId, SlotId, StatKey } from '@/game/types';
 import { Icon } from '../sprites';
+import { LootPanel } from './LootPanel';
 
 const STAT: Record<StatKey, string> = {
   atk: 'Dano físico', matk: 'Dano mágico', def: 'Defesa física', res: 'Defesa mágica', maxHp: 'Vida máxima', maxMp: 'Mana máxima',
@@ -34,6 +35,7 @@ export function InventoryMenu({ session }: { session: GameSession }) {
   const [compatible, setCompatible] = useState(false);
   const [favorites, setFavorites] = useState(false);
   const [confirmDiscard, setConfirmDiscard] = useState<string>();
+  const [showLoot, setShowLoot] = useState(false);
   const equipped = selection && !selection.uid ? selection.slot : undefined;
   const backpack = selection?.uid ? c.inventory.find((item) => item.uid === selection.uid) : undefined;
   const item = equipped ? c.equipment[equipped] : backpack;
@@ -50,6 +52,8 @@ export function InventoryMenu({ session }: { session: GameSession }) {
   const apply = () => {
     if (backpack && target && session.equip(backpack.uid, target)) select({ slot: target });
   };
+
+  if (showLoot) return <LootPanel session={session} onBack={() => setShowLoot(false)} />;
 
   return (
     <div className="sb-col">
@@ -82,7 +86,7 @@ export function InventoryMenu({ session }: { session: GameSession }) {
           </div>
         </div>
         <div className="sb-col">
-          <strong>Mochila {c.inventory.length}/{INVENTORY_CAPACITY}</strong>
+          <div className="sb-row"><strong>Mochila {c.inventory.length}/{INVENTORY_CAPACITY}</strong><button className="sb-chip" title="Loot automático: o que fazer quando a mochila encher" onClick={() => setShowLoot(true)}>Loot</button></div>
           <div className="sb-list sb-equip-list">
             {!list.length && <div className="sb-muted">{c.inventory.length ? 'Nenhum item nos filtros atuais.' : 'Encontre equipamentos nas caçadas.'}</div>}
             {list.map((candidate) => (
