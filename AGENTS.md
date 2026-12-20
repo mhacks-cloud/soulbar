@@ -2,7 +2,7 @@
 
 SOULBAR é um RPG idle de desktop para Windows: uma faixa transparente de pixel art, em 3:1, que fica sobre a área de trabalho. Stack: TypeScript, PixiJS 8, React 19, Vite, Tauri 2 (Rust), SQLite e Vitest. Não usar Godot, Unity nem Unreal.
 
-Versão estável atual: **v0.0.1 (Fase 1, aprovada)**.
+Versão estável atual: **v0.0.2 (Fase 2, aprovada)**.
 
 ## Antes de mexer
 

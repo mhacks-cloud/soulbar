@@ -1,6 +1,6 @@
 # Histórico de versões
 
-## v0.0.2 — Fase 2
+## v0.0.2 — Fase 2 (aprovada em 20/12/2026)
 
 - Combate lateral com 39 habilidades, projéteis, escudos, efeitos elementais e controle de grupo. Elites têm características mecânicas próprias e o chefe ganhou ataques com preparação e recarga.
 - Barra de habilidades manuais e automação configurável com regras de vida, número de alvos, tipo de alvo e reserva de mana.

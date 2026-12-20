@@ -18,7 +18,7 @@
 - [x] Editor de cenas com o limite 570×190
 - [x] Testes de infraestrutura, documentação e scripts
 
-## Fase 2 — v0.0.2 · Combate, progressão, habilidades e equipamentos (em revisão)
+## Fase 2 — v0.0.2 · Combate, progressão, habilidades e equipamentos (aprovada)
 
 - [x] Combate em tempo real com alcance, fileiras, efeitos elementais, elites e chefe com golpes próprios
 - [x] 39 habilidades para as quatro classes, com barra manual e regras automáticas por contexto
@@ -27,7 +27,8 @@
 - [x] Avanço, coleta, retorno ao descanso e desbloqueio de etapas
 - [x] Migração de saves v0.0.1 com cópia independente e recuperação
 - [x] Redução de trabalho por quadro e ajustes de legibilidade na escala da janela
-- [ ] Aprovação do proprietário após revisão da v0.0.2
+- [x] Loot automático para a mochila cheia
+- [x] Aprovação do proprietário após revisão da v0.0.2
 - [ ] Fonte bitmap própria e ícones individuais adicionais, sujeitos à aprovação artística
 
 ## Fase 3 — Talentos, especializações, maestrias e aprimoramentos
