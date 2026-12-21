@@ -249,11 +249,43 @@ export interface StageDef {
   available: boolean;
   level: number;
   difficulty: number;
-  waves: { monsters: [string, number][] }[];
+  waves: WaveDef[];
   killsToBoss: number;
+  /** Viagem entre as ondas (o cenário rola enquanto o grupo avança). */
+  travel?: TravelDef;
   boss: string;
   materials: string[];
   next: string | null;
+}
+
+/**
+ * Monstro de uma onda: [id, quantidade] ou [id, quantidade, variante].
+ * `tough` (resistente): mais vida e defesa, mais lento. `elite`: elite comum.
+ */
+export type WaveEntry = [string, number] | [string, number, MonsterVariant];
+export type MonsterVariant = 'tough' | 'elite';
+
+export interface WaveDef {
+  monsters: WaveEntry[];
+  /** Força (true) ou impede (false) o elite da onda. Sem o campo: um elite a cada 4 ondas. */
+  elite?: boolean;
+  /** Segundos entre a chegada de cada monstro do grupo (0 = todos juntos). */
+  stagger?: number;
+  /** Distância entre os monstros na chegada, em pixels. */
+  spacing?: number;
+  /** Monstros extras do primeiro tipo por ponto de dificuldade acima de 1 (no máximo 3). */
+  growth?: number;
+}
+
+export interface TravelDef {
+  /** Velocidade do avanço, em pixels por segundo. */
+  speed?: number;
+  /** Segundos de caminhada antes de a próxima onda surgir no horizonte. */
+  lead?: number;
+  /** Pausa para as recompensas depois da última morte da onda. */
+  pause?: number;
+  /** Aviso antes de o chefe surgir, em segundos. */
+  bossWarning?: number;
 }
 
 export interface WorldDef {

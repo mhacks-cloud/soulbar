@@ -31,7 +31,9 @@ A saída fica em [docs/balance/phase3-table.md](balance/phase3-table.md) e [docs
 | Healer ofensivo | cajado sagrado | Vínculo Sagrado, Convergência Elemental, Coração de Mana | Inquisidor, Exorcista | Castigo, Julgamento, Raio, Cura |
 | Healer defensivo | cajado sagrado | Transbordar da Luz, Égide Radiante, Última Resistência | Sacerdote, Guardião Divino | Cura, Barreira, Renovação, Castigo |
 
-## Resultados (versão final da v0.0.3)
+## Resultados da v0.0.3 antes do combate vivo
+
+Tabelas da rodada publicada no commit `3fb5461`, mantidas como referência. A tabela atual, já com a marcha e as ondas do combate vivo, fica em [docs/balance/phase3-table.md](balance/phase3-table.md); a diferença está na seção [Combate vivo](#combate-vivo-efeito-do-novo-ritmo).
 
 
 ### Nível 15 — estágio 1.4 (30 min × 3 sementes)
@@ -115,6 +117,21 @@ A saída fica em [docs/balance/phase3-table.md](balance/phase3-table.md) e [docs
 - **Healer.** O Healer ofensivo mata chefes no mesmo ritmo dos Magos e do Arqueiro crítico e tem um dos maiores XP por hora; o defensivo é o mais lento contra chefes, mas é o que menos depende de equipamento para sobreviver. Os dois continuam viáveis sozinhos, com dano em área.
 - **Especialização vs. alvo.** O Mago elemental limpa ondas melhor (maior XP/h no cenário de pressão); o arcano fica perto dele contra chefes. O Arqueiro de área limpa ondas melhor que o crítico só quando há muitos inimigos juntos; contra chefes, o crítico é bem mais rápido.
 
+## Combate vivo: efeito do novo ritmo
+
+A atualização de combate vivo mudou o **ritmo** da caçada, não as fórmulas. O grupo caminha entre as ondas, os inimigos entram pela borda direita um a um (intervalo definido em `stages.json`), o chefe é anunciado antes de surgir e as ondas passaram a ter variantes resistentes e crescimento por dificuldade. Mesmo método e mesmas sementes da rodada anterior (`npm run balance`, 144 execuções). Variação de XP por hora em relação à tabela acima:
+
+| Cenário | Faixa de variação | Observação |
+|---|---|---|
+| Nível 15, estágio 1.4 | +0% a +14% | todos ganham um pouco: inimigos chegam espaçados e a caminhada é mais curta que a espera antiga |
+| Nível 30, estágio 1.9 | −13% a +26% | as ondas novas do 1.9 chegam em grupos; dano em área à distância (Mago elemental +26%, Healer ofensivo +25%) ganha, Guerreiro ofensivo perde 13% e cai 5,3 vezes por hora (antes 3,3) |
+| Nível 30, estágio 2.0 | −8% a +3% | praticamente igual |
+| Nível 30, pressão | −7% a +3% | praticamente igual; quedas das bases iguais ou menores |
+
+Nenhum teto foi ultrapassado (limites iguais aos da rodada anterior) e os oito arquétipos continuam jogando sozinhos. O desvio no 1.9 fica registrado para o ajuste dos estágios 1.1–1.9 na Fase 4, que é quando eles ganham monstros, chefes e cenários próprios; hoje eles seguem bloqueados no jogo.
+
+`npx tsx tools/balance/simulate.ts --rastro warrior_off 1.9 60` imprime a linha do tempo de uma caçada (marcha, encontros, ondas e posições) para depurar o ritmo.
+
 ## Ajustes feitos a partir da simulação
 
 A primeira rodada contava o dano total, inclusive o excesso sobre a vida restante, e mostrava o Mago elemental com 4× o dano da base. Ao separar o dano efetivo, ficou claro que a maior parte era excesso em área sobre monstros quase mortos. Mesmo assim, a soma de bônus aditivos crescia rápido demais, e foram feitas estas mudanças:
@@ -133,6 +150,7 @@ A primeira rodada contava o dano total, inclusive o excesso sobre a vida restant
 
 ## Pontos de atenção (não resolvidos nesta fase)
 
+- **Ondas do 1.9 no combate vivo.** Ver [Combate vivo](#combate-vivo-efeito-do-novo-ritmo): favorecem dano em área à distância; reajustar com o conteúdo da Fase 4.
 - **Guerreiro ofensivo contra chefes.** Mesmo depois dos ajustes, ele derrota o chefe em ~5,6 s no estágio 1.9, contra 9,6–11,5 s das outras builds ofensivas. A medição por partes (`--ablate warrior_off`) mostra que o ganho vem da soma de muitos talentos menores físicos (ataque, velocidade e penetração), não de um talento principal; os ajustes nos principais quase não mudaram o resultado. A contrapartida já existe: é o único investido que cai no estágio 1.9 (3,3 por hora). Fica registrado para rever junto com os chefes do Mundo 2, sem iniciar a Fase 4 agora.
 - **Mana do Arqueiro e do Guerreiro.** Os dois passam 40–70% do combate sem mana para habilidades e seguem no ataque básico. Isso já acontecia na v0.0.2 (o teste de equilíbrio do Guerreiro exige menos de 70% sem mana) e não foi alterado.
 - **Cura medida.** Sozinho, o Healer quase não precisa se curar nos estágios do próprio nível (no máximo 3 de vida por segundo); a cura só cresce no cenário de pressão (2,8 a 9,6 por segundo).

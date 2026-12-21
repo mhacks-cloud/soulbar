@@ -12,6 +12,9 @@ type View = RestView | CombatView;
 export class PixiStage {
   readonly app = new Application();
   atlas!: Atlas;
+  /** Cenário da jornada e efeitos complementares (atlas separado). */
+  journey: Atlas | null = null;
+  private nextIntro: 'stage' | 'world' = 'stage';
   private view: View | null = null;
   private lastSimAt = performance.now();
   private canvas!: HTMLCanvasElement;
@@ -28,6 +31,11 @@ export class PixiStage {
 
   async init(host: HTMLElement, scale: number, fps: number) {
     this.atlas = await Atlas.load('./assets/');
+    try {
+      this.journey = await Atlas.load('./assets/', 'journey');
+    } catch {
+      this.journey = null; // sem o atlas da jornada, o combate continua com o cenário original
+    }
     if (this.destroyed) return;
     this.scale = scale;
     await this.app.init({
@@ -75,13 +83,15 @@ export class PixiStage {
     this.view = null;
     const s = this.session;
     if (s.mode === 'hunt' && s.hunt) {
-      const v = new CombatView(this.atlas, s.hunt);
+      const v = new CombatView(this.atlas, s.hunt, this.journey, this.nextIntro);
+      this.nextIntro = 'stage';
       v.showNumbers = s.state.settings.showDamageNumbers;
       v.setPaused(this.paused);
       this.view = v;
       // a caçada pode trocar de estágio (avanço automático): recria a cena
       this.stopStage = s.hunt.events.on((e) => {
         if (e.type === 'stageChanged' && this.view === v) {
+          this.nextIntro = e.worldChanged ? 'world' : 'stage';
           queueMicrotask(() => {
             if (this.view === v) this.rebuild();
           });

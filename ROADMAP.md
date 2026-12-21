@@ -43,12 +43,13 @@
 - [x] Builds com talentos, árvore, aprimoramentos e especialização
 - [x] Simulação de balanceamento de 8 arquétipos e tetos contra quebra de balanceamento
 - [x] Migração de saves v0.0.1/v0.0.2 para v3 com devolução de pontos e cópia anterior
+- [x] Combate vivo: jornada com parallax, encontros, ondas configuráveis, aviso de chefe, efeitos complementares e formação para até 4 jogadores
 - [ ] Aprovação do proprietário após revisão da v0.0.3
 - [ ] Companheiros animais do Caçador (o espaço está reservado; previstos para uma fase futura)
 
 ## Fase 4 — Mundo do Caos até 1.9
 
-- Estágios 1.1 a 1.9 com monstros, chefes, materiais, equipamentos e cenários próprios
+- Estágios 1.1 a 1.9 com monstros, chefes, materiais, equipamentos e cenários próprios (a variação de camadas da jornada e as ondas desses estágios já existem como dados; falta o conteúdo próprio e reequilibrar as ondas do 1.9, ver [BALANCE_REPORT_PHASE3.md](docs/BALANCE_REPORT_PHASE3.md))
 - Desbloqueio do 2.0, com outra direção artística
 
 ## Fase 5 — Multiplayer e centro social

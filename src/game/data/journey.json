@@ -1,0 +1,18 @@
+{
+  "_comment": "Camadas da jornada por estágio. far = silhuetas distantes, mid = estruturas intermediárias, props = objetos no caminho. Sprites do atlas journey (tools/journey). Os objetos originais da cena continuam presentes em todos os estágios.",
+  "parallax": { "far": 0.16, "mid": 0.4, "ground": 1 },
+  "period": 760,
+  "stages": {
+    "1.0": { "far": [["far_spires", 120, "far"], ["far_tree_a", 270, "far"], ["far_tower", 430, "mid"]], "props": [["prop_rock_a", 104], ["prop_bones", 300], ["prop_rock_b", 470]] },
+    "1.1": { "far": [["far_tree_a", 60, "far"], ["far_tree_b", 200, "far"], ["far_tree_b", 340, "mid"], ["far_tree_a", 500, "mid"]], "props": [["prop_roots", 92], ["prop_rock_a", 250], ["prop_roots", 384], ["prop_crystal", 486]], "embers": 0.8 },
+    "1.2": { "far": [["far_wall", 100, "far"], ["far_tree_b", 300, "mid"], ["far_spires", 470, "far"]], "props": [["prop_cart", 120], ["prop_bones", 262], ["prop_skulls", 432], ["prop_rock_a", 504]] },
+    "1.3": { "far": [["far_gate", 150, "mid"], ["far_tree_a", 390, "far"], ["far_spires", 520, "far"]], "props": [["prop_cross", 84], ["prop_cross", 244], ["prop_skulls", 300], ["prop_cross", 362], ["prop_sarcophagus", 462]], "fog": 2 },
+    "1.4": { "far": [["far_wall", 80, "far"], ["far_tower", 250, "mid"], ["far_wall", 430, "far"]], "props": [["prop_cart", 204], ["prop_rock_b", 332], ["prop_banner", 474]] },
+    "1.5": { "far": [["far_arch", 120, "mid"], ["far_spires", 290, "far"], ["far_arch", 430, "mid"]], "props": [["prop_crystal", 100], ["prop_crystal", 300], ["prop_wall", 432]], "embers": 1.5 },
+    "1.6": { "far": [["far_gate", 200, "mid"], ["far_tower", 450, "far"]], "props": [["prop_sarcophagus", 120], ["prop_brazier", 262], ["prop_sarcophagus", 392], ["prop_skulls", 500]], "fog": 1.5 },
+    "1.7": { "far": [["far_tower", 80, "far"], ["far_wall", 220, "mid"], ["far_tower", 380, "mid"], ["far_gate", 520, "far"]], "props": [["prop_spikes", 150], ["prop_banner", 282], ["prop_brazier", 424]] },
+    "1.8": { "far": [["far_spires", 100, "far"], ["far_arch", 300, "mid"], ["far_spires", 470, "far"]], "props": [["prop_crystal", 140], ["prop_spikes", 262], ["prop_crystal", 382], ["prop_brazier", 502]], "embers": 1.8 },
+    "1.9": { "far": [["far_arch", 60, "far"], ["far_gate", 160, "mid"], ["far_tower", 330, "mid"], ["far_spires", 480, "far"]], "props": [["prop_brazier", 100], ["prop_banner", 232], ["prop_skulls", 362], ["prop_brazier", 472], ["prop_crystal", 540]], "embers": 2 },
+    "2.0": { "far": [["far_arch", 200, "far"]], "props": [["prop_rock_a", 300]], "tint": "#b9bfd8", "embers": 0.4, "fog": 2 }
+  }
+}

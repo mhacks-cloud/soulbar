@@ -42,7 +42,9 @@ Um RPG idle que mora na área de trabalho: uma faixa de pixel art de cerca de 15
 ## Combate
 
 - Lateral, em tempo real, automático. Heróis à esquerda, inimigos à direita.
-- **Fileiras**: frente, meio e trás, sem sobreposição; quem ataca à distância mantém distância.
+- **Fileiras**: frente, meio e trás, sem sobreposição; quem ataca à distância mantém distância. A formação reserva vagas por fileira para até 4 jogadores reais (sem companheiros controlados por IA).
+- **Jornada**: entre as ondas o grupo caminha e o cenário rola em parallax; os inimigos entram pela borda direita, fora da tela, e o grupo para ao avistá-los. Cada estágio define suas ondas (composição, intervalo de entrada, elite, variante resistente e crescimento por dificuldade). O chefe é anunciado antes de surgir.
+- **Ritmo de cada ataque**: preparação (animação), execução, dano e recuperação, respeitando velocidade de ataque, recarga, mana, alcance e efeitos. A simulação roda em passo fixo e não depende da taxa de quadros.
 - **Prioridades configuráveis**: lista ordenada de regras do tipo "use *habilidade* quando *condição*" (sempre, vida própria abaixo de X, aliado abaixo de X, pelo menos N inimigos, alvo é chefe, chefe preparando golpe, alvo abaixo de X). Cada classe tem um padrão sensato.
 - **Builds salvas** (presets): combinam equipamento, prioridades, habilidades ativas, configurações de combate, modo de caçada, talentos, árvore da classe, aprimoramentos e especialização, com finalidade (solo, coleta, ouro, experiência, chefes, área, defesa, suporte). Na Área de Descanso a troca completa paga a redistribuição dos pontos removidos; durante a caçada só equipamento e prioridades mudam, sem troca completa em combate.
 - **Status**: queimadura, sangramento, lentidão, atordoamento, escudo, guarda (com reflexo), esquiva, regeneração, aumento de ataque.

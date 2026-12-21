@@ -21,6 +21,15 @@ interface Particle {
 export interface HitEntry {
   sprite: Sprite;
   frame: () => string;
+  /** Atlas do quadro (padrão: o atlas da cena). */
+  atlas?: Atlas;
+}
+
+/** Objeto da cena já posicionado (a jornada usa a lista para o parallax). */
+export interface PlacedObject {
+  sprite: Sprite;
+  x: number;
+  layer: 'back' | 'front';
 }
 
 const HIT_SAMPLES = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const;
@@ -52,6 +61,9 @@ export class SceneView {
   private particleCounts: number[] = [];
   private pool: Sprite[] = [];
   readonly hits: HitEntry[] = [];
+  readonly placed: PlacedObject[] = [];
+  /** Multiplicadores das emissões (variação por estágio). */
+  emitMul = { embers: 1, fog: 1 };
   private rand = vrng(1234);
   reduced = false;
 
@@ -86,10 +98,12 @@ export class SceneView {
         halo.position.set(o.x, o.y - 17);
         this.back.addChild(halo);
         this.glows.push({ s: halo, base: 0.75, phase: this.rand() * 6 });
+        this.placed.push({ sprite: halo, x: o.x, layer: 'back' });
       }
       if (o.steam) this.steamSources.push({ x: o.x, y: o.y - 6, t: 0 });
       layer.addChild(sprite);
       this.hits.push({ sprite, frame });
+      this.placed.push({ sprite, x: o.x, layer: layer === this.front ? 'front' : 'back' });
     }
     this.emitAcc = scene.emitters.map(() => 0);
     this.particleCounts = scene.emitters.map(() => 0);
@@ -117,10 +131,21 @@ export class SceneView {
     this.particleCounts[p.emitter]--;
   }
 
+  private mulOf(i: number) {
+    const t = this.scene.emitters[i].type;
+    return t === 'embers' ? this.emitMul.embers : t === 'fog' ? this.emitMul.fog : 1;
+  }
+
+  /** O chão avançou `dx` px: partículas próximas acompanham parte do movimento. */
+  drift(dx: number) {
+    if (!dx) return;
+    for (const p of this.particles) p.x -= dx * (p.state === 'drift' ? 0.4 : p.state === 'rest' ? 1 : 0.7);
+  }
+
   private spawn(i: number, scatter = false) {
     const e = this.scene.emitters[i];
     const live = this.particleCounts[i];
-    if (live >= e.max * (this.reduced ? 0.4 : 1)) return;
+    if (live >= e.max * (this.reduced ? 0.4 : 1) * Math.max(1, this.mulOf(i))) return;
     this.particleCounts[i]++;
     const r = this.rand;
     if (e.type === 'petals') {
@@ -168,7 +193,7 @@ export class SceneView {
     });
 
     this.scene.emitters.forEach((e, i) => {
-      this.emitAcc[i] += dt * e.rate;
+      this.emitAcc[i] += dt * e.rate * this.mulOf(i);
       while (this.emitAcc[i] >= 1) {
         this.emitAcc[i] -= 1;
         this.spawn(i);
@@ -233,13 +258,14 @@ export class SceneView {
       const s = h.sprite;
       if (!s.visible || s.alpha < 0.2 || !s.parent) continue;
       const f = h.frame();
-      const fd = this.atlas.json.frames[f];
+      const at = h.atlas ?? this.atlas;
+      const fd = at.json.frames[f];
       if (!fd) continue;
       const local = s.toLocal(this.tmp, undefined, this.local);
       const lx = local.x + fd.ax, ly = local.y + fd.ay;
       // tolerância de 1px (dilatação) para não exigir precisão absurda
       for (const [dx, dy] of HIT_SAMPLES)
-        if (this.atlas.alphaAt(f, lx + dx, ly + dy) > 40) return true;
+        if (at.alphaAt(f, lx + dx, ly + dy) > 40) return true;
     }
     return false;
   }

@@ -33,6 +33,7 @@ Rode a partir da raiz, no PowerShell:
 | Regenerar sprites | `npm run assets` |
 | Regenerar talentos, árvores, aprimoramentos e a documentação gerada | `npm run talents` |
 | Regenerar ícones da Fase 3 | `npm run icons` |
+| Regenerar o cenário da jornada e os efeitos | `npm run journey` |
 | Simular balanceamento | `npm run balance` |
 | Executável e instalador | `.\scripts\build.ps1` |
 
@@ -51,6 +52,7 @@ Rode a partir da raiz, no PowerShell:
 | `src-tauri/src/` | Rust: janela, sonda do cursor, bandeja e banco de saves | — |
 | `tools/sprites/` | Gerador de toda a pixel art | — |
 | `tools/icons/` | Gerador do atlas de ícones da Fase 3 (`icons-p3.png`), separado do atlas de sprites | `tools/sprites` (paleta e raster, sem alterá-los) |
+| `tools/journey/` | Gerador do atlas da jornada (`journey.png`: camadas de parallax, objetos, terreno, efeitos e fonte dos avisos), separado do atlas de sprites | `tools/sprites` (paleta e raster, sem alterá-los; só lê `atlas.png`) |
 | `tools/content/` | Geradores dos JSON de talentos, árvores de classe, aprimoramentos, maestrias, Alma e da documentação deles | `game` (tipos e descrição) |
 | `tools/balance/` | Simulação de balanceamento dos 8 arquétipos | `game` |
 | `tests/` | Vitest | — |
@@ -62,6 +64,7 @@ Rode a partir da raiz, no PowerShell:
 - **Progressão (Fase 3):** `talents.json`, `class-trees.json`, `skill-upgrades.json`, `masteries.json` e `soul.json` são **gerados** por `tools/content/` (`npm run talents`), junto com `docs/TALENTS.md`, `docs/SPECIALIZATIONS.md`, `docs/SKILL_UPGRADES.md` e `docs/MASTERY_AND_SOUL.md`. Edite o gerador, não o JSON. Todo bônus novo precisa de teto em `bonuses.ts` e de uso no código (`tests/phase3.test.ts` confere). Mudou números? Rode `npm run balance` e atualize `docs/BALANCE_REPORT_PHASE3.md`.
 - **Árvore de talentos:** é uma `Application` PixiJS própria, criada ao abrir o menu e destruída ao fechar, que só redesenha quando algo muda. Não a transforme em centenas de componentes React.
 - **Sprites:** `public/assets/atlas.png` e `atlas.json` são **gerados**. Edite `tools/sprites/` e rode `npm run assets`; nunca edite o atlas à mão. Faça o commit do gerador e do atlas juntos.
+- **Jornada (combate vivo):** a simulação só conhece `Hunt.distance`; a renderização (`src/render/journey.ts`) desenha o parallax a partir dela. A plataforma original nunca se move; o padrão do terreno é um `TilingSprite` recortado dentro dela. Camadas por estágio em `src/game/data/journey.json`, ondas em `stages.json`. Nada de fundo opaco.
 - **Troca de textura no PixiJS:** o `Sprite` mantém a âncora antiga. Use o helper `setTex` de `src/render/actor.ts`.
 - **Saves:** se mudar o formato de `GameState`, atualize `migrate()` em `src/game/state/state.ts` para não quebrar saves existentes.
 - **Scripts `.ps1`:** salve em UTF-8 **com BOM**. Sem ele, o Windows PowerShell 5.1 lê os acentos errado e o script pode nem abrir.
