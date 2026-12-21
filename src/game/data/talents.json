@@ -1,23 +1,5952 @@
 {
-  "note": "Amostra funcional da árvore geral (versão completa: 200–300 nós). Coordenadas em unidades da árvore.",
-  "nodes": [
-    { "id": "root", "name": "Despertar da Alma", "category": "core", "size": "keystone", "x": 0, "y": 0, "maxRank": 1, "cost": 0, "links": ["c1", "d1", "x1", "e1", "u1"], "mods": [], "start": true },
-    { "id": "c1", "name": "Golpes Firmes", "category": "combat", "size": "minor", "x": 0, "y": -70, "maxRank": 3, "links": ["c2", "c3"], "mods": [{ "stat": "atk", "op": "mul", "value": 0.03 }, { "stat": "matk", "op": "mul", "value": 0.03 }] },
-    { "id": "c2", "name": "Olho Crítico", "category": "combat", "size": "minor", "x": -45, "y": -130, "maxRank": 3, "links": ["c4"], "mods": [{ "stat": "crit", "op": "add", "value": 0.015 }] },
-    { "id": "c3", "name": "Ritmo de Batalha", "category": "combat", "size": "minor", "x": 45, "y": -130, "maxRank": 3, "links": ["c4"], "mods": [{ "stat": "haste", "op": "add", "value": 0.03 }] },
-    { "id": "c4", "name": "Fúria Carmesim", "category": "combat", "size": "notable", "x": 0, "y": -190, "maxRank": 1, "links": ["c5"], "mods": [{ "stat": "critDmg", "op": "add", "value": 0.25 }, { "stat": "atk", "op": "mul", "value": 0.05 }] },
-    { "id": "c5", "name": "Penetração Profana", "category": "combat", "size": "keystone", "x": 0, "y": -250, "maxRank": 1, "links": [], "mods": [{ "stat": "penetration", "op": "add", "value": 0.15 }] },
-    { "id": "d1", "name": "Pele de Ferro", "category": "defense", "size": "minor", "x": 67, "y": -22, "maxRank": 3, "links": ["d2", "d3"], "mods": [{ "stat": "def", "op": "mul", "value": 0.05 }] },
-    { "id": "d2", "name": "Vigor", "category": "defense", "size": "minor", "x": 130, "y": -60, "maxRank": 3, "links": ["d4"], "mods": [{ "stat": "maxHp", "op": "mul", "value": 0.04 }] },
-    { "id": "d3", "name": "Reflexos", "category": "defense", "size": "minor", "x": 130, "y": 10, "maxRank": 3, "links": ["d4"], "mods": [{ "stat": "dodge", "op": "add", "value": 0.01 }] },
-    { "id": "d4", "name": "Bastião", "category": "defense", "size": "notable", "x": 190, "y": -20, "maxRank": 1, "links": [], "mods": [{ "stat": "block", "op": "add", "value": 0.05 }, { "stat": "hpRegen", "op": "add", "value": 1 }] },
-    { "id": "x1", "name": "Aprendiz Atento", "category": "experience", "size": "minor", "x": 41, "y": 57, "maxRank": 3, "links": ["x2"], "mods": [{ "stat": "xpGain", "op": "add", "value": 0.04 }] },
-    { "id": "x2", "name": "Mestre das Lições", "category": "experience", "size": "notable", "x": 80, "y": 115, "maxRank": 1, "links": [], "mods": [{ "stat": "masteryGain", "op": "add", "value": 0.1 }, { "stat": "xpGain", "op": "add", "value": 0.05 }] },
-    { "id": "e1", "name": "Bolsos Fundos", "category": "economy", "size": "minor", "x": -41, "y": 57, "maxRank": 3, "links": ["e2"], "mods": [{ "stat": "goldGain", "op": "add", "value": 0.05 }] },
-    { "id": "e2", "name": "Mercador Astuto", "category": "economy", "size": "notable", "x": -80, "y": 115, "maxRank": 1, "links": [], "mods": [{ "stat": "goldGain", "op": "add", "value": 0.08 }, { "stat": "sellValue", "op": "add", "value": 0.1 }] },
-    { "id": "u1", "name": "Mente Clara", "category": "utility", "size": "minor", "x": -67, "y": -22, "maxRank": 3, "links": ["u2", "u3"], "mods": [{ "stat": "mpRegen", "op": "mul", "value": 0.08 }] },
-    { "id": "u2", "name": "Fluxo Arcano", "category": "utility", "size": "minor", "x": -130, "y": -60, "maxRank": 3, "links": ["u4"], "mods": [{ "stat": "cdr", "op": "add", "value": 0.02 }] },
-    { "id": "u3", "name": "Descanso Profundo", "category": "utility", "size": "minor", "x": -130, "y": 10, "maxRank": 3, "links": ["u4"], "mods": [{ "stat": "offlineGain", "op": "add", "value": 0.05 }] },
-    { "id": "u4", "name": "Eco da Alma", "category": "utility", "size": "notable", "x": -190, "y": -20, "maxRank": 1, "links": [], "mods": [{ "stat": "cdr", "op": "add", "value": 0.05 }, { "stat": "potionEff", "op": "add", "value": 0.15 }] }
-  ]
+ "note": "Gerado por tools/content/build-talents.ts (npm run talents). Edite o gerador, não este arquivo.",
+ "nodes": [
+  {
+   "id": "root",
+   "name": "Despertar da Alma",
+   "icon": "core",
+   "category": "core",
+   "size": "keystone",
+   "x": 0,
+   "y": 0,
+   "maxRank": 1,
+   "cost": 0,
+   "start": true,
+   "description": "O núcleo da árvore. Todo caminho começa aqui e precisa continuar ligado a ele.",
+   "links": [
+    "phy_e",
+    "mag_e",
+    "uti_e",
+    "idl_e",
+    "eco_e",
+    "exp_e",
+    "sup_e",
+    "def_e"
+   ],
+   "mods": []
+  },
+  {
+   "id": "phy_e",
+   "name": "Golpe Firme",
+   "icon": "sword",
+   "category": "physical",
+   "size": "minor",
+   "x": 0,
+   "y": -72,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% ataque físico.",
+   "links": [
+    "phy_0_0",
+    "phy_1_0",
+    "phy_2_0"
+   ],
+   "mods": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "phy_0_0",
+   "name": "Punho de Ferro",
+   "icon": "sword",
+   "category": "physical",
+   "size": "minor",
+   "x": -21,
+   "y": -110,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% ataque físico.",
+   "links": [
+    "phy_0_1"
+   ],
+   "mods": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "phy_0_1",
+   "name": "Fio Rubro",
+   "icon": "eye",
+   "category": "physical",
+   "size": "minor",
+   "x": -31,
+   "y": -145,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,8% chance de crítico.",
+   "links": [
+    "phy_0_2"
+   ],
+   "mods": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "phy_0_2",
+   "name": "Lâmina Atenta",
+   "icon": "star",
+   "category": "physical",
+   "size": "minor",
+   "x": -41,
+   "y": -179,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% dano crítico.",
+   "links": [
+    "phy_0_3"
+   ],
+   "mods": [
+    {
+     "stat": "critDmg",
+     "op": "add",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "phy_0_3",
+   "name": "Lâmina Faminta",
+   "icon": "sword",
+   "category": "physical",
+   "size": "notable",
+   "x": -52,
+   "y": -214,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +4% ataque físico; +1,5% do dano causado volta como vida.",
+   "links": [
+    "phy_0_4"
+   ],
+   "mods": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 0.04
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "lifeSteal",
+     "value": 0.015
+    }
+   ]
+  },
+  {
+   "id": "phy_0_4",
+   "name": "Corte Preciso",
+   "icon": "sword",
+   "category": "physical",
+   "size": "minor",
+   "x": -65,
+   "y": -248,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% dano físico.",
+   "links": [
+    "phy_0_5",
+    "phy_1_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "physDamage",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "phy_0_5",
+   "name": "Aço Temperado",
+   "icon": "sword",
+   "category": "physical",
+   "size": "minor",
+   "x": -78,
+   "y": -281,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% ataque físico.",
+   "links": [
+    "phy_0_6"
+   ],
+   "mods": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "phy_0_6",
+   "name": "Precisão Carmesim",
+   "icon": "eye",
+   "category": "physical",
+   "size": "notable",
+   "x": -93,
+   "y": -315,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +2% chance de crítico; +10% dano crítico.",
+   "links": [
+    "phy_0_7"
+   ],
+   "mods": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.02
+    },
+    {
+     "stat": "critDmg",
+     "op": "add",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "phy_0_7",
+   "name": "Mão Certeira",
+   "icon": "eye",
+   "category": "physical",
+   "size": "minor",
+   "x": -108,
+   "y": -348,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,8% chance de crítico.",
+   "links": [
+    "phy_0_8"
+   ],
+   "mods": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "phy_0_8",
+   "name": "Gume Profano",
+   "icon": "star",
+   "category": "physical",
+   "size": "minor",
+   "x": -125,
+   "y": -380,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% dano crítico.",
+   "links": [
+    "phy_0_9"
+   ],
+   "mods": [
+    {
+     "stat": "critDmg",
+     "op": "add",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "phy_0_9",
+   "name": "Juramento de Aço",
+   "icon": "sword",
+   "category": "physical",
+   "size": "keystone",
+   "x": -143,
+   "y": -412,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "A armadura vira arma: parte da defesa física soma ao ataque, ao custo de vida máxima. Ganha 25% da defesa física como ataque físico; −8% vida máxima.",
+   "links": [],
+   "mods": [
+    {
+     "stat": "maxHp",
+     "op": "mul",
+     "value": -0.08
+    }
+   ],
+   "converts": [
+    {
+     "from": "def",
+     "to": "atk",
+     "ratio": 0.25
+    }
+   ]
+  },
+  {
+   "id": "phy_1_0",
+   "name": "Ímpeto",
+   "icon": "wind",
+   "category": "physical",
+   "size": "minor",
+   "x": 0,
+   "y": -112,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% velocidade de ataque.",
+   "links": [
+    "phy_1_1"
+   ],
+   "mods": [
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "phy_1_1",
+   "name": "Braço Incansável",
+   "icon": "sword",
+   "category": "physical",
+   "size": "minor",
+   "x": 0,
+   "y": -148,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% dano do ataque básico.",
+   "links": [
+    "phy_1_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "basicDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "phy_1_2",
+   "name": "Golpe Ligeiro",
+   "icon": "sword",
+   "category": "physical",
+   "size": "minor",
+   "x": 0,
+   "y": -184,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% ataque físico; +1% velocidade de ataque.",
+   "links": [
+    "phy_1_3"
+   ],
+   "mods": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 0.02
+    },
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": 0.01
+    }
+   ]
+  },
+  {
+   "id": "phy_1_3",
+   "name": "Ritmo de Batalha",
+   "icon": "wind",
+   "category": "physical",
+   "size": "notable",
+   "x": 0,
+   "y": -220,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +4% velocidade de ataque; +6% dano do ataque básico.",
+   "links": [
+    "phy_1_4"
+   ],
+   "mods": [
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": 0.04
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "basicDamage",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "phy_1_4",
+   "name": "Fúria Contida",
+   "icon": "wind",
+   "category": "physical",
+   "size": "minor",
+   "x": 0,
+   "y": -256,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% velocidade de ataque.",
+   "links": [
+    "phy_1_5",
+    "phy_2_3"
+   ],
+   "mods": [
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "phy_1_5",
+   "name": "Sangue Quente",
+   "icon": "sword",
+   "category": "physical",
+   "size": "minor",
+   "x": 0,
+   "y": -292,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% dano do ataque básico.",
+   "links": [
+    "phy_1_6"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "basicDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "phy_1_6",
+   "name": "Sede de Combate",
+   "icon": "sword",
+   "category": "physical",
+   "size": "notable",
+   "x": 0,
+   "y": -328,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +3% ataque físico; +0,6% velocidade de ataque por golpe seguido no mesmo alvo (até 5).",
+   "links": [
+    "phy_1_7"
+   ],
+   "mods": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 0.03
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "frenzy",
+     "value": 0.006
+    }
+   ]
+  },
+  {
+   "id": "phy_1_7",
+   "name": "Passo de Guerra",
+   "icon": "sword",
+   "category": "physical",
+   "size": "minor",
+   "x": 0,
+   "y": -364,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% ataque físico; +1% velocidade de ataque.",
+   "links": [
+    "phy_1_8"
+   ],
+   "mods": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 0.02
+    },
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": 0.01
+    }
+   ]
+  },
+  {
+   "id": "phy_1_8",
+   "name": "Investida Firme",
+   "icon": "wind",
+   "category": "physical",
+   "size": "minor",
+   "x": 0,
+   "y": -400,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% velocidade de ataque.",
+   "links": [
+    "phy_1_9"
+   ],
+   "mods": [
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "phy_1_9",
+   "name": "Frenesi Rubro",
+   "icon": "wind",
+   "category": "physical",
+   "size": "keystone",
+   "x": 0,
+   "y": -436,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Cada golpe seguido no mesmo alvo acelera o próximo. Não combina com Muralha Inabalável. +5% velocidade de ataque; −12% defesa física; +4% velocidade de ataque por golpe seguido no mesmo alvo (até 5).",
+   "links": [],
+   "mods": [
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": 0.05
+    },
+    {
+     "stat": "def",
+     "op": "mul",
+     "value": -0.12
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "frenzy",
+     "value": 0.04
+    }
+   ],
+   "exclusive": [
+    "def_1_10"
+   ]
+  },
+  {
+   "id": "phy_2_0",
+   "name": "Olho do Carrasco",
+   "icon": "pierce",
+   "category": "physical",
+   "size": "minor",
+   "x": 21,
+   "y": -110,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +1,5% penetração de defesa.",
+   "links": [
+    "phy_2_1"
+   ],
+   "mods": [
+    {
+     "stat": "penetration",
+     "op": "add",
+     "value": 0.015
+    }
+   ]
+  },
+  {
+   "id": "phy_2_1",
+   "name": "Ponta Afiada",
+   "icon": "skull",
+   "category": "physical",
+   "size": "minor",
+   "x": 31,
+   "y": -145,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% dano contra alvos abaixo de 35% de vida.",
+   "links": [
+    "phy_2_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "executeDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "phy_2_2",
+   "name": "Quebra-Armaduras",
+   "icon": "pierce",
+   "category": "physical",
+   "size": "notable",
+   "x": 41,
+   "y": -179,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +4% penetração de defesa; +6% dano contra elites.",
+   "links": [
+    "phy_2_3"
+   ],
+   "mods": [
+    {
+     "stat": "penetration",
+     "op": "add",
+     "value": 0.04
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "eliteDamage",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "phy_2_3",
+   "name": "Golpe Perfurante",
+   "icon": "crown",
+   "category": "physical",
+   "size": "minor",
+   "x": 52,
+   "y": -214,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% dano contra elites.",
+   "links": [
+    "phy_2_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "eliteDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "phy_2_4",
+   "name": "Marca do Ferro",
+   "icon": "crown",
+   "category": "physical",
+   "size": "minor",
+   "x": 65,
+   "y": -248,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% dano contra chefes.",
+   "links": [
+    "phy_2_5"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "bossDamage",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "phy_2_5",
+   "name": "Golpe de Misericórdia",
+   "icon": "skull",
+   "category": "physical",
+   "size": "notable",
+   "x": 78,
+   "y": -281,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +10% dano contra alvos abaixo de 35% de vida; +5% dano contra chefes.",
+   "links": [
+    "phy_2_6"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "executeDamage",
+     "value": 0.1
+    },
+    {
+     "key": "bossDamage",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "phy_2_6",
+   "name": "Golpe Pesado",
+   "icon": "pierce",
+   "category": "physical",
+   "size": "minor",
+   "x": 93,
+   "y": -315,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +1,5% penetração de defesa.",
+   "links": [
+    "phy_2_7",
+    "mag_0_7"
+   ],
+   "mods": [
+    {
+     "stat": "penetration",
+     "op": "add",
+     "value": 0.015
+    }
+   ]
+  },
+  {
+   "id": "phy_2_7",
+   "name": "Ira Silenciosa",
+   "icon": "skull",
+   "category": "physical",
+   "size": "minor",
+   "x": 108,
+   "y": -348,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% dano contra alvos abaixo de 35% de vida.",
+   "links": [
+    "phy_2_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "executeDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "phy_2_8",
+   "name": "Carrasco do Caos",
+   "icon": "skull",
+   "category": "physical",
+   "size": "keystone",
+   "x": 125,
+   "y": -380,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Termina o que começou. Não combina com Tempestade Interior. +40% dano contra alvos abaixo de 35% de vida; +12% dano contra chefes; −10% dano em área.",
+   "links": [],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "executeDamage",
+     "value": 0.4
+    },
+    {
+     "key": "bossDamage",
+     "value": 0.12
+    },
+    {
+     "key": "aoeDamage",
+     "value": -0.1
+    }
+   ],
+   "exclusive": [
+    "mag_2_8"
+   ]
+  },
+  {
+   "id": "mag_e",
+   "name": "Faísca Interior",
+   "icon": "orb",
+   "category": "magical",
+   "size": "minor",
+   "x": 51,
+   "y": -51,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% ataque mágico.",
+   "links": [
+    "mag_0_0",
+    "mag_1_0",
+    "mag_2_0"
+   ],
+   "mods": [
+    {
+     "stat": "matk",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "mag_0_0",
+   "name": "Brasa Viva",
+   "icon": "orb",
+   "category": "magical",
+   "size": "minor",
+   "x": 63,
+   "y": -93,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% ataque mágico.",
+   "links": [
+    "mag_0_1"
+   ],
+   "mods": [
+    {
+     "stat": "matk",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "mag_0_1",
+   "name": "Mente Ardente",
+   "icon": "flame",
+   "category": "magical",
+   "size": "minor",
+   "x": 81,
+   "y": -124,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% dano de queimadura e sangramento.",
+   "links": [
+    "mag_0_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "dotDamage",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "mag_0_2",
+   "name": "Chama Paciente",
+   "icon": "elements",
+   "category": "magical",
+   "size": "minor",
+   "x": 98,
+   "y": -156,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% dano elemental.",
+   "links": [
+    "mag_0_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "elementalDamage",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "mag_0_3",
+   "name": "Pacto Ígneo",
+   "icon": "flame",
+   "category": "magical",
+   "size": "notable",
+   "x": 114,
+   "y": -188,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +15% dano de queimadura e sangramento; +5% dano elemental.",
+   "links": [
+    "mag_0_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "dotDamage",
+     "value": 0.15
+    },
+    {
+     "key": "elementalDamage",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "mag_0_4",
+   "name": "Sopro Gélido",
+   "icon": "orb",
+   "category": "magical",
+   "size": "minor",
+   "x": 130,
+   "y": -221,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% ataque mágico.",
+   "links": [
+    "mag_0_5",
+    "mag_1_4"
+   ],
+   "mods": [
+    {
+     "stat": "matk",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "mag_0_5",
+   "name": "Pedra Rúnica",
+   "icon": "flame",
+   "category": "magical",
+   "size": "minor",
+   "x": 144,
+   "y": -254,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% dano de queimadura e sangramento.",
+   "links": [
+    "mag_0_6"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "dotDamage",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "mag_0_6",
+   "name": "Fúria Elemental",
+   "icon": "eye",
+   "category": "magical",
+   "size": "notable",
+   "x": 157,
+   "y": -288,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +1,5% chance de crítico; +8% dano elemental.",
+   "links": [
+    "mag_0_7"
+   ],
+   "mods": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.015
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "elementalDamage",
+     "value": 0.08
+    }
+   ]
+  },
+  {
+   "id": "mag_0_7",
+   "name": "Sussurro Elemental",
+   "icon": "elements",
+   "category": "magical",
+   "size": "minor",
+   "x": 169,
+   "y": -322,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% dano elemental.",
+   "links": [
+    "mag_0_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "elementalDamage",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "mag_0_8",
+   "name": "Runa Gravada",
+   "icon": "orb",
+   "category": "magical",
+   "size": "minor",
+   "x": 180,
+   "y": -357,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% ataque mágico.",
+   "links": [
+    "mag_0_9"
+   ],
+   "mods": [
+    {
+     "stat": "matk",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "mag_0_9",
+   "name": "Coração de Mana",
+   "icon": "drop",
+   "category": "magical",
+   "size": "keystone",
+   "x": 190,
+   "y": -392,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "A reserva de mana alimenta os feitiços: parte dela soma ao ataque mágico. Ganha 8% da mana máxima como ataque mágico; −10% vida máxima.",
+   "links": [],
+   "mods": [
+    {
+     "stat": "maxHp",
+     "op": "mul",
+     "value": -0.1
+    }
+   ],
+   "converts": [
+    {
+     "from": "maxMp",
+     "to": "matk",
+     "ratio": 0.08
+    }
+   ]
+  },
+  {
+   "id": "mag_1_0",
+   "name": "Pulso Arcano",
+   "icon": "drop",
+   "category": "magical",
+   "size": "minor",
+   "x": 79,
+   "y": -79,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% mana máxima.",
+   "links": [
+    "mag_1_1"
+   ],
+   "mods": [
+    {
+     "stat": "maxMp",
+     "op": "mul",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "mag_1_1",
+   "name": "Fluxo Rúnico",
+   "icon": "drop",
+   "category": "magical",
+   "size": "minor",
+   "x": 105,
+   "y": -105,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% regeneração de mana.",
+   "links": [
+    "mag_1_2"
+   ],
+   "mods": [
+    {
+     "stat": "mpRegen",
+     "op": "mul",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "mag_1_2",
+   "name": "Canalização",
+   "icon": "hourglass",
+   "category": "magical",
+   "size": "minor",
+   "x": 130,
+   "y": -130,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,8% redução de recarga.",
+   "links": [
+    "mag_1_3"
+   ],
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "mag_1_3",
+   "name": "Biblioteca Interior",
+   "icon": "drop",
+   "category": "magical",
+   "size": "notable",
+   "x": 156,
+   "y": -156,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +10% mana máxima; +10% regeneração de mana.",
+   "links": [
+    "mag_1_4"
+   ],
+   "mods": [
+    {
+     "stat": "maxMp",
+     "op": "mul",
+     "value": 0.1
+    },
+    {
+     "stat": "mpRegen",
+     "op": "mul",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "mag_1_4",
+   "name": "Selo Menor",
+   "icon": "drop",
+   "category": "magical",
+   "size": "minor",
+   "x": 181,
+   "y": -181,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% de custo de mana a menos.",
+   "links": [
+    "mag_1_5",
+    "mag_2_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "manaCost",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "mag_1_5",
+   "name": "Conjuração Ágil",
+   "icon": "drop",
+   "category": "magical",
+   "size": "minor",
+   "x": 206,
+   "y": -206,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% mana máxima.",
+   "links": [
+    "mag_1_6"
+   ],
+   "mods": [
+    {
+     "stat": "maxMp",
+     "op": "mul",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "mag_1_6",
+   "name": "Conjuração Fluida",
+   "icon": "hourglass",
+   "category": "magical",
+   "size": "notable",
+   "x": 232,
+   "y": -232,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +3% redução de recarga; +5% de custo de mana a menos.",
+   "links": [
+    "mag_1_7"
+   ],
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.03
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "manaCost",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "mag_1_7",
+   "name": "Foco Sereno",
+   "icon": "drop",
+   "category": "magical",
+   "size": "minor",
+   "x": 257,
+   "y": -257,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% regeneração de mana.",
+   "links": [
+    "mag_1_8"
+   ],
+   "mods": [
+    {
+     "stat": "mpRegen",
+     "op": "mul",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "mag_1_8",
+   "name": "Tinta de Mana",
+   "icon": "hourglass",
+   "category": "magical",
+   "size": "minor",
+   "x": 283,
+   "y": -283,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,8% redução de recarga.",
+   "links": [
+    "mag_1_9"
+   ],
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "mag_1_9",
+   "name": "Convergência Elemental",
+   "icon": "elements",
+   "category": "magical",
+   "size": "keystone",
+   "x": 308,
+   "y": -308,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Elementos diferentes no mesmo alvo reagem com mais força. +35% dano das reações elementais; +8% dano elemental.",
+   "links": [],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "elementalReaction",
+     "value": 0.35
+    },
+    {
+     "key": "elementalDamage",
+     "value": 0.08
+    }
+   ]
+  },
+  {
+   "id": "mag_2_0",
+   "name": "Eco Arcano",
+   "icon": "burst",
+   "category": "magical",
+   "size": "minor",
+   "x": 93,
+   "y": -63,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% dano em área.",
+   "links": [
+    "mag_2_1"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "aoeDamage",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "mag_2_1",
+   "name": "Vento Cortante",
+   "icon": "orb",
+   "category": "magical",
+   "size": "minor",
+   "x": 124,
+   "y": -81,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% dano mágico.",
+   "links": [
+    "mag_2_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "magicDamage",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "mag_2_2",
+   "name": "Olho da Tempestade",
+   "icon": "burst",
+   "category": "magical",
+   "size": "notable",
+   "x": 156,
+   "y": -98,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +8% dano em área; +6% raio das áreas.",
+   "links": [
+    "mag_2_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "aoeDamage",
+     "value": 0.08
+    },
+    {
+     "key": "aoeRadius",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "mag_2_3",
+   "name": "Trovão Distante",
+   "icon": "burst",
+   "category": "magical",
+   "size": "minor",
+   "x": 188,
+   "y": -114,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% raio das áreas.",
+   "links": [
+    "mag_2_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "aoeRadius",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "mag_2_4",
+   "name": "Corrente Mística",
+   "icon": "elements",
+   "category": "magical",
+   "size": "minor",
+   "x": 221,
+   "y": -130,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% dano das reações elementais.",
+   "links": [
+    "mag_2_5"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "elementalReaction",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "mag_2_5",
+   "name": "Ressonância",
+   "icon": "elements",
+   "category": "magical",
+   "size": "notable",
+   "x": 254,
+   "y": -144,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +15% dano das reações elementais; +4% dano mágico.",
+   "links": [
+    "mag_2_6"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "elementalReaction",
+     "value": 0.15
+    },
+    {
+     "key": "magicDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "mag_2_6",
+   "name": "Véu Estelar",
+   "icon": "burst",
+   "category": "magical",
+   "size": "minor",
+   "x": 288,
+   "y": -157,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% dano em área.",
+   "links": [
+    "mag_2_7",
+    "uti_0_7"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "aoeDamage",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "mag_2_7",
+   "name": "Gota de Éter",
+   "icon": "orb",
+   "category": "magical",
+   "size": "minor",
+   "x": 322,
+   "y": -169,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% dano mágico.",
+   "links": [
+    "mag_2_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "magicDamage",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "mag_2_8",
+   "name": "Tempestade Interior",
+   "icon": "burst",
+   "category": "magical",
+   "size": "keystone",
+   "x": 357,
+   "y": -180,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Tudo explode, mas o foco se perde. Não combina com Carrasco do Caos. +32% dano em área; +15% raio das áreas; −15% dano em alvo único.",
+   "links": [],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "aoeDamage",
+     "value": 0.32
+    },
+    {
+     "key": "aoeRadius",
+     "value": 0.15
+    },
+    {
+     "key": "singleDamage",
+     "value": -0.15
+    }
+   ],
+   "exclusive": [
+    "phy_2_8"
+   ]
+  },
+  {
+   "id": "uti_e",
+   "name": "Mente Clara",
+   "icon": "drop",
+   "category": "utility",
+   "size": "minor",
+   "x": 72,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% regeneração de mana.",
+   "links": [
+    "uti_0_0",
+    "uti_1_0",
+    "uti_2_0"
+   ],
+   "mods": [
+    {
+     "stat": "mpRegen",
+     "op": "mul",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "uti_0_0",
+   "name": "Respiração Lenta",
+   "icon": "drop",
+   "category": "utility",
+   "size": "minor",
+   "x": 110,
+   "y": -21,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% regeneração de mana.",
+   "links": [
+    "uti_0_1"
+   ],
+   "mods": [
+    {
+     "stat": "mpRegen",
+     "op": "mul",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "uti_0_1",
+   "name": "Fonte Interior",
+   "icon": "drop",
+   "category": "utility",
+   "size": "minor",
+   "x": 145,
+   "y": -31,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,4% da mana máxima ao derrotar um inimigo.",
+   "links": [
+    "uti_0_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "manaOnKill",
+     "value": 0.004
+    }
+   ]
+  },
+  {
+   "id": "uti_0_2",
+   "name": "Gota de Orvalho",
+   "icon": "drop",
+   "category": "utility",
+   "size": "minor",
+   "x": 179,
+   "y": -41,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% regeneração de mana.",
+   "links": [
+    "uti_0_3"
+   ],
+   "mods": [
+    {
+     "stat": "mpRegen",
+     "op": "mul",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "uti_0_3",
+   "name": "Fonte Eterna",
+   "icon": "drop",
+   "category": "utility",
+   "size": "notable",
+   "x": 214,
+   "y": -52,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +15% regeneração de mana; +0,8% da mana máxima ao derrotar um inimigo.",
+   "links": [
+    "uti_0_4"
+   ],
+   "mods": [
+    {
+     "stat": "mpRegen",
+     "op": "mul",
+     "value": 0.15
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "manaOnKill",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "uti_0_4",
+   "name": "Calma Profunda",
+   "icon": "drop",
+   "category": "utility",
+   "size": "minor",
+   "x": 248,
+   "y": -65,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,4% da mana máxima ao derrotar um inimigo.",
+   "links": [
+    "uti_0_5",
+    "uti_1_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "manaOnKill",
+     "value": 0.004
+    }
+   ]
+  },
+  {
+   "id": "uti_0_5",
+   "name": "Eco da Alma",
+   "icon": "drop",
+   "category": "utility",
+   "size": "minor",
+   "x": 281,
+   "y": -78,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% regeneração de mana.",
+   "links": [
+    "uti_0_6"
+   ],
+   "mods": [
+    {
+     "stat": "mpRegen",
+     "op": "mul",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "uti_0_6",
+   "name": "Mente Veloz",
+   "icon": "hourglass",
+   "category": "utility",
+   "size": "notable",
+   "x": 315,
+   "y": -93,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +3,5% redução de recarga.",
+   "links": [
+    "uti_0_7"
+   ],
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.035
+    }
+   ]
+  },
+  {
+   "id": "uti_0_7",
+   "name": "Brisa Fresca",
+   "icon": "drop",
+   "category": "utility",
+   "size": "minor",
+   "x": 348,
+   "y": -108,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,4% da mana máxima ao derrotar um inimigo.",
+   "links": [
+    "uti_0_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "manaOnKill",
+     "value": 0.004
+    }
+   ]
+  },
+  {
+   "id": "uti_0_8",
+   "name": "Sono Leve",
+   "icon": "drop",
+   "category": "utility",
+   "size": "minor",
+   "x": 380,
+   "y": -125,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% regeneração de mana.",
+   "links": [
+    "uti_0_9"
+   ],
+   "mods": [
+    {
+     "stat": "mpRegen",
+     "op": "mul",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "uti_0_9",
+   "name": "Fluxo Eterno",
+   "icon": "drop",
+   "category": "utility",
+   "size": "keystone",
+   "x": 412,
+   "y": -143,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Cada inimigo derrotado devolve mana. +10% regeneração de mana; +6% da mana máxima ao derrotar um inimigo.",
+   "links": [],
+   "mods": [
+    {
+     "stat": "mpRegen",
+     "op": "mul",
+     "value": 0.1
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "manaOnKill",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "uti_1_0",
+   "name": "Fluxo Arcano",
+   "icon": "hourglass",
+   "category": "utility",
+   "size": "minor",
+   "x": 112,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,6% redução de recarga.",
+   "links": [
+    "uti_1_1"
+   ],
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.006
+    }
+   ]
+  },
+  {
+   "id": "uti_1_1",
+   "name": "Pensamento Rápido",
+   "icon": "hourglass",
+   "category": "utility",
+   "size": "minor",
+   "x": 148,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,04s de recarga a menos ao derrotar um inimigo.",
+   "links": [
+    "uti_1_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "cdOnKill",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "uti_1_2",
+   "name": "Recarga Breve",
+   "icon": "hourglass",
+   "category": "utility",
+   "size": "minor",
+   "x": 184,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,6% redução de recarga.",
+   "links": [
+    "uti_1_3"
+   ],
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.006
+    }
+   ]
+  },
+  {
+   "id": "uti_1_3",
+   "name": "Colheita de Almas",
+   "icon": "heart",
+   "category": "utility",
+   "size": "notable",
+   "x": 220,
+   "y": 0,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +0,8% da vida máxima ao derrotar um inimigo; +0,8% da mana máxima ao derrotar um inimigo.",
+   "links": [
+    "uti_1_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "hpOnKill",
+     "value": 0.008
+    },
+    {
+     "key": "manaOnKill",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "uti_1_4",
+   "name": "Ritmo Constante",
+   "icon": "hourglass",
+   "category": "utility",
+   "size": "minor",
+   "x": 256,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,04s de recarga a menos ao derrotar um inimigo.",
+   "links": [
+    "uti_1_5",
+    "uti_2_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "cdOnKill",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "uti_1_5",
+   "name": "Engrenagem Mental",
+   "icon": "hourglass",
+   "category": "utility",
+   "size": "minor",
+   "x": 292,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,6% redução de recarga.",
+   "links": [
+    "uti_1_6"
+   ],
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.006
+    }
+   ]
+  },
+  {
+   "id": "uti_1_6",
+   "name": "Relógio de Areia",
+   "icon": "hourglass",
+   "category": "utility",
+   "size": "notable",
+   "x": 328,
+   "y": 0,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +1,5% redução de recarga; +0,15s de recarga a menos ao derrotar um inimigo.",
+   "links": [
+    "uti_1_7"
+   ],
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.015
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "cdOnKill",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "uti_1_7",
+   "name": "Pulso Ágil",
+   "icon": "hourglass",
+   "category": "utility",
+   "size": "minor",
+   "x": 364,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,04s de recarga a menos ao derrotar um inimigo.",
+   "links": [
+    "uti_1_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "cdOnKill",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "uti_1_8",
+   "name": "Sangria Lenta",
+   "icon": "hourglass",
+   "category": "utility",
+   "size": "minor",
+   "x": 400,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,6% redução de recarga.",
+   "links": [
+    "uti_1_9"
+   ],
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.006
+    }
+   ]
+  },
+  {
+   "id": "uti_1_9",
+   "name": "Mente Acelerada",
+   "icon": "hourglass",
+   "category": "utility",
+   "size": "keystone",
+   "x": 436,
+   "y": 0,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Derrotar inimigos adianta todas as recargas, mas a reserva de mana encolhe. −10% mana máxima; +0,8s de recarga a menos ao derrotar um inimigo.",
+   "links": [],
+   "mods": [
+    {
+     "stat": "maxMp",
+     "op": "mul",
+     "value": -0.1
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "cdOnKill",
+     "value": 0.8
+    }
+   ]
+  },
+  {
+   "id": "uti_2_0",
+   "name": "Passo Leve",
+   "icon": "boot",
+   "category": "utility",
+   "size": "minor",
+   "x": 110,
+   "y": 21,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2 velocidade de movimento.",
+   "links": [
+    "uti_2_1"
+   ],
+   "mods": [
+    {
+     "stat": "moveSpeed",
+     "op": "add",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "uti_2_1",
+   "name": "Botas Gastas",
+   "icon": "arrow",
+   "category": "utility",
+   "size": "minor",
+   "x": 145,
+   "y": 31,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +1,5 px de alcance.",
+   "links": [
+    "uti_2_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "rangeBonus",
+     "value": 1.5
+    }
+   ]
+  },
+  {
+   "id": "uti_2_2",
+   "name": "Alcance Ampliado",
+   "icon": "arrow",
+   "category": "utility",
+   "size": "notable",
+   "x": 179,
+   "y": 41,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +6 px de alcance.",
+   "links": [
+    "uti_2_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "rangeBonus",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "uti_2_3",
+   "name": "Caminho Curto",
+   "icon": "heart",
+   "category": "utility",
+   "size": "minor",
+   "x": 214,
+   "y": 52,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,4 regeneração de vida/s.",
+   "links": [
+    "uti_2_4"
+   ],
+   "mods": [
+    {
+     "stat": "hpRegen",
+     "op": "add",
+     "value": 0.4
+    }
+   ]
+  },
+  {
+   "id": "uti_2_4",
+   "name": "Olhar Distante",
+   "icon": "wave",
+   "category": "utility",
+   "size": "minor",
+   "x": 248,
+   "y": 65,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +6% regeneração entre ondas.",
+   "links": [
+    "uti_2_5"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "waveRecovery",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "uti_2_5",
+   "name": "Segundo Fôlego",
+   "icon": "heart",
+   "category": "utility",
+   "size": "notable",
+   "x": 281,
+   "y": 78,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +1,5 regeneração de vida/s; +30% regeneração entre ondas.",
+   "links": [
+    "uti_2_6"
+   ],
+   "mods": [
+    {
+     "stat": "hpRegen",
+     "op": "add",
+     "value": 1.5
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "waveRecovery",
+     "value": 0.3
+    }
+   ]
+  },
+  {
+   "id": "uti_2_6",
+   "name": "Braço Longo",
+   "icon": "boot",
+   "category": "utility",
+   "size": "minor",
+   "x": 315,
+   "y": 93,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2 velocidade de movimento.",
+   "links": [
+    "uti_2_7",
+    "idl_0_7"
+   ],
+   "mods": [
+    {
+     "stat": "moveSpeed",
+     "op": "add",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "uti_2_7",
+   "name": "Fôlego Renovado",
+   "icon": "arrow",
+   "category": "utility",
+   "size": "minor",
+   "x": 348,
+   "y": 108,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +1,5 px de alcance.",
+   "links": [
+    "uti_2_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "rangeBonus",
+     "value": 1.5
+    }
+   ]
+  },
+  {
+   "id": "uti_2_8",
+   "name": "Vigor Incessante",
+   "icon": "wave",
+   "category": "utility",
+   "size": "keystone",
+   "x": 380,
+   "y": 125,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Entre uma onda e outra o corpo se recompõe muito mais rápido. +25% regeneração de vida; +100% regeneração entre ondas.",
+   "links": [],
+   "mods": [
+    {
+     "stat": "hpRegen",
+     "op": "mul",
+     "value": 0.25
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "waveRecovery",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "idl_e",
+   "name": "Descanso Profundo",
+   "icon": "moon",
+   "category": "idle",
+   "size": "minor",
+   "x": 51,
+   "y": 51,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% eficiência offline.",
+   "links": [
+    "idl_0_0",
+    "idl_1_0",
+    "idl_2_0"
+   ],
+   "mods": [
+    {
+     "stat": "offlineGain",
+     "op": "add",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "idl_0_0",
+   "name": "Sonho Vigilante",
+   "icon": "moon",
+   "category": "idle",
+   "size": "minor",
+   "x": 93,
+   "y": 63,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% eficiência offline.",
+   "links": [
+    "idl_0_1"
+   ],
+   "mods": [
+    {
+     "stat": "offlineGain",
+     "op": "add",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "idl_0_1",
+   "name": "Relógio Interno",
+   "icon": "moon",
+   "category": "idle",
+   "size": "minor",
+   "x": 124,
+   "y": 81,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,2 h no limite de progresso offline.",
+   "links": [
+    "idl_0_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "offlineHours",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "idl_0_2",
+   "name": "Lanterna Acesa",
+   "icon": "moon",
+   "category": "idle",
+   "size": "minor",
+   "x": 156,
+   "y": 98,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% eficiência offline.",
+   "links": [
+    "idl_0_3"
+   ],
+   "mods": [
+    {
+     "stat": "offlineGain",
+     "op": "add",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "idl_0_3",
+   "name": "Sentinela do Sono",
+   "icon": "moon",
+   "category": "idle",
+   "size": "notable",
+   "x": 188,
+   "y": 114,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +10% eficiência offline.",
+   "links": [
+    "idl_0_4"
+   ],
+   "mods": [
+    {
+     "stat": "offlineGain",
+     "op": "add",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "idl_0_4",
+   "name": "Guarda Noturna",
+   "icon": "moon",
+   "category": "idle",
+   "size": "minor",
+   "x": 221,
+   "y": 130,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,2 h no limite de progresso offline.",
+   "links": [
+    "idl_0_5",
+    "idl_1_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "offlineHours",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "idl_0_5",
+   "name": "Paciência",
+   "icon": "moon",
+   "category": "idle",
+   "size": "minor",
+   "x": 254,
+   "y": 144,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% eficiência offline.",
+   "links": [
+    "idl_0_6"
+   ],
+   "mods": [
+    {
+     "stat": "offlineGain",
+     "op": "add",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "idl_0_6",
+   "name": "Noite Longa",
+   "icon": "moon",
+   "category": "idle",
+   "size": "notable",
+   "x": 288,
+   "y": 157,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +1 h no limite de progresso offline.",
+   "links": [
+    "idl_0_7"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "offlineHours",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "idl_0_7",
+   "name": "Tempo Bem Gasto",
+   "icon": "moon",
+   "category": "idle",
+   "size": "minor",
+   "x": 322,
+   "y": 169,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,2 h no limite de progresso offline.",
+   "links": [
+    "idl_0_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "offlineHours",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "idl_0_8",
+   "name": "Vigia do Caos",
+   "icon": "moon",
+   "category": "idle",
+   "size": "minor",
+   "x": 357,
+   "y": 180,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% eficiência offline.",
+   "links": [
+    "idl_0_9"
+   ],
+   "mods": [
+    {
+     "stat": "offlineGain",
+     "op": "add",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "idl_0_9",
+   "name": "Sentinela Incansável",
+   "icon": "moon",
+   "category": "idle",
+   "size": "keystone",
+   "x": 392,
+   "y": 190,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "O personagem continua caçando com mais eficiência enquanto você está longe. +40% eficiência offline; +2 h no limite de progresso offline.",
+   "links": [],
+   "mods": [
+    {
+     "stat": "offlineGain",
+     "op": "add",
+     "value": 0.4
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "offlineHours",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": "idl_1_0",
+   "name": "Levantar-se",
+   "icon": "ankh",
+   "category": "idle",
+   "size": "minor",
+   "x": 79,
+   "y": 79,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% do tempo para se reerguer a menos.",
+   "links": [
+    "idl_1_1"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "reviveSpeed",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "idl_1_1",
+   "name": "Cicatrização",
+   "icon": "aegis",
+   "category": "idle",
+   "size": "minor",
+   "x": 105,
+   "y": 105,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,8% da vida máxima como escudo no início de cada onda.",
+   "links": [
+    "idl_1_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "waveShield",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "idl_1_2",
+   "name": "Fôlego de Volta",
+   "icon": "ankh",
+   "category": "idle",
+   "size": "minor",
+   "x": 130,
+   "y": 130,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% do tempo para se reerguer a menos.",
+   "links": [
+    "idl_1_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "reviveSpeed",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "idl_1_3",
+   "name": "Reerguer Imediato",
+   "icon": "ankh",
+   "category": "idle",
+   "size": "notable",
+   "x": 156,
+   "y": 156,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +12% do tempo para se reerguer a menos.",
+   "links": [
+    "idl_1_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "reviveSpeed",
+     "value": 0.12
+    }
+   ]
+  },
+  {
+   "id": "idl_1_4",
+   "name": "Teimosia",
+   "icon": "aegis",
+   "category": "idle",
+   "size": "minor",
+   "x": 181,
+   "y": 181,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,8% da vida máxima como escudo no início de cada onda.",
+   "links": [
+    "idl_1_5",
+    "idl_2_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "waveShield",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "idl_1_5",
+   "name": "Pele Calejada",
+   "icon": "ankh",
+   "category": "idle",
+   "size": "minor",
+   "x": 206,
+   "y": 206,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% do tempo para se reerguer a menos.",
+   "links": [
+    "idl_1_6"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "reviveSpeed",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "idl_1_6",
+   "name": "Pele de Vigília",
+   "icon": "aegis",
+   "category": "idle",
+   "size": "notable",
+   "x": 232,
+   "y": 232,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +3% da vida máxima como escudo no início de cada onda.",
+   "links": [
+    "idl_1_7"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "waveShield",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "idl_1_7",
+   "name": "Retorno Firme",
+   "icon": "aegis",
+   "category": "idle",
+   "size": "minor",
+   "x": 257,
+   "y": 257,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,8% da vida máxima como escudo no início de cada onda.",
+   "links": [
+    "idl_1_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "waveShield",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "idl_1_8",
+   "name": "Marcha Lenta",
+   "icon": "ankh",
+   "category": "idle",
+   "size": "minor",
+   "x": 283,
+   "y": 283,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% do tempo para se reerguer a menos.",
+   "links": [
+    "idl_1_9"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "reviveSpeed",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "idl_1_9",
+   "name": "Ritmo de Caçada",
+   "icon": "flag",
+   "category": "idle",
+   "size": "keystone",
+   "x": 308,
+   "y": 308,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Quanto mais tempo caçando sem cair, maiores as recompensas. +2,5% XP e ouro a cada 10 min de caçada sem cair (até 10 vezes).",
+   "links": [],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "streakGain",
+     "value": 0.025
+    }
+   ]
+  },
+  {
+   "id": "idl_2_0",
+   "name": "Caçada Longa",
+   "icon": "flag",
+   "category": "idle",
+   "size": "minor",
+   "x": 63,
+   "y": 93,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,2% XP e ouro a cada 10 min de caçada sem cair (até 10 vezes).",
+   "links": [
+    "idl_2_1"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "streakGain",
+     "value": 0.002
+    }
+   ]
+  },
+  {
+   "id": "idl_2_1",
+   "name": "Ritmo Firme",
+   "icon": "book",
+   "category": "idle",
+   "size": "minor",
+   "x": 81,
+   "y": 124,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +1% XP; +1% ouro.",
+   "links": [
+    "idl_2_2"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.01
+    },
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.01
+    }
+   ]
+  },
+  {
+   "id": "idl_2_2",
+   "name": "Marcha Constante",
+   "icon": "flag",
+   "category": "idle",
+   "size": "notable",
+   "x": 98,
+   "y": 156,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +0,5% XP e ouro a cada 10 min de caçada sem cair (até 10 vezes).",
+   "links": [
+    "idl_2_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "streakGain",
+     "value": 0.005
+    }
+   ]
+  },
+  {
+   "id": "idl_2_3",
+   "name": "Trilha Conhecida",
+   "icon": "flag",
+   "category": "idle",
+   "size": "minor",
+   "x": 114,
+   "y": 188,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,2% XP e ouro a cada 10 min de caçada sem cair (até 10 vezes).",
+   "links": [
+    "idl_2_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "streakGain",
+     "value": 0.002
+    }
+   ]
+  },
+  {
+   "id": "idl_2_4",
+   "name": "Rotina",
+   "icon": "book",
+   "category": "idle",
+   "size": "minor",
+   "x": 130,
+   "y": 221,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +1% XP; +1% ouro.",
+   "links": [
+    "idl_2_5"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.01
+    },
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.01
+    }
+   ]
+  },
+  {
+   "id": "idl_2_5",
+   "name": "Trilha Dominada",
+   "icon": "book",
+   "category": "idle",
+   "size": "notable",
+   "x": 144,
+   "y": 254,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +3% XP; +3% ouro; +10% regeneração entre ondas.",
+   "links": [
+    "idl_2_6"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.03
+    },
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.03
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "waveRecovery",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "idl_2_6",
+   "name": "Constância",
+   "icon": "flag",
+   "category": "idle",
+   "size": "minor",
+   "x": 157,
+   "y": 288,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,2% XP e ouro a cada 10 min de caçada sem cair (até 10 vezes).",
+   "links": [
+    "idl_2_7",
+    "eco_0_7"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "streakGain",
+     "value": 0.002
+    }
+   ]
+  },
+  {
+   "id": "idl_2_7",
+   "name": "Hábito",
+   "icon": "book",
+   "category": "idle",
+   "size": "minor",
+   "x": 169,
+   "y": 322,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +1% XP; +1% ouro.",
+   "links": [
+    "idl_2_8"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.01
+    },
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.01
+    }
+   ]
+  },
+  {
+   "id": "idl_2_8",
+   "name": "Retorno Imediato",
+   "icon": "ankh",
+   "category": "idle",
+   "size": "keystone",
+   "x": 180,
+   "y": 357,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Cai e levanta quase de imediato, já protegido. +45% do tempo para se reerguer a menos; +8% da vida máxima como escudo no início de cada onda.",
+   "links": [],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "reviveSpeed",
+     "value": 0.45
+    },
+    {
+     "key": "waveShield",
+     "value": 0.08
+    }
+   ]
+  },
+  {
+   "id": "eco_e",
+   "name": "Bolsos Fundos",
+   "icon": "coin",
+   "category": "economy",
+   "size": "minor",
+   "x": 0,
+   "y": 72,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2,5% ouro.",
+   "links": [
+    "eco_0_0",
+    "eco_1_0",
+    "eco_2_0"
+   ],
+   "mods": [
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.025
+    }
+   ]
+  },
+  {
+   "id": "eco_0_0",
+   "name": "Moeda Achada",
+   "icon": "coin",
+   "category": "economy",
+   "size": "minor",
+   "x": 21,
+   "y": 110,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2,5% ouro.",
+   "links": [
+    "eco_0_1"
+   ],
+   "mods": [
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.025
+    }
+   ]
+  },
+  {
+   "id": "eco_0_1",
+   "name": "Olho de Avaro",
+   "icon": "coin",
+   "category": "economy",
+   "size": "minor",
+   "x": 31,
+   "y": 145,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2,5% ouro.",
+   "links": [
+    "eco_0_2"
+   ],
+   "mods": [
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.025
+    }
+   ]
+  },
+  {
+   "id": "eco_0_2",
+   "name": "Faro de Ouro",
+   "icon": "coin",
+   "category": "economy",
+   "size": "minor",
+   "x": 41,
+   "y": 179,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2,5% ouro.",
+   "links": [
+    "eco_0_3"
+   ],
+   "mods": [
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.025
+    }
+   ]
+  },
+  {
+   "id": "eco_0_3",
+   "name": "Cofre Carmesim",
+   "icon": "coin",
+   "category": "economy",
+   "size": "notable",
+   "x": 52,
+   "y": 214,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +8% ouro.",
+   "links": [
+    "eco_0_4"
+   ],
+   "mods": [
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.08
+    }
+   ]
+  },
+  {
+   "id": "eco_0_4",
+   "name": "Bolsa Pesada",
+   "icon": "coin",
+   "category": "economy",
+   "size": "minor",
+   "x": 65,
+   "y": 248,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2,5% ouro.",
+   "links": [
+    "eco_0_5",
+    "eco_1_4"
+   ],
+   "mods": [
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.025
+    }
+   ]
+  },
+  {
+   "id": "eco_0_5",
+   "name": "Contagem Rápida",
+   "icon": "coin",
+   "category": "economy",
+   "size": "minor",
+   "x": 78,
+   "y": 281,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2,5% ouro.",
+   "links": [
+    "eco_0_6"
+   ],
+   "mods": [
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.025
+    }
+   ]
+  },
+  {
+   "id": "eco_0_6",
+   "name": "Caçador de Recompensas",
+   "icon": "trophy",
+   "category": "economy",
+   "size": "notable",
+   "x": 93,
+   "y": 315,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +15% ouro de elites e chefes.",
+   "links": [
+    "eco_0_7"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "challengeGold",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "eco_0_7",
+   "name": "Lucro Modesto",
+   "icon": "coin",
+   "category": "economy",
+   "size": "minor",
+   "x": 108,
+   "y": 348,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2,5% ouro.",
+   "links": [
+    "eco_0_8"
+   ],
+   "mods": [
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.025
+    }
+   ]
+  },
+  {
+   "id": "eco_0_8",
+   "name": "Sorte do Errante",
+   "icon": "coin",
+   "category": "economy",
+   "size": "minor",
+   "x": 125,
+   "y": 380,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2,5% ouro.",
+   "links": [
+    "eco_0_9"
+   ],
+   "mods": [
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.025
+    }
+   ]
+  },
+  {
+   "id": "eco_0_9",
+   "name": "Mão de Midas",
+   "icon": "coin",
+   "category": "economy",
+   "size": "keystone",
+   "x": 143,
+   "y": 412,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Ouro em tudo que toca, menos força em cada golpe. Não combina com Erudito da Alma. +30% ouro; −5% ataque físico; −5% ataque mágico.",
+   "links": [],
+   "mods": [
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.3
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": -0.05
+    },
+    {
+     "stat": "matk",
+     "op": "mul",
+     "value": -0.05
+    }
+   ],
+   "exclusive": [
+    "exp_0_9"
+   ]
+  },
+  {
+   "id": "eco_1_0",
+   "name": "Balança Justa",
+   "icon": "scales",
+   "category": "economy",
+   "size": "minor",
+   "x": 0,
+   "y": 112,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% valor de venda.",
+   "links": [
+    "eco_1_1"
+   ],
+   "mods": [
+    {
+     "stat": "sellValue",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "eco_1_1",
+   "name": "Pechincha",
+   "icon": "scales",
+   "category": "economy",
+   "size": "minor",
+   "x": 0,
+   "y": 148,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% valor de venda.",
+   "links": [
+    "eco_1_2"
+   ],
+   "mods": [
+    {
+     "stat": "sellValue",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "eco_1_2",
+   "name": "Rota Comercial",
+   "icon": "scales",
+   "category": "economy",
+   "size": "minor",
+   "x": 0,
+   "y": 184,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% valor de venda.",
+   "links": [
+    "eco_1_3"
+   ],
+   "mods": [
+    {
+     "stat": "sellValue",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "eco_1_3",
+   "name": "Negociante Nato",
+   "icon": "scales",
+   "category": "economy",
+   "size": "notable",
+   "x": 0,
+   "y": 220,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +15% valor de venda.",
+   "links": [
+    "eco_1_4"
+   ],
+   "mods": [
+    {
+     "stat": "sellValue",
+     "op": "add",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "eco_1_4",
+   "name": "Selo de Guilda",
+   "icon": "scales",
+   "category": "economy",
+   "size": "minor",
+   "x": 0,
+   "y": 256,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% valor de venda.",
+   "links": [
+    "eco_1_5",
+    "eco_2_3"
+   ],
+   "mods": [
+    {
+     "stat": "sellValue",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "eco_1_5",
+   "name": "Preço Firme",
+   "icon": "scales",
+   "category": "economy",
+   "size": "minor",
+   "x": 0,
+   "y": 292,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% valor de venda.",
+   "links": [
+    "eco_1_6"
+   ],
+   "mods": [
+    {
+     "stat": "sellValue",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "eco_1_6",
+   "name": "Leilão Sombrio",
+   "icon": "scales",
+   "category": "economy",
+   "size": "notable",
+   "x": 0,
+   "y": 328,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +8% valor de venda; +4% ouro.",
+   "links": [
+    "eco_1_7"
+   ],
+   "mods": [
+    {
+     "stat": "sellValue",
+     "op": "add",
+     "value": 0.08
+    },
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "eco_1_7",
+   "name": "Negócio Fechado",
+   "icon": "scales",
+   "category": "economy",
+   "size": "minor",
+   "x": 0,
+   "y": 364,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% valor de venda.",
+   "links": [
+    "eco_1_8"
+   ],
+   "mods": [
+    {
+     "stat": "sellValue",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "eco_1_8",
+   "name": "Mercador Astuto",
+   "icon": "scales",
+   "category": "economy",
+   "size": "minor",
+   "x": 0,
+   "y": 400,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% valor de venda.",
+   "links": [
+    "eco_1_9"
+   ],
+   "mods": [
+    {
+     "stat": "sellValue",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "eco_1_9",
+   "name": "Caçador de Tesouros",
+   "icon": "gem",
+   "category": "economy",
+   "size": "keystone",
+   "x": 0,
+   "y": 436,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Encontra itens mais raros e muito mais materiais. +20% chance de raridade maior nos drops; +40% chance de materiais.",
+   "links": [],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "dropRarity",
+     "value": 0.2
+    },
+    {
+     "key": "materialFind",
+     "value": 0.4
+    }
+   ]
+  },
+  {
+   "id": "eco_2_0",
+   "name": "Mapa Rasgado",
+   "icon": "gem",
+   "category": "economy",
+   "size": "minor",
+   "x": -21,
+   "y": 110,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +1,5% chance de raridade maior nos drops.",
+   "links": [
+    "eco_2_1"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "dropRarity",
+     "value": 0.015
+    }
+   ]
+  },
+  {
+   "id": "eco_2_1",
+   "name": "Baú Escondido",
+   "icon": "ore",
+   "category": "economy",
+   "size": "minor",
+   "x": -31,
+   "y": 145,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% chance de materiais.",
+   "links": [
+    "eco_2_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "materialFind",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "eco_2_2",
+   "name": "Olho de Joalheiro",
+   "icon": "gem",
+   "category": "economy",
+   "size": "notable",
+   "x": -41,
+   "y": 179,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +6% chance de raridade maior nos drops.",
+   "links": [
+    "eco_2_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "dropRarity",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "eco_2_3",
+   "name": "Pó de Relíquia",
+   "icon": "gem",
+   "category": "economy",
+   "size": "minor",
+   "x": -52,
+   "y": 214,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +1,5% chance de raridade maior nos drops.",
+   "links": [
+    "eco_2_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "dropRarity",
+     "value": 0.015
+    }
+   ]
+  },
+  {
+   "id": "eco_2_4",
+   "name": "Garimpo",
+   "icon": "ore",
+   "category": "economy",
+   "size": "minor",
+   "x": -65,
+   "y": 248,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% chance de materiais.",
+   "links": [
+    "eco_2_5"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "materialFind",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "eco_2_5",
+   "name": "Pilhagem Fina",
+   "icon": "ore",
+   "category": "economy",
+   "size": "notable",
+   "x": -78,
+   "y": 281,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +15% chance de materiais; +3% chance de raridade maior nos drops.",
+   "links": [
+    "eco_2_6"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "materialFind",
+     "value": 0.15
+    },
+    {
+     "key": "dropRarity",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "eco_2_6",
+   "name": "Lanterna de Busca",
+   "icon": "gem",
+   "category": "economy",
+   "size": "minor",
+   "x": -93,
+   "y": 315,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +1,5% chance de raridade maior nos drops.",
+   "links": [
+    "eco_2_7",
+    "exp_0_7"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "dropRarity",
+     "value": 0.015
+    }
+   ]
+  },
+  {
+   "id": "eco_2_7",
+   "name": "Relíquia Menor",
+   "icon": "ore",
+   "category": "economy",
+   "size": "minor",
+   "x": -108,
+   "y": 348,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% chance de materiais.",
+   "links": [
+    "eco_2_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "materialFind",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "eco_2_8",
+   "name": "Pilhagem de Chefe",
+   "icon": "crown",
+   "category": "economy",
+   "size": "keystone",
+   "x": -125,
+   "y": 380,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Elites e chefes pagam muito melhor. +80% ouro de elites e chefes; +5% dano contra chefes.",
+   "links": [],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "challengeGold",
+     "value": 0.8
+    },
+    {
+     "key": "bossDamage",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "exp_e",
+   "name": "Aprendiz Atento",
+   "icon": "book",
+   "category": "experience",
+   "size": "minor",
+   "x": -51,
+   "y": 51,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% XP.",
+   "links": [
+    "exp_0_0",
+    "exp_1_0",
+    "exp_2_0"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "exp_0_0",
+   "name": "Caderno de Campo",
+   "icon": "book",
+   "category": "experience",
+   "size": "minor",
+   "x": -63,
+   "y": 93,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% XP.",
+   "links": [
+    "exp_0_1"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "exp_0_1",
+   "name": "Memória Afiada",
+   "icon": "book",
+   "category": "experience",
+   "size": "minor",
+   "x": -81,
+   "y": 124,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% XP.",
+   "links": [
+    "exp_0_2"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "exp_0_2",
+   "name": "Olhar Curioso",
+   "icon": "book",
+   "category": "experience",
+   "size": "minor",
+   "x": -98,
+   "y": 156,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% XP.",
+   "links": [
+    "exp_0_3"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "exp_0_3",
+   "name": "Mestre das Lições",
+   "icon": "book",
+   "category": "experience",
+   "size": "notable",
+   "x": -114,
+   "y": 188,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +5% XP; +5% ganho de maestria.",
+   "links": [
+    "exp_0_4"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.05
+    },
+    {
+     "stat": "masteryGain",
+     "op": "add",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "exp_0_4",
+   "name": "Leitura Noturna",
+   "icon": "book",
+   "category": "experience",
+   "size": "minor",
+   "x": -130,
+   "y": 221,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% XP.",
+   "links": [
+    "exp_0_5",
+    "exp_1_4"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "exp_0_5",
+   "name": "Lição Aprendida",
+   "icon": "book",
+   "category": "experience",
+   "size": "minor",
+   "x": -144,
+   "y": 254,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% XP.",
+   "links": [
+    "exp_0_6"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "exp_0_6",
+   "name": "Diário do Caçador",
+   "icon": "book",
+   "category": "experience",
+   "size": "notable",
+   "x": -157,
+   "y": 288,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +8% XP.",
+   "links": [
+    "exp_0_7"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.08
+    }
+   ]
+  },
+  {
+   "id": "exp_0_7",
+   "name": "Mente Aberta",
+   "icon": "book",
+   "category": "experience",
+   "size": "minor",
+   "x": -169,
+   "y": 322,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% XP.",
+   "links": [
+    "exp_0_8"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "exp_0_8",
+   "name": "Relato Heroico",
+   "icon": "book",
+   "category": "experience",
+   "size": "minor",
+   "x": -180,
+   "y": 357,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% XP.",
+   "links": [
+    "exp_0_9"
+   ],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "exp_0_9",
+   "name": "Erudito da Alma",
+   "icon": "book",
+   "category": "experience",
+   "size": "keystone",
+   "x": -190,
+   "y": 392,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Aprende com cada luta, mas deixa ouro para trás. Não combina com Mão de Midas. +25% XP; −12% ouro.",
+   "links": [],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.25
+    },
+    {
+     "stat": "goldGain",
+     "op": "add",
+     "value": -0.12
+    }
+   ],
+   "exclusive": [
+    "eco_0_9"
+   ]
+  },
+  {
+   "id": "exp_1_0",
+   "name": "Prática Diária",
+   "icon": "anvil",
+   "category": "experience",
+   "size": "minor",
+   "x": -79,
+   "y": 79,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% ganho de maestria.",
+   "links": [
+    "exp_1_1"
+   ],
+   "mods": [
+    {
+     "stat": "masteryGain",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "exp_1_1",
+   "name": "Repetição",
+   "icon": "anvil",
+   "category": "experience",
+   "size": "minor",
+   "x": -105,
+   "y": 105,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% ganho de maestria.",
+   "links": [
+    "exp_1_2"
+   ],
+   "mods": [
+    {
+     "stat": "masteryGain",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "exp_1_2",
+   "name": "Mão Treinada",
+   "icon": "anvil",
+   "category": "experience",
+   "size": "minor",
+   "x": -130,
+   "y": 130,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% ganho de maestria.",
+   "links": [
+    "exp_1_3"
+   ],
+   "mods": [
+    {
+     "stat": "masteryGain",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "exp_1_3",
+   "name": "Disciplina do Aço",
+   "icon": "anvil",
+   "category": "experience",
+   "size": "notable",
+   "x": -156,
+   "y": 156,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +12% ganho de maestria.",
+   "links": [
+    "exp_1_4"
+   ],
+   "mods": [
+    {
+     "stat": "masteryGain",
+     "op": "add",
+     "value": 0.12
+    }
+   ]
+  },
+  {
+   "id": "exp_1_4",
+   "name": "Foco do Mestre",
+   "icon": "anvil",
+   "category": "experience",
+   "size": "minor",
+   "x": -181,
+   "y": 181,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% ganho de maestria.",
+   "links": [
+    "exp_1_5",
+    "exp_2_3"
+   ],
+   "mods": [
+    {
+     "stat": "masteryGain",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "exp_1_5",
+   "name": "Disciplina Férrea",
+   "icon": "anvil",
+   "category": "experience",
+   "size": "minor",
+   "x": -206,
+   "y": 206,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% ganho de maestria.",
+   "links": [
+    "exp_1_6"
+   ],
+   "mods": [
+    {
+     "stat": "masteryGain",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "exp_1_6",
+   "name": "Ensinamento Antigo",
+   "icon": "anvil",
+   "category": "experience",
+   "size": "notable",
+   "x": -232,
+   "y": 232,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +6% ganho de maestria; +3% XP.",
+   "links": [
+    "exp_1_7"
+   ],
+   "mods": [
+    {
+     "stat": "masteryGain",
+     "op": "add",
+     "value": 0.06
+    },
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "exp_1_7",
+   "name": "Exercício Constante",
+   "icon": "anvil",
+   "category": "experience",
+   "size": "minor",
+   "x": -257,
+   "y": 257,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% ganho de maestria.",
+   "links": [
+    "exp_1_8"
+   ],
+   "mods": [
+    {
+     "stat": "masteryGain",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "exp_1_8",
+   "name": "Postura Correta",
+   "icon": "anvil",
+   "category": "experience",
+   "size": "minor",
+   "x": -283,
+   "y": 283,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% ganho de maestria.",
+   "links": [
+    "exp_1_9"
+   ],
+   "mods": [
+    {
+     "stat": "masteryGain",
+     "op": "add",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "exp_1_9",
+   "name": "Disciplina Perpétua",
+   "icon": "anvil",
+   "category": "experience",
+   "size": "keystone",
+   "x": -308,
+   "y": 308,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Armas, habilidades e classe evoluem muito mais rápido. +40% ganho de maestria.",
+   "links": [],
+   "mods": [
+    {
+     "stat": "masteryGain",
+     "op": "add",
+     "value": 0.4
+    }
+   ]
+  },
+  {
+   "id": "exp_2_0",
+   "name": "Desafio Aceito",
+   "icon": "trophy",
+   "category": "experience",
+   "size": "minor",
+   "x": -93,
+   "y": 63,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% XP de elites e chefes.",
+   "links": [
+    "exp_2_1"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "challengeXp",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "exp_2_1",
+   "name": "Troféu de Caça",
+   "icon": "trophy",
+   "category": "experience",
+   "size": "minor",
+   "x": -124,
+   "y": 81,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% XP de elites e chefes.",
+   "links": [
+    "exp_2_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "challengeXp",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "exp_2_2",
+   "name": "Caçador de Elites",
+   "icon": "trophy",
+   "category": "experience",
+   "size": "notable",
+   "x": -156,
+   "y": 98,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +15% XP de elites e chefes; +4% dano contra elites.",
+   "links": [
+    "exp_2_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "challengeXp",
+     "value": 0.15
+    },
+    {
+     "key": "eliteDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "exp_2_3",
+   "name": "Coragem Testada",
+   "icon": "trophy",
+   "category": "experience",
+   "size": "minor",
+   "x": -188,
+   "y": 114,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% XP de elites e chefes.",
+   "links": [
+    "exp_2_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "challengeXp",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "exp_2_4",
+   "name": "Olho no Chefe",
+   "icon": "trophy",
+   "category": "experience",
+   "size": "minor",
+   "x": -221,
+   "y": 130,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% XP de elites e chefes.",
+   "links": [
+    "exp_2_5"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "challengeXp",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "exp_2_5",
+   "name": "Rival dos Chefes",
+   "icon": "trophy",
+   "category": "experience",
+   "size": "notable",
+   "x": -254,
+   "y": 144,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +12% XP de elites e chefes; +4% dano contra chefes.",
+   "links": [
+    "exp_2_6"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "challengeXp",
+     "value": 0.12
+    },
+    {
+     "key": "bossDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "exp_2_6",
+   "name": "Glória Menor",
+   "icon": "trophy",
+   "category": "experience",
+   "size": "minor",
+   "x": -288,
+   "y": 157,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% XP de elites e chefes.",
+   "links": [
+    "exp_2_7",
+    "sup_0_6"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "challengeXp",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "exp_2_7",
+   "name": "Cicatriz Instrutiva",
+   "icon": "trophy",
+   "category": "experience",
+   "size": "minor",
+   "x": -322,
+   "y": 169,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +5% XP de elites e chefes.",
+   "links": [
+    "exp_2_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "challengeXp",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "exp_2_8",
+   "name": "Lições do Abismo",
+   "icon": "trophy",
+   "category": "experience",
+   "size": "keystone",
+   "x": -357,
+   "y": 180,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Elites e chefes ensinam muito mais. +4% XP; +60% XP de elites e chefes.",
+   "links": [],
+   "mods": [
+    {
+     "stat": "xpGain",
+     "op": "add",
+     "value": 0.04
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "challengeXp",
+     "value": 0.6
+    }
+   ]
+  },
+  {
+   "id": "sup_e",
+   "name": "Mãos Serenas",
+   "icon": "cross",
+   "category": "support",
+   "size": "minor",
+   "x": -72,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% cura realizada.",
+   "links": [
+    "sup_0_0",
+    "sup_1_0",
+    "sup_2_0"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healPower",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "sup_0_0",
+   "name": "Toque Morno",
+   "icon": "cross",
+   "category": "support",
+   "size": "minor",
+   "x": -110,
+   "y": 21,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% cura realizada.",
+   "links": [
+    "sup_0_1"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healPower",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "sup_0_1",
+   "name": "Luz Gentil",
+   "icon": "heart",
+   "category": "support",
+   "size": "minor",
+   "x": -145,
+   "y": 31,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% cura recebida.",
+   "links": [
+    "sup_0_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healTaken",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "sup_0_2",
+   "name": "Fonte de Vida",
+   "icon": "cross",
+   "category": "support",
+   "size": "notable",
+   "x": -179,
+   "y": 41,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +12% cura realizada; +5% cura recebida.",
+   "links": [
+    "sup_0_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healPower",
+     "value": 0.12
+    },
+    {
+     "key": "healTaken",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "sup_0_3",
+   "name": "Prece Curta",
+   "icon": "heart",
+   "category": "support",
+   "size": "minor",
+   "x": -214,
+   "y": 52,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% regeneração de vida.",
+   "links": [
+    "sup_0_4",
+    "sup_1_3"
+   ],
+   "mods": [
+    {
+     "stat": "hpRegen",
+     "op": "mul",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "sup_0_4",
+   "name": "Vigília",
+   "icon": "cross",
+   "category": "support",
+   "size": "minor",
+   "x": -248,
+   "y": 65,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% cura realizada.",
+   "links": [
+    "sup_0_5"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healPower",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "sup_0_5",
+   "name": "Graça Contínua",
+   "icon": "cross",
+   "category": "support",
+   "size": "notable",
+   "x": -281,
+   "y": 78,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +6% cura realizada; +10% duração de bênçãos, guardas e escudos.",
+   "links": [
+    "sup_0_6"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healPower",
+     "value": 0.06
+    },
+    {
+     "key": "buffDuration",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "sup_0_6",
+   "name": "Lume Sagrado",
+   "icon": "heart",
+   "category": "support",
+   "size": "minor",
+   "x": -315,
+   "y": 93,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% cura recebida.",
+   "links": [
+    "sup_0_7"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healTaken",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "sup_0_7",
+   "name": "Transbordar da Luz",
+   "icon": "cross",
+   "category": "support",
+   "size": "keystone",
+   "x": -348,
+   "y": 108,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "A cura além da vida máxima não se perde: vira escudo. +30% cura realizada; +20% da cura excedente vira escudo.",
+   "links": [],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healPower",
+     "value": 0.3
+    },
+    {
+     "key": "overhealShield",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "sup_1_0",
+   "name": "Escudo de Fé",
+   "icon": "aegis",
+   "category": "support",
+   "size": "minor",
+   "x": -112,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% força dos escudos.",
+   "links": [
+    "sup_1_1"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "shieldPower",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "sup_1_1",
+   "name": "Véu Dourado",
+   "icon": "aegis",
+   "category": "support",
+   "size": "minor",
+   "x": -148,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,8% da vida máxima como escudo no início de cada onda.",
+   "links": [
+    "sup_1_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "waveShield",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "sup_1_2",
+   "name": "Escudo de Prata",
+   "icon": "aegis",
+   "category": "support",
+   "size": "notable",
+   "x": -184,
+   "y": 0,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +15% força dos escudos.",
+   "links": [
+    "sup_1_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "shieldPower",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "sup_1_3",
+   "name": "Barreira Leve",
+   "icon": "aegis",
+   "category": "support",
+   "size": "minor",
+   "x": -220,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% força dos escudos.",
+   "links": [
+    "sup_1_4",
+    "sup_2_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "shieldPower",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "sup_1_4",
+   "name": "Selo Protetor",
+   "icon": "aegis",
+   "category": "support",
+   "size": "minor",
+   "x": -256,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,8% da vida máxima como escudo no início de cada onda.",
+   "links": [
+    "sup_1_5"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "waveShield",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "sup_1_5",
+   "name": "Muralha da Fé",
+   "icon": "aegis",
+   "category": "support",
+   "size": "notable",
+   "x": -292,
+   "y": 0,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +8% força dos escudos; +3% da vida máxima como escudo no início de cada onda.",
+   "links": [
+    "sup_1_6"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "shieldPower",
+     "value": 0.08
+    },
+    {
+     "key": "waveShield",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "sup_1_6",
+   "name": "Incenso Puro",
+   "icon": "aegis",
+   "category": "support",
+   "size": "minor",
+   "x": -328,
+   "y": 0,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% força dos escudos.",
+   "links": [
+    "sup_1_7"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "shieldPower",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "sup_1_7",
+   "name": "Égide Radiante",
+   "icon": "aegis",
+   "category": "support",
+   "size": "keystone",
+   "x": -364,
+   "y": 0,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Escudos muito mais fortes e proteção a cada nova onda, com cura um pouco menor. +40% força dos escudos; +8% da vida máxima como escudo no início de cada onda; −10% cura realizada.",
+   "links": [],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "shieldPower",
+     "value": 0.4
+    },
+    {
+     "key": "waveShield",
+     "value": 0.08
+    },
+    {
+     "key": "healPower",
+     "value": -0.1
+    }
+   ]
+  },
+  {
+   "id": "sup_2_0",
+   "name": "Canto Breve",
+   "icon": "sun",
+   "category": "support",
+   "size": "minor",
+   "x": -110,
+   "y": -21,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% duração de bênçãos, guardas e escudos.",
+   "links": [
+    "sup_2_1"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "buffDuration",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "sup_2_1",
+   "name": "Bênção Menor",
+   "icon": "sun",
+   "category": "support",
+   "size": "minor",
+   "x": -145,
+   "y": -31,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% dano contra mortos-vivos.",
+   "links": [
+    "sup_2_2"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "undeadDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "sup_2_2",
+   "name": "Hino de Batalha",
+   "icon": "sword",
+   "category": "support",
+   "size": "notable",
+   "x": -179,
+   "y": -41,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +3% ataque físico; +3% ataque mágico; +15% duração de bênçãos, guardas e escudos.",
+   "links": [
+    "sup_2_3"
+   ],
+   "mods": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 0.03
+    },
+    {
+     "stat": "matk",
+     "op": "mul",
+     "value": 0.03
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "buffDuration",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "sup_2_3",
+   "name": "Graça Duradoura",
+   "icon": "orb",
+   "category": "support",
+   "size": "minor",
+   "x": -214,
+   "y": -52,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% ataque mágico.",
+   "links": [
+    "sup_2_4"
+   ],
+   "mods": [
+    {
+     "stat": "matk",
+     "op": "mul",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "sup_2_4",
+   "name": "Chama Votiva",
+   "icon": "sun",
+   "category": "support",
+   "size": "minor",
+   "x": -248,
+   "y": -65,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% duração de bênçãos, guardas e escudos.",
+   "links": [
+    "sup_2_5"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "buffDuration",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "sup_2_5",
+   "name": "Juízo Sagrado",
+   "icon": "sun",
+   "category": "support",
+   "size": "notable",
+   "x": -281,
+   "y": -78,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +12% dano contra mortos-vivos; +4% dano mágico.",
+   "links": [
+    "sup_2_6"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "undeadDamage",
+     "value": 0.12
+    },
+    {
+     "key": "magicDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "sup_2_6",
+   "name": "Voto Sereno",
+   "icon": "sun",
+   "category": "support",
+   "size": "minor",
+   "x": -315,
+   "y": -93,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% dano contra mortos-vivos.",
+   "links": [
+    "sup_2_7",
+    "def_0_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "undeadDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "sup_2_7",
+   "name": "Vínculo Sagrado",
+   "icon": "fang",
+   "category": "support",
+   "size": "keystone",
+   "x": -348,
+   "y": -108,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Parte do dano causado cura o aliado mais ferido. Sozinho, cura o próprio personagem. +5% do dano causado cura o aliado mais ferido; +12% cura recebida; +15% duração de bênçãos, guardas e escudos.",
+   "links": [],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "sharedLifeSteal",
+     "value": 0.05
+    },
+    {
+     "key": "healTaken",
+     "value": 0.12
+    },
+    {
+     "key": "buffDuration",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "def_e",
+   "name": "Pele de Ferro",
+   "icon": "shield",
+   "category": "defense",
+   "size": "minor",
+   "x": -51,
+   "y": -51,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% defesa física.",
+   "links": [
+    "def_0_0",
+    "def_1_0",
+    "def_2_0"
+   ],
+   "mods": [
+    {
+     "stat": "def",
+     "op": "mul",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "def_0_0",
+   "name": "Postura Firme",
+   "icon": "shield",
+   "category": "defense",
+   "size": "minor",
+   "x": -93,
+   "y": -63,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% defesa física.",
+   "links": [
+    "def_0_1"
+   ],
+   "mods": [
+    {
+     "stat": "def",
+     "op": "mul",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "def_0_1",
+   "name": "Escudo Erguido",
+   "icon": "buckler",
+   "category": "defense",
+   "size": "minor",
+   "x": -124,
+   "y": -81,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,8% bloqueio.",
+   "links": [
+    "def_0_2"
+   ],
+   "mods": [
+    {
+     "stat": "block",
+     "op": "add",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "def_0_2",
+   "name": "Couraça",
+   "icon": "thorns",
+   "category": "defense",
+   "size": "minor",
+   "x": -156,
+   "y": -98,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% do dano corpo a corpo recebido é devolvido.",
+   "links": [
+    "def_0_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "thorns",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "def_0_3",
+   "name": "Bastião",
+   "icon": "buckler",
+   "category": "defense",
+   "size": "notable",
+   "x": -188,
+   "y": -114,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +3,5% bloqueio; +0,8% da vida máxima ao bloquear.",
+   "links": [
+    "def_0_4"
+   ],
+   "mods": [
+    {
+     "stat": "block",
+     "op": "add",
+     "value": 0.035
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "blockHeal",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "def_0_4",
+   "name": "Placas Seladas",
+   "icon": "shield",
+   "category": "defense",
+   "size": "minor",
+   "x": -221,
+   "y": -130,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,6% de redução do dano recebido.",
+   "links": [
+    "def_0_5",
+    "def_1_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "damageReduction",
+     "value": 0.006
+    }
+   ]
+  },
+  {
+   "id": "def_0_5",
+   "name": "Guarda Alta",
+   "icon": "shield",
+   "category": "defense",
+   "size": "minor",
+   "x": -254,
+   "y": -144,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% defesa física.",
+   "links": [
+    "def_0_6"
+   ],
+   "mods": [
+    {
+     "stat": "def",
+     "op": "mul",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "def_0_6",
+   "name": "Espinhos de Ferro",
+   "icon": "buckler",
+   "category": "defense",
+   "size": "minor",
+   "x": -288,
+   "y": -157,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,8% bloqueio.",
+   "links": [
+    "def_0_7"
+   ],
+   "mods": [
+    {
+     "stat": "block",
+     "op": "add",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "def_0_7",
+   "name": "Contragolpe",
+   "icon": "buckler",
+   "category": "defense",
+   "size": "notable",
+   "x": -322,
+   "y": -169,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +12% de chance de contra-atacar ao bloquear; +6% do dano corpo a corpo recebido é devolvido.",
+   "links": [
+    "def_0_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "counterChance",
+     "value": 0.12
+    },
+    {
+     "key": "thorns",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "def_0_8",
+   "name": "Raízes Fundas",
+   "icon": "thorns",
+   "category": "defense",
+   "size": "minor",
+   "x": -357,
+   "y": -180,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% do dano corpo a corpo recebido é devolvido.",
+   "links": [
+    "def_0_9"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "thorns",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "def_0_9",
+   "name": "Muro Vivo",
+   "icon": "shield",
+   "category": "defense",
+   "size": "minor",
+   "x": -392,
+   "y": -190,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,6% de redução do dano recebido.",
+   "links": [
+    "def_0_10"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "damageReduction",
+     "value": 0.006
+    }
+   ]
+  },
+  {
+   "id": "def_0_10",
+   "name": "Elmo Selado",
+   "icon": "shield",
+   "category": "defense",
+   "size": "minor",
+   "x": -428,
+   "y": -199,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% defesa física.",
+   "links": [
+    "def_0_11"
+   ],
+   "mods": [
+    {
+     "stat": "def",
+     "op": "mul",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "def_0_11",
+   "name": "Égide de Mana",
+   "icon": "manaShield",
+   "category": "defense",
+   "size": "keystone",
+   "x": -464,
+   "y": -207,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "A mana vira proteção: parte do dano recebido é paga com mana. +15% mana máxima; −10% regeneração de mana; +30% do dano recebido é pago com mana.",
+   "links": [],
+   "mods": [
+    {
+     "stat": "maxMp",
+     "op": "mul",
+     "value": 0.15
+    },
+    {
+     "stat": "mpRegen",
+     "op": "mul",
+     "value": -0.1
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "manaShield",
+     "value": 0.3
+    }
+   ]
+  },
+  {
+   "id": "def_1_0",
+   "name": "Vigor",
+   "icon": "heart",
+   "category": "defense",
+   "size": "minor",
+   "x": -79,
+   "y": -79,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% vida máxima.",
+   "links": [
+    "def_1_1"
+   ],
+   "mods": [
+    {
+     "stat": "maxHp",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "def_1_1",
+   "name": "Sangue Firme",
+   "icon": "heart",
+   "category": "defense",
+   "size": "minor",
+   "x": -105,
+   "y": -105,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,6 regeneração de vida/s.",
+   "links": [
+    "def_1_2"
+   ],
+   "mods": [
+    {
+     "stat": "hpRegen",
+     "op": "add",
+     "value": 0.6
+    }
+   ]
+  },
+  {
+   "id": "def_1_2",
+   "name": "Fôlego Longo",
+   "icon": "heartCrack",
+   "category": "defense",
+   "size": "minor",
+   "x": -130,
+   "y": -130,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% de redução do dano abaixo de 30% de vida.",
+   "links": [
+    "def_1_3"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "lowHpGuard",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "def_1_3",
+   "name": "Coração Resistente",
+   "icon": "heart",
+   "category": "defense",
+   "size": "notable",
+   "x": -156,
+   "y": -156,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +7% vida máxima; +1,5 regeneração de vida/s.",
+   "links": [
+    "def_1_4"
+   ],
+   "mods": [
+    {
+     "stat": "maxHp",
+     "op": "mul",
+     "value": 0.07
+    },
+    {
+     "stat": "hpRegen",
+     "op": "add",
+     "value": 1.5
+    }
+   ]
+  },
+  {
+   "id": "def_1_4",
+   "name": "Corpo Curtido",
+   "icon": "heart",
+   "category": "defense",
+   "size": "minor",
+   "x": -181,
+   "y": -181,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% cura recebida.",
+   "links": [
+    "def_1_5",
+    "def_2_4"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healTaken",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "def_1_5",
+   "name": "Pulso Calmo",
+   "icon": "heart",
+   "category": "defense",
+   "size": "minor",
+   "x": -206,
+   "y": -206,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% vida máxima.",
+   "links": [
+    "def_1_6"
+   ],
+   "mods": [
+    {
+     "stat": "maxHp",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "def_1_6",
+   "name": "Cicatrizes",
+   "icon": "heart",
+   "category": "defense",
+   "size": "minor",
+   "x": -232,
+   "y": -232,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,6 regeneração de vida/s.",
+   "links": [
+    "def_1_7"
+   ],
+   "mods": [
+    {
+     "stat": "hpRegen",
+     "op": "add",
+     "value": 0.6
+    }
+   ]
+  },
+  {
+   "id": "def_1_7",
+   "name": "Instinto de Sobrevivência",
+   "icon": "heartCrack",
+   "category": "defense",
+   "size": "notable",
+   "x": -257,
+   "y": -257,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +10% de redução do dano abaixo de 30% de vida; +6% cura recebida.",
+   "links": [
+    "def_1_8"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "lowHpGuard",
+     "value": 0.1
+    },
+    {
+     "key": "healTaken",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "def_1_8",
+   "name": "Sobrevivente",
+   "icon": "heartCrack",
+   "category": "defense",
+   "size": "minor",
+   "x": -283,
+   "y": -283,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +3% de redução do dano abaixo de 30% de vida.",
+   "links": [
+    "def_1_9"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "lowHpGuard",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "def_1_9",
+   "name": "Fé Inabalável",
+   "icon": "heart",
+   "category": "defense",
+   "size": "minor",
+   "x": -308,
+   "y": -308,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% cura recebida.",
+   "links": [
+    "def_1_10"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healTaken",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "def_1_10",
+   "name": "Muralha Inabalável",
+   "icon": "shield",
+   "category": "defense",
+   "size": "keystone",
+   "x": -334,
+   "y": -334,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Quase impossível de derrubar, mas lento. Não combina com Frenesi Rubro. +12% defesa física; −8% velocidade de ataque; −15% velocidade de movimento; +12% de redução do dano recebido.",
+   "links": [],
+   "mods": [
+    {
+     "stat": "def",
+     "op": "mul",
+     "value": 0.12
+    },
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": -0.08
+    },
+    {
+     "stat": "moveSpeed",
+     "op": "mul",
+     "value": -0.15
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "damageReduction",
+     "value": 0.12
+    }
+   ],
+   "exclusive": [
+    "phy_1_9"
+   ]
+  },
+  {
+   "id": "def_2_0",
+   "name": "Reflexos",
+   "icon": "ward",
+   "category": "defense",
+   "size": "minor",
+   "x": -63,
+   "y": -93,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% defesa mágica.",
+   "links": [
+    "def_2_1"
+   ],
+   "mods": [
+    {
+     "stat": "res",
+     "op": "mul",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "def_2_1",
+   "name": "Passo Lateral",
+   "icon": "feather",
+   "category": "defense",
+   "size": "minor",
+   "x": -81,
+   "y": -124,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,6% esquiva.",
+   "links": [
+    "def_2_2"
+   ],
+   "mods": [
+    {
+     "stat": "dodge",
+     "op": "add",
+     "value": 0.006
+    }
+   ]
+  },
+  {
+   "id": "def_2_2",
+   "name": "Véu Protetor",
+   "icon": "ward",
+   "category": "defense",
+   "size": "minor",
+   "x": -98,
+   "y": -156,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% resistência a fogo; +2% resistência a gelo; +2% resistência sagrada.",
+   "links": [
+    "def_2_3"
+   ],
+   "mods": [
+    {
+     "stat": "resFire",
+     "op": "add",
+     "value": 0.02
+    },
+    {
+     "stat": "resFrost",
+     "op": "add",
+     "value": 0.02
+    },
+    {
+     "stat": "resHoly",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "def_2_3",
+   "name": "Égide Elemental",
+   "icon": "ward",
+   "category": "defense",
+   "size": "notable",
+   "x": -114,
+   "y": -188,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +3,5% resistência a fogo; +3,5% resistência a gelo; +3,5% resistência a terra; +3,5% resistência a vento; +3,5% resistência a tempestade; +3,5% resistência arcana; +3,5% resistência sagrada.",
+   "links": [
+    "def_2_4"
+   ],
+   "mods": [
+    {
+     "stat": "resFire",
+     "op": "add",
+     "value": 0.035
+    },
+    {
+     "stat": "resFrost",
+     "op": "add",
+     "value": 0.035
+    },
+    {
+     "stat": "resEarth",
+     "op": "add",
+     "value": 0.035
+    },
+    {
+     "stat": "resWind",
+     "op": "add",
+     "value": 0.035
+    },
+    {
+     "stat": "resStorm",
+     "op": "add",
+     "value": 0.035
+    },
+    {
+     "stat": "resArcane",
+     "op": "add",
+     "value": 0.035
+    },
+    {
+     "stat": "resHoly",
+     "op": "add",
+     "value": 0.035
+    }
+   ]
+  },
+  {
+   "id": "def_2_4",
+   "name": "Selo de Prata",
+   "icon": "ward",
+   "category": "defense",
+   "size": "minor",
+   "x": -130,
+   "y": -221,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% resistência a terra; +2% resistência a vento; +2% resistência a tempestade; +2% resistência arcana.",
+   "links": [
+    "def_2_5"
+   ],
+   "mods": [
+    {
+     "stat": "resEarth",
+     "op": "add",
+     "value": 0.02
+    },
+    {
+     "stat": "resWind",
+     "op": "add",
+     "value": 0.02
+    },
+    {
+     "stat": "resStorm",
+     "op": "add",
+     "value": 0.02
+    },
+    {
+     "stat": "resArcane",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "def_2_5",
+   "name": "Pele de Brasa",
+   "icon": "ward",
+   "category": "defense",
+   "size": "minor",
+   "x": -144,
+   "y": -254,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% de redução do dano recebido de chefes.",
+   "links": [
+    "def_2_6"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "bossDamageTaken",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "def_2_6",
+   "name": "Manto de Neve",
+   "icon": "ward",
+   "category": "defense",
+   "size": "minor",
+   "x": -157,
+   "y": -288,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +4% defesa mágica.",
+   "links": [
+    "def_2_7"
+   ],
+   "mods": [
+    {
+     "stat": "res",
+     "op": "mul",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "def_2_7",
+   "name": "Proteção Rúnica",
+   "icon": "ward",
+   "category": "defense",
+   "size": "notable",
+   "x": -169,
+   "y": -322,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "categoryPoints": 3
+   },
+   "description": "Por nível: +8% defesa mágica; +1,5% de redução do dano recebido.",
+   "links": [
+    "def_2_8"
+   ],
+   "mods": [
+    {
+     "stat": "res",
+     "op": "mul",
+     "value": 0.08
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "damageReduction",
+     "value": 0.015
+    }
+   ]
+  },
+  {
+   "id": "def_2_8",
+   "name": "Pedra Viva",
+   "icon": "feather",
+   "category": "defense",
+   "size": "minor",
+   "x": -180,
+   "y": -357,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +0,6% esquiva.",
+   "links": [
+    "def_2_9",
+    "phy_0_7"
+   ],
+   "mods": [
+    {
+     "stat": "dodge",
+     "op": "add",
+     "value": 0.006
+    }
+   ]
+  },
+  {
+   "id": "def_2_9",
+   "name": "Mente Blindada",
+   "icon": "ward",
+   "category": "defense",
+   "size": "minor",
+   "x": -190,
+   "y": -392,
+   "maxRank": 3,
+   "cost": 1,
+   "description": "Por nível: +2% resistência a fogo; +2% resistência a gelo; +2% resistência sagrada.",
+   "links": [
+    "def_2_10"
+   ],
+   "mods": [
+    {
+     "stat": "resFire",
+     "op": "add",
+     "value": 0.02
+    },
+    {
+     "stat": "resFrost",
+     "op": "add",
+     "value": 0.02
+    },
+    {
+     "stat": "resHoly",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "def_2_10",
+   "name": "Última Resistência",
+   "icon": "heartCrack",
+   "category": "defense",
+   "size": "keystone",
+   "x": -199,
+   "y": -428,
+   "maxRank": 1,
+   "cost": 4,
+   "requires": {
+    "categoryPoints": 10
+   },
+   "description": "Quanto mais perto da queda, mais difícil de abater. +32% de redução do dano abaixo de 30% de vida; +8% de redução do dano recebido de chefes.",
+   "links": [],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "lowHpGuard",
+     "value": 0.32
+    },
+    {
+     "key": "bossDamageTaken",
+     "value": 0.08
+    }
+   ]
+  }
+ ]
 }

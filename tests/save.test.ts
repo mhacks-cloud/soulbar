@@ -1,4 +1,6 @@
 // Persistência: serialização com checksum, migração, backups e recuperação.
+import { talentPointsTotal } from '../src/game/progression/talents';
+import { skillPointsTotal } from '../src/game/progression/classTree';
 import { describe, expect, it } from 'vitest';
 import { checksum, chooseClass, deserialize, migrate, newGame, SAVE_VERSION, SaveCorruptError, serialize } from '../src/game/state/state';
 import { MemoryStore } from '../src/persistence/store';
@@ -47,15 +49,22 @@ describe('serialização', () => {
     expect(v1.v).toBe(1);
     expect(state.version).toBe(SAVE_VERSION);
     expect(state.classId).toBe(old.classId);
-    const { priorities, ...progress } = old.character;
+    const { priorities, talents, talentPoints, skillPoints, ...progress } = old.character;
     expect(state.character).toMatchObject(progress);
+    // a árvore antiga (amostra de 18 nós) foi substituída: o ponto investido volta ao saldo
+    expect(talents).toEqual({ root: 1, c1: 1 });
+    expect(state.character.talents).toEqual({ root: 1 });
+    expect(state.character.talentPoints).toBe(talentPointsTotal(old.character.level));
+    expect(state.character.talentPoints).toBeGreaterThanOrEqual(talentPoints + 1);
+    expect(state.character.skillPoints).toBe(skillPointsTotal(old.character.level));
+    expect(state.character.skillPoints).toBeGreaterThanOrEqual(skillPoints);
     // regras antigas continuam todas na mesma ordem, agora com as habilidades novas
     const known = new Set(priorities.map((rule: { skill: string }) => rule.skill));
     expect(state.character.priorities.filter((rule) => known.has(rule.skill))).toEqual(priorities);
     expect(new Set(state.character.priorities.map((rule) => rule.skill))).toEqual(new Set(CLASSES.warrior.skills));
     expect(state.character.huntMode).toBe('farm');
     expect(state.character.combatSettings).toEqual({ manaReserve: 0, targeting: 'nearest' });
-    expect(state.soul).toEqual(old.soul);
+    expect(state.soul).toEqual({ ...old.soul, facets: {} });
     expect(state.settings).toEqual(old.settings);
     expect(state.world).toEqual(old.world);
     expect(deserialize(serialize(state))).toEqual(state);

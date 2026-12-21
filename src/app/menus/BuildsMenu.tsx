@@ -3,7 +3,7 @@ import type { GameSession } from '@/game/session';
 import type { BuildPurpose } from '@/game/types';
 import { HUNT_MODE_LABEL } from '../Hud';
 
-const PURPOSE: Record<BuildPurpose, string> = { solo: 'Combate solo', farm: 'Coleta', boss: 'Chefes', defense: 'Defesa', support: 'Suporte', area: 'Dano em área' };
+const PURPOSE: Record<BuildPurpose, string> = { solo: 'Combate solo', farm: 'Coleta', gold: 'Ouro', xp: 'Experiência', boss: 'Chefes', defense: 'Defesa', support: 'Suporte', area: 'Dano em área' };
 
 export function BuildsMenu({ session }: { session: GameSession }) {
   const builds = session.state.character.builds;

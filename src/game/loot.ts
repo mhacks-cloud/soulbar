@@ -49,11 +49,12 @@ export function makeItem(baseId: string, rarity: RarityId, level: number, rng: R
 
 type DropGrade = 'normal' | 'elite' | 'boss';
 
-export function rollDrops(stageId: string, rng: Rng, level: number, grade: DropGrade | boolean = 'normal'): ItemInstance[] {
+export function rollDrops(stageId: string, rng: Rng, level: number, grade: DropGrade | boolean = 'normal', rarityBonus = 0): ItemInstance[] {
   const kind = typeof grade === 'boolean' ? (grade ? 'elite' : 'normal') : grade;
   const playerLevel = normalizedLevel(level);
   const stageLevel = STAGES[stageId]?.level ?? 1;
-  const bonus = kind === 'boss' ? 0.62 : kind === 'elite' ? 0.3 : 0;
+  const extra = Number.isFinite(rarityBonus) ? Math.min(0.3, Math.max(0, rarityBonus)) : 0;
+  const bonus = (kind === 'boss' ? 0.62 : kind === 'elite' ? 0.3 : 0) + extra;
   const cap = stageLevel + (kind === 'boss' ? 6 : kind === 'elite' ? 4 : 3);
   const dropLevel = Math.min(playerLevel, cap);
   const table = (DROP_TABLES[stageId] ?? []).filter((drop) => (ITEM_BASES.find((base) => base.id === drop.base)?.minLevel ?? 1) <= dropLevel);

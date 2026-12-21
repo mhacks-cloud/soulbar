@@ -3,9 +3,13 @@ import { CLASSES, SKILLS } from '../data';
 import { newLootReport, normalizeLootReport, normalizeLootRules } from '../autoLoot';
 import { CLASS_IDS, type Attributes, type Build, type ClassId, type CombatSettings, type ItemInstance, type LootReport, type LootRules, type PriorityRule, type SlotId } from '../types';
 import type { HuntMode } from '../hunt/hunt';
-import type { SkillProgress } from '../progression/skills';
+import { sanitizeUpgrades, type SkillProgress } from '../progression/skills';
+import { sanitizeTalents, spentTalentPoints, talentPointsTotal } from '../progression/talents';
+import { sanitizeTree, skillPointsTotal, spentTreePoints, spentUpgradePoints } from '../progression/classTree';
+import { spentSoulPoints, type SoulState } from '../progression/soul';
+import { SOUL } from '../data';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 export interface Settings {
   /** Escala do jogo (multiplica 570x190 em px lógicos). */
@@ -37,6 +41,8 @@ export interface GameState {
     skillPoints: number;
     attributes: Attributes;
     talents: Record<string, number>;
+    /** Árvore de habilidades da classe (nó → nível). */
+    classTree: Record<string, number>;
     skills: Record<string, SkillProgress>;
     weaponMastery: Record<string, number>;
     classProficiency: number;
@@ -51,7 +57,7 @@ export interface GameState {
     lootReport: LootReport;
     builds: Build[];
   };
-  soul: { points: number; milestones: string[] };
+  soul: SoulState;
   world: {
     location: 'rest' | 'hunt';
     stage: string;
@@ -166,13 +172,13 @@ export function newGame(now = Date.now()): GameState {
     character: {
       level: 1, xp: 0, gold: 0, attrPoints: 0, talentPoints: 1, skillPoints: 1,
       attributes: { str: 0, dex: 0, int: 0, vit: 0, wis: 0 },
-      talents: {}, skills: {}, weaponMastery: {}, classProficiency: 0,
+      talents: {}, classTree: {}, skills: {}, weaponMastery: {}, classProficiency: 0,
       equipment: {}, inventory: [], materials: {}, priorities: [], builds: [],
       combatSettings: normalizeCombatSettings(),
       lootRules: normalizeLootRules(),
       lootReport: newLootReport(now),
     },
-    soul: { points: 0, milestones: [] },
+    soul: { points: 0, milestones: [], facets: {} },
     world: { location: 'rest', stage: '1.0', unlocked: ['1.0'], cleared: [], discovered: ['rest_area'] },
     stats: { kills: 0, bossKills: 0, deaths: 0, playSeconds: 0 },
     settings: { ...DEFAULT_SETTINGS },
@@ -276,5 +282,61 @@ export function migrate(raw: Partial<GameState> & { version?: number }): GameSta
     }
   }
   if (c.activeSkills) c.activeSkills = [...new Set(c.activeSkills.filter((id) => s.classId === SKILLS[id]?.classId && !!c.skills[id]))];
+  reconcileProgression(s);
   return s;
+}
+
+const finite = (v: unknown, fallback = 0) => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
+
+/**
+ * Fase 3 (save v3): talentos da amostra antiga que não existem mais, níveis
+ * inválidos e nós de outra classe são descartados e os pontos voltam ao saldo.
+ * O saldo é sempre recalculado como total ganho até o nível menos o gasto, o
+ * que devolve qualquer investimento removido e impede pontos duplicados.
+ */
+export function reconcileProgression(s: GameState) {
+  const c = s.character;
+  c.level = Math.max(1, Math.min(100, Math.floor(finite(c.level, 1))));
+  c.gold = Math.max(0, finite(c.gold));
+  c.attrPoints = Math.max(0, Math.floor(finite(c.attrPoints)));
+  c.weaponMastery = Object.fromEntries(Object.entries(c.weaponMastery ?? {}).filter(([, v]) => finite(v, -1) >= 0)) as Record<string, number>;
+  c.classProficiency = Math.max(0, finite(c.classProficiency));
+  if (!s.classId) {
+    c.talents = {};
+    c.classTree = {};
+    c.talentPoints = 1;
+    c.skillPoints = 1;
+  } else {
+    c.talents = { ...sanitizeTalents(c.talents ?? {}), root: 1 };
+    if (spentTalentPoints(c.talents) > talentPointsTotal(c.level)) c.talents = { root: 1 };
+    c.talentPoints = Math.max(0, talentPointsTotal(c.level) - spentTalentPoints(c.talents));
+    for (const [id, prog] of Object.entries(c.skills)) {
+      if (!SKILLS[id] || SKILLS[id].classId !== s.classId) {
+        delete c.skills[id];
+        continue;
+      }
+      c.skills[id] = {
+        rank: Math.max(1, Math.min(20, Math.floor(finite(prog?.rank, 1)))),
+        upgrades: sanitizeUpgrades(SKILLS[id], prog?.upgrades),
+        masteryXp: Math.max(0, finite(prog?.masteryXp)),
+      };
+    }
+    c.classTree = sanitizeTree(c.classTree, s.classId);
+    const total = skillPointsTotal(c.level);
+    if (spentUpgradePoints(c.skills) + spentTreePoints(c.classTree) > total) {
+      c.classTree = {};
+      for (const prog of Object.values(c.skills)) prog.upgrades = {};
+    }
+    c.skillPoints = Math.max(0, total - spentUpgradePoints(c.skills) - spentTreePoints(c.classTree));
+  }
+  const soul = s.soul;
+  soul.points = Math.max(0, Math.floor(finite(soul.points)));
+  soul.milestones = Array.isArray(soul.milestones) ? [...new Set(soul.milestones.filter((m) => typeof m === 'string'))] : [];
+  const facets: Record<string, number> = {};
+  for (const f of SOUL.facets) {
+    const r = Math.floor(finite(soul.facets?.[f.id]));
+    if (r > 0) facets[f.id] = Math.min(SOUL.maxRank, r);
+  }
+  soul.facets = facets;
+  if (spentSoulPoints(soul) > soul.points) soul.facets = {};
 }

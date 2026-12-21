@@ -1,8 +1,8 @@
 // Constrói combatentes a partir do estado do jogador e das definições de monstros.
 import { CLASSES, MONSTERS, SKILLS } from '../data';
-import { applyMods, baseStatsFor, bounded, equipmentMods, makeStats } from '../progression/stats';
-import { talentMods } from '../progression/talents';
+import { applyMods, bounded, makeStats } from '../progression/stats';
 import { effectiveSkill } from '../progression/skills';
+import { heroBuild } from '../progression/build';
 import { equippedAttack, equippedSkillMods, equippedWeapon } from '../equipment';
 import type { GameState } from '../state/state';
 import type { CombatSim, Combatant } from './engine';
@@ -11,10 +11,7 @@ import type { Row, Stats } from '../types';
 export const ROW_HOME: Record<Row, number> = { front: 210, mid: 175, back: 140 };
 
 export function heroStats(s: GameState): Stats {
-  if (!s.classId) throw new Error('sem classe');
-  const cls = CLASSES[s.classId];
-  const base = baseStatsFor(cls, s.character.level, s.character.attributes);
-  return applyMods(base, [...talentMods(s.character.talents), ...equipmentMods(s.character.equipment)]);
+  return heroBuild(s).stats;
 }
 
 export function heroWeapon(s: GameState): string {
@@ -24,15 +21,24 @@ export function heroWeapon(s: GameState): string {
 function heroLoadout(s: GameState) {
   const cls = CLASSES[s.classId!];
   const { equipment, activeSkills, skills, priorities, combatSettings } = s.character;
-  const weapon = heroWeapon(s);
+  const build = heroBuild(s);
+  const { bonus, weapon } = build;
   const usable = Object.keys(skills).filter((id) => {
     const sk = SKILLS[id];
     return sk?.classId === cls.id && sk.unlockLevel <= s.character.level
       && (!activeSkills || activeSkills.includes(id)) && (!sk.weapons?.length || sk.weapons.includes(weapon));
-  }).map((id) => effectiveSkill(SKILLS[id], skills[id], equippedSkillMods(equipment, id)));
-  return {
-    stats: heroStats(s), skills: usable, basic: equippedAttack(cls.id, equipment), priorities, combatSettings,
-  };
+  }).map((id) => {
+    const sk = effectiveSkill(SKILLS[id], skills[id], equippedSkillMods(equipment, id), build.skillMods);
+    // bônus gerais aplicados a todas as habilidades
+    sk.mpCost = Math.max(0, sk.mpCost * (1 - bonus.manaCost));
+    if (sk.aoe) sk.aoe = Math.min(570, sk.aoe * (1 + bonus.aoeRadius));
+    if (sk.maxTargets && sk.target === 'enemies') sk.maxTargets = Math.min(12, sk.maxTargets + bonus.extraTargets);
+    if (sk.target === 'enemy' || sk.target === 'enemies') sk.range = Math.min(570, sk.range + bonus.rangeBonus);
+    return sk;
+  });
+  const attack = equippedAttack(cls.id, equipment);
+  const basic = { ...attack, range: Math.min(570, attack.range + bonus.rangeBonus), ...(attack.aoe ? { aoe: attack.aoe * (1 + bonus.aoeRadius) } : {}) };
+  return { stats: build.stats, bonus, skills: usable, basic, priorities, combatSettings };
 }
 
 /** Mantém recursos em valores absolutos, alvo, efeitos e recargas ao trocar o equipamento. */

@@ -5,16 +5,36 @@ import monstersJson from './monsters.json';
 import stagesJson from './stages.json';
 import talentsJson from './talents.json';
 import itemsJson from './items.json';
+import classTreesJson from './class-trees.json';
+import upgradesJson from './skill-upgrades.json';
+import masteriesJson from './masteries.json';
+import soulJson from './soul.json';
 import restScene from './scenes/rest_area.json';
 import chaos10 from './scenes/chaos_1_0.json';
-import type { AffixDef, ClassDef, ClassId, ItemBase, MonsterDef, SkillDef, StageDef, TalentNode, WorldDef, RarityId, SlotId } from '../types';
+import type { AffixDef, ClassDef, ClassId, ClassTreeNode, ItemBase, MonsterDef, SkillDef, SkillPathDef, SkillUpgradeDef, SpecDef, StageDef, StatMod, TalentNode, WorldDef, RarityId, SlotId } from '../types';
+import type { BonusMod } from '../progression/bonuses';
 
 export const CLASSES = classesJson as unknown as Record<ClassId, ClassDef>;
-export const SKILLS = skillsJson as unknown as Record<string, SkillDef>;
+const UPGRADES = (upgradesJson as unknown as { skills: Record<string, { paths: SkillPathDef[]; upgrades: SkillUpgradeDef[] }> }).skills;
+/** Habilidades com os três caminhos de aprimoramento (skill-upgrades.json). */
+export const SKILLS = Object.fromEntries(Object.entries(skillsJson as unknown as Record<string, SkillDef>).map(([id, def]) => [
+  id, { ...def, upgrades: UPGRADES[id]?.upgrades ?? def.upgrades },
+])) as Record<string, SkillDef>;
+export const SKILL_PATHS: Record<string, SkillPathDef[]> = Object.fromEntries(Object.entries(UPGRADES).map(([id, u]) => [id, u.paths]));
 export const MONSTERS = monstersJson as unknown as Record<string, MonsterDef>;
 export const STAGES = stagesJson.stages as unknown as Record<string, StageDef>;
 export const WORLDS = stagesJson.worlds as WorldDef[];
 export const TALENTS = talentsJson.nodes as unknown as TalentNode[];
+export const CLASS_TREE = classTreesJson.nodes as unknown as ClassTreeNode[];
+export const SPECS = classTreesJson.specs as unknown as Record<ClassId, SpecDef[]>;
+
+export interface EffectBlock { mods: StatMod[]; bonuses?: BonusMod[]; description: string }
+export interface WeaponMasteryDef { id: string; name: string; classId: ClassId; milestones: (EffectBlock & { level: number })[] }
+export const MASTERY = masteriesJson as unknown as { maxLevel: number; perLevel: { damage: number; accuracy: number }; weapons: WeaponMasteryDef[] };
+
+export interface SoulFacetDef { id: string; name: string; theme: string; perRank: EffectBlock; seals: (EffectBlock & { rank: number })[] }
+export interface AchievementDef { id: string; name: string; description: string; points: number; kind: string; value?: number }
+export const SOUL = soulJson as unknown as { firstBossKill: number; regionDiscovered: number; maxRank: number; facets: SoulFacetDef[]; achievements: AchievementDef[] };
 export const RARITIES = itemsJson.rarities as { id: RarityId; name: string; color: string; statMult: number; sell: number }[];
 export const SLOTS = itemsJson.slots as { id: SlotId; name: string }[];
 export const ITEM_BASES = itemsJson.bases as ItemBase[];
