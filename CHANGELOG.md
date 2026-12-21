@@ -13,6 +13,16 @@
 - **Builds** guardam também talentos, árvore da classe, aprimoramentos e especialização. Na Área de Descanso a troca completa paga a redistribuição dos pontos removidos; em combate só mudam equipamento e prioridades.
 - **Balanceamento** medido em simulação reproduzível de 8 arquétipos (`npm run balance`), com retorno decrescente do bônus de dano e tetos para cada efeito. Relatório: [docs/BALANCE_REPORT_PHASE3.md](docs/BALANCE_REPORT_PHASE3.md).
 - **Saves v3**: saves v0.0.1 e v0.0.2 são migrados preservando personagem, nível, ouro, itens e maestrias; talentos da amostra antiga são devolvidos como pontos. Uma cópia `pre-migration` é gravada antes da primeira gravação na nova versão.
+- **Combate vivo** (atualização visual e de dinâmica de combate, na mesma revisão da v0.0.3):
+  - **Jornada com parallax**: o herói caminha entre as ondas e o cenário rola em camadas independentes (silhuetas distantes, estruturas intermediárias, objetos do caminho e terreno). A plataforma original fica fixa (o chão não oscila) e um padrão contínuo derivado dela rola por cima. Sem nenhum fundo opaco: as brechas continuam transparentes.
+  - **Encontros**: os inimigos entram pela borda direita, fora da faixa visível, um a um ou em grupo, e o grupo para de caminhar ao avistá-los. Heróis param no alcance, atacam, voltam a andar depois da última morte e esperam quem ficou para trás.
+  - **Transição entre ondas fluida**: o herói não dá meia-volta. Ele segue andando e a câmera o recentraliza com aceleração e frenagem suaves, sem patinar. A rolagem acelera e desacelera em cerca de 0,3 s, e as camadas rolam em passos de pixel físico (meio pixel do jogo em 125% de DPI).
+  - **Ondas configuráveis por estágio** (`stages.json`): composição, intervalo de entrada, espaçamento, elite, variante **resistente** (mais vida, defesa e recompensa, nunca em chefes) e crescimento por dificuldade com teto.
+  - **Aviso de chefe** original (faixa carmesim com o nome, antes de ele surgir), **título do estágio** ao entrar, **"Etapa concluída"** e uma transição maior ao **trocar de mundo**.
+  - **Efeitos complementares**: rastro de lâmina nos golpes corpo a corpo, impacto, estrela de crítico, explosões tingidas por elemento, colunas sagradas, brilhos de cura, alma que sobe do monstro derrotado, poeira dos passos e recuo ao levar dano. Respeitam "efeitos reduzidos" e o limite de efeitos simultâneos.
+  - **Variação por estágio** (`journey.json`): cada estágio de 1.0 a 1.9 tem sua combinação de camadas e partículas, e o 2.0 muda o tom. Os estágios 1.1+ continuam bloqueados até a Fase 4.
+  - **Formação para até 4 jogadores** (`src/game/combat/formation.ts`): vagas por fileira sem sobreposição, sem companheiros controlados por IA.
+  - Arte nova num atlas separado (`public/assets/journey.png`, gerado por `tools/journey/`, `npm run journey`). Sprites, animações, monstros e a Área de Descanso não mudaram (49 hashes conferidos).
 - Novos ícones de talentos e habilidades num atlas separado (`public/assets/icons-p3.png`, gerado por `tools/icons/`). O atlas, os sprites e o gerador de sprites da v0.0.2 não mudaram (49 hashes conferidos).
 
 ## v0.0.2 — Fase 2 (aprovada em 20/12/2026)

@@ -14,6 +14,7 @@
     "talents": "tsx tools/content/build-all.ts",
     "balance": "tsx tools/balance/simulate.ts",
     "icons": "tsx tools/icons/build-icons.ts",
+    "journey": "tsx tools/journey/build-journey.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",

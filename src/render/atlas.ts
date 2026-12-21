@@ -1,4 +1,5 @@
-// Atlas de texturas: um único PNG + JSON (gerados por tools/sprites).
+// Atlas de texturas: PNG + JSON. `atlas` vem de tools/sprites; `journey`
+// (cenário da jornada e efeitos complementares) vem de tools/journey.
 // Mantém também a máscara alfa na CPU para o teste de pixel do click-through.
 import { Assets, Rectangle, Texture, TextureStyle } from 'pixi.js';
 
@@ -19,9 +20,9 @@ export class Atlas {
     }
   }
 
-  static async load(baseUrl = './assets/'): Promise<Atlas> {
-    const json: AtlasJson = await (await fetch(`${baseUrl}atlas.json`)).json();
-    const base = await Assets.load<Texture>({ src: `${baseUrl}atlas.png`, data: { scaleMode: 'nearest' } });
+  static async load(baseUrl = './assets/', name = 'atlas'): Promise<Atlas> {
+    const json: AtlasJson = await (await fetch(`${baseUrl}${name}.json`)).json();
+    const base = await Assets.load<Texture>({ src: `${baseUrl}${name}.png`, data: { scaleMode: 'nearest' } });
     base.source.scaleMode = 'nearest';
     let alpha: Uint8Array | null = null;
     try {
@@ -29,7 +30,7 @@ export class Atlas {
         const i = new Image();
         i.onload = () => res(i);
         i.onerror = rej;
-        i.src = `${baseUrl}atlas.png`;
+        i.src = `${baseUrl}${name}.png`;
       });
       const cv = document.createElement('canvas');
       cv.width = img.width;

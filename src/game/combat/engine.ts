@@ -62,6 +62,8 @@ export interface Combatant {
   facing: 1 | -1;
   isBoss: boolean;
   isElite: boolean;
+  /** Variante resistente de uma onda (mais vida e defesa). */
+  isTough?: boolean;
   eliteName?: string;
   deadT: number;
   removed: boolean;
@@ -172,6 +174,12 @@ export class CombatSim {
   readonly minX: number;
   readonly maxX: number;
   readonly heroMaxX: number;
+  /**
+   * Marcha: sem inimigo por perto, os heróis caminham no lugar (o mundo é que
+   * rola, ver Hunt). Inimigos além de `marchSight` ainda não interrompem a marcha.
+   */
+  march = false;
+  marchSight = 110;
 
   constructor(opts: CombatOptions = {}) {
     this.rng = new Rng(opts.seed ?? 1234);
@@ -291,6 +299,33 @@ export class CombatSim {
   private hasBuff(u: Combatant, k: BuffKind) {
     for (const buff of u.buffs) if (buff.kind === k) return buff;
     return undefined;
+  }
+
+  /**
+   * O mundo avançou `dx` pixels para a esquerda (o grupo caminhou para a direita):
+   * inimigos, corpos e armadilhas acompanham o cenário; heróis à frente da
+   * própria vaga também. Chamado entre passos,
+   * sem mexer em prevX, para a interpolação mostrar o deslocamento suave.
+   */
+  /**
+   * O cenário avançou `dx` px. `walked` é quanto o grupo andou no mesmo passo:
+   * herói à frente da vaga recua só a diferença (o retorno suave), sem patinar.
+   */
+  shiftWorld(dx: number, walked = 0) {
+    if (!(dx > 0)) return;
+    const back = Math.max(0, dx - walked);
+    for (const u of this.units) {
+      if (u.side === 'enemy') { u.x -= dx; u.homeX -= dx; }
+      else if (u.x > u.homeX) u.x = Math.max(u.homeX, u.x - back);
+    }
+    for (const t of this.traps) t.x -= dx;
+  }
+
+  /** Maior alcance ofensivo de um herói (ataque básico e habilidades contra inimigos). */
+  reachOf(u: Combatant) {
+    let r = u.basic.range;
+    for (const sk of u.skills) if (sk.target === 'enemy' || sk.target === 'enemies') r = Math.max(r, sk.range);
+    return r;
   }
 
   hasEnemies() {
@@ -439,8 +474,15 @@ export class CombatSim {
 
   private move(u: Combatant, dt: number, enemy?: Combatant, targetInRange?: Combatant) {
     let desired = u.x;
-    if (!enemy) {
-      desired = u.homeX;
+    const marching = u.side === 'hero' && this.march && (!enemy || this.dist(u, enemy) > this.marchSight);
+    if (marching) {
+      // atrás da formação, alcança o grupo; à frente, segue andando no lugar
+      // e o próprio avanço do cenário o traz de volta (Hunt.scroll)
+      desired = Math.max(u.x, u.homeX);
+    } else if (!enemy) {
+      // herói sem inimigo não dá meia-volta: quem está à frente da vaga espera
+      // ali (a caminhada o traz de volta); quem está atrás alcança a formação
+      desired = u.side === 'hero' ? Math.max(u.x, u.homeX) : u.homeX;
     } else if (u.side === 'hero') {
       const d = this.dist(u, enemy);
       const range = u.basic.range;
@@ -449,7 +491,8 @@ export class CombatSim {
       // recuar quando um inimigo encosta em quem é de longo alcance
       if (u.row !== 'front' && d < Math.min(30, range * 0.3)) desired = u.x - 40;
       // limite de avanço: só vale enquanto nenhum inimigo está engajado
-      if (d > 140) desired = Math.min(desired, this.heroMaxX + (u.row === 'front' ? 0 : u.row === 'mid' ? -35 : -70));
+      // (só impede avançar além do limite; quem já passou espera ali, sem dar meia-volta)
+      if (d > 140) desired = Math.min(desired, Math.max(u.x, this.heroMaxX + (u.row === 'front' ? 0 : u.row === 'mid' ? -35 : -70)));
     } else {
       // corpo a corpo encosta; atiradores mantêm parte do alcance
       const keep = u.basic.projectile ? 0.7 : 0.4;
@@ -463,6 +506,10 @@ export class CombatSim {
     u.x += delta;
     if (Math.abs(delta) > 0.05) {
       u.facing = delta > 0 ? 1 : -1;
+      this.setState(u, 'move');
+    } else if (marching) {
+      // caminha no lugar, olhando para a frente da jornada
+      u.facing = 1;
       this.setState(u, 'move');
     } else {
       if (enemy) u.facing = enemy.x > u.x ? 1 : -1;
@@ -484,11 +531,19 @@ export class CombatSim {
     for (const u of this.units) if (present(u)) (u.side === 'hero' ? heroes : foes).push(u);
     heroes.sort((a, b) => ROW_RANK[a.row] - ROW_RANK[b.row] || b.x - a.x);
     foes.sort((a, b) => a.x - b.x);
+    // quem voa e quem anda no chão formam filas separadas: um espectro parado
+    // atirando de longe não bloqueia o lobo que vem logo atrás
     const sweepFoes = () => {
-      for (let i = 1; i < foes.length; i++) {
-        const a = foes[i - 1], b = foes[i];
-        const min = (a.width + b.width) / 2 + GROUND_SPACING;
-        if (b.x - a.x < min) b.x = a.x + min;
+      for (const flying of [false, true]) {
+        let prev: Combatant | undefined;
+        for (const b of foes) {
+          if ((b.fly > 0) !== flying) continue;
+          if (prev) {
+            const min = (prev.width + b.width) / 2 + GROUND_SPACING;
+            if (b.x - prev.x < min) b.x = prev.x + min;
+          }
+          prev = b;
+        }
       }
     };
     for (let i = 1; i < heroes.length; i++) {

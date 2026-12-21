@@ -291,6 +291,32 @@ if (process.argv.includes('--detail')) {
   process.exit(0);
 }
 
+if (process.argv.includes('--rastro')) {
+  // linha do tempo de uma caçada: posição, estado e alvo, para depurar o ritmo
+  const id = process.argv[process.argv.indexOf('--rastro') + 1] ?? 'warrior_off';
+  const stage = process.argv[process.argv.indexOf('--rastro') + 2] ?? '1.9';
+  const secs = Number(process.argv[process.argv.indexOf('--rastro') + 3] ?? 40);
+  const a = ARCHETYPES.find((x) => x.id === id)!;
+  Date.now = () => 7_000_000;
+  const session = buildCharacter(a, 30, true);
+  session.setHuntMode('farm');
+  session.startHunt(stage, false);
+  const hunt = session.hunt!;
+  const uses: Record<string, number> = {};
+  hunt.simEvents.on((e) => { if (e.type === 'skillUse') uses[e.skill] = (uses[e.skill] ?? 0) + 1; });
+  hunt.events.on((e) => { if (e.type !== 'kill') console.log(`${hunt.time.toFixed(2)} evento ${e.type}`); });
+  for (let i = 0; i < secs * 20; i++) {
+    session.step(0.05);
+    if (i % 10 === 0) {
+      const h = hunt.hero;
+      const foes = hunt.sim.units.filter((u) => u.side === 'enemy' && u.state !== 'dead').map((u) => `${u.monsterId}@${u.x.toFixed(0)}:${u.state}`).join(' ');
+      console.log(`${hunt.time.toFixed(1)} herói x=${h.x.toFixed(0)} ${h.state} mp=${h.mp.toFixed(0)} marcha=${hunt.marching} d=${hunt.distance.toFixed(0)} | ${foes}`);
+    }
+  }
+  console.log('habilidades usadas', JSON.stringify(uses));
+  process.exit(0);
+}
+
 if (process.argv.includes('--estabilidade')) {
   // 8 h simuladas por arquétipo investido: nada de NaN, vida e mana dentro dos limites,
   // número de unidades limitado e memória do processo estável
