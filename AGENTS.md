@@ -2,7 +2,7 @@
 
 SOULBAR é um RPG idle de desktop para Windows: uma faixa transparente de pixel art, em 3:1, que fica sobre a área de trabalho. Stack: TypeScript, PixiJS 8, React 19, Vite, Tauri 2 (Rust), SQLite e Vitest. Não usar Godot, Unity nem Unreal.
 
-Versão estável atual: **v0.0.2 (Fase 2, aprovada)**.
+Versão estável atual: **v0.0.2 (Fase 2, aprovada)**. Em revisão: **v0.0.3 (Fase 3)** na branch `claude/fase-3`.
 
 ## Antes de mexer
 
@@ -31,6 +31,9 @@ Rode a partir da raiz, no PowerShell:
 | Todos os testes | `.\scripts\test.ps1` |
 | Teste nativo de cliques (move o cursor) | `.\scripts\test.ps1 -Native -WithHud` |
 | Regenerar sprites | `npm run assets` |
+| Regenerar talentos, árvores, aprimoramentos e a documentação gerada | `npm run talents` |
+| Regenerar ícones da Fase 3 | `npm run icons` |
+| Simular balanceamento | `npm run balance` |
 | Executável e instalador | `.\scripts\build.ps1` |
 
 ## Onde fica cada coisa
@@ -47,12 +50,17 @@ Rode a partir da raiz, no PowerShell:
 | `src/editor/` | Editor de cenas | `game`, `render` |
 | `src-tauri/src/` | Rust: janela, sonda do cursor, bandeja e banco de saves | — |
 | `tools/sprites/` | Gerador de toda a pixel art | — |
+| `tools/icons/` | Gerador do atlas de ícones da Fase 3 (`icons-p3.png`), separado do atlas de sprites | `tools/sprites` (paleta e raster, sem alterá-los) |
+| `tools/content/` | Geradores dos JSON de talentos, árvores de classe, aprimoramentos, maestrias, Alma e da documentação deles | `game` (tipos e descrição) |
+| `tools/balance/` | Simulação de balanceamento dos 8 arquétipos | `game` |
 | `tests/` | Vitest | — |
 
 ## Convenções
 
 - **Simulação:** `src/game/` não pode depender de DOM, React, PixiJS ou Tauri. O combate roda em passo fixo de 50 ms e é determinístico: no combate, use `Rng` com seed, nunca `Math.random()`. A renderização reage aos eventos.
 - **Conteúdo:** novos monstros, habilidades, estágios e itens entram nos JSON, não no código. `tests/content.test.ts` valida as referências.
+- **Progressão (Fase 3):** `talents.json`, `class-trees.json`, `skill-upgrades.json`, `masteries.json` e `soul.json` são **gerados** por `tools/content/` (`npm run talents`), junto com `docs/TALENTS.md`, `docs/SPECIALIZATIONS.md`, `docs/SKILL_UPGRADES.md` e `docs/MASTERY_AND_SOUL.md`. Edite o gerador, não o JSON. Todo bônus novo precisa de teto em `bonuses.ts` e de uso no código (`tests/phase3.test.ts` confere). Mudou números? Rode `npm run balance` e atualize `docs/BALANCE_REPORT_PHASE3.md`.
+- **Árvore de talentos:** é uma `Application` PixiJS própria, criada ao abrir o menu e destruída ao fechar, que só redesenha quando algo muda. Não a transforme em centenas de componentes React.
 - **Sprites:** `public/assets/atlas.png` e `atlas.json` são **gerados**. Edite `tools/sprites/` e rode `npm run assets`; nunca edite o atlas à mão. Faça o commit do gerador e do atlas juntos.
 - **Troca de textura no PixiJS:** o `Sprite` mantém a âncora antiga. Use o helper `setTex` de `src/render/actor.ts`.
 - **Saves:** se mudar o formato de `GameState`, atualize `migrate()` em `src/game/state/state.ts` para não quebrar saves existentes.

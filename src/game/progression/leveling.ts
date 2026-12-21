@@ -3,8 +3,10 @@
 
 export const MAX_LEVEL = 100;
 export const ATTR_POINTS_PER_LEVEL = 3;
+/** 1 ponto de talento por nível e 1 extra a cada 10 níveis. */
 export const TALENT_POINTS_PER_LEVEL = 1;
-export const SKILL_POINTS_PER_LEVEL = 1;
+/** Pontos de habilidade: aprimoramentos das habilidades e árvore da classe. */
+export const SKILL_POINTS_PER_LEVEL = 2;
 
 export function xpToNext(level: number): number {
   const safeLevel = Number.isFinite(level) ? Math.min(MAX_LEVEL, Math.max(1, Math.trunc(level))) : 1;
@@ -30,7 +32,7 @@ export function gainXp(s: LevelState, amount: number): number {
     s.level++;
     gained++;
     s.attrPoints += ATTR_POINTS_PER_LEVEL;
-    s.talentPoints += TALENT_POINTS_PER_LEVEL;
+    s.talentPoints += TALENT_POINTS_PER_LEVEL + (s.level % 10 === 0 ? 1 : 0);
     s.skillPoints += SKILL_POINTS_PER_LEVEL;
   }
   if (s.level >= MAX_LEVEL) s.xp = 0;

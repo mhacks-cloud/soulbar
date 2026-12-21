@@ -1,4 +1,4 @@
-# SOULBAR — v0.0.2 (Fase 2)
+# SOULBAR — v0.0.3 (Fase 3)
 
 RPG idle para desktop que vive numa faixa transparente de pixel art sobre a área de trabalho do Windows, acima da barra de tarefas. O personagem descansa num santuário japonês, caça no Mundo do Caos e evolui enquanto você usa o computador normalmente.
 
@@ -12,7 +12,8 @@ RPG idle para desktop que vive numa faixa transparente de pixel art sobre a áre
 - **Área de Descanso japonesa** com cerejeiras, pétalas caindo, torii, lanternas acesas, fonte termal com vapor, flores e aventureiros andando e descansando.
 - **4 classes** (Guerreiro, Mago, Arqueiro, Healer). Cada uma tem 9 animações: idle, walk, run, attack, cast, defend, hurt, death e rest. Toda a arte é original, gerada por código.
 - **Seleção de classe** (permanente) com prévia das animações.
-- **Menus que expandem para cima**: Personagem, Inventário, Talentos (árvore com zoom e arraste), Habilidades (árvore de aprimoramentos e prioridades), Builds, Party (prévia), Mundos e Configurações.
+- **Menus que expandem para cima**: Personagem (atributos, especialização e Núcleo de Alma), Inventário, Talentos, Habilidades (aprimoramentos, árvore da classe, maestrias e combate automático), Builds, Party (prévia), Mundos e Configurações.
+- **Fase 3 — progressão**: árvore geral de **240 talentos** em PixiJS (zoom, arraste, busca, filtros, modo expandido), **árvores de classe** com 6 especializações reconhecidas pelo investimento (builds híbridas), **3 caminhos de aprimoramento** para cada uma das 39 habilidades, **maestrias** de arma e de habilidade com efeito e o **Núcleo de Alma** permanente.
 - **Combate lateral em tempo real** no estágio 1.0 "Entrada do Caos": ondas, chefe, números de dano, avanço automático ou modo coleta, e recuo automático após mortes seguidas.
 - **Combate configurável** com 39 habilidades de classe, barra manual, reserva de mana, seleção de alvos e regras para monstros comuns e chefes. Elites e o chefe usam os sprites existentes.
 - **Equipamentos e builds**: itens de sete raridades, afixos, comparações de atributos, favoritos protegidos e presets para alternar equipamento e regras de combate.
@@ -95,6 +96,9 @@ Roda os testes e gera:
 | `npm test` | Vitest |
 | `npm run test:rust` | Testes do lado Rust |
 | `npm run build` | Executável e instalador |
+| `npm run talents` | Regenera talentos, árvores de classe, aprimoramentos, maestrias, Alma e a documentação deles |
+| `npm run icons` | Regenera o atlas de ícones da Fase 3 |
+| `npm run balance` | Simulação de balanceamento dos 8 arquétipos |
 
 ## Usando
 
@@ -104,6 +108,9 @@ Roda os testes e gera:
 - **Habilidades**: use a barra manual durante a caçada. No menu Habilidades, escolha as habilidades ativas, a reserva de mana e as regras automáticas. Configure cada regra com uma condição de vida, número de inimigos ou contexto de chefe.
 - **Equipar**: filtre o inventário, confira os atributos que mudam e equipe a peça escolhida. Use Favorito para impedir descarte, substituição e desequipagem acidentais. O menu Builds permite gravar e aplicar presets com as peças que você já possui.
 - **Loot automático**: em Inventário, use o botão **Loot** ao lado de "Mochila". Escolha as raridades que podem ser vendidas e se itens inferiores podem ser substituídos. As regras só agem com a mochila cheia, e o relatório mostra o que foi vendido, descartado ou perdido.
+- **Talentos**: clique investe 1 ponto, Shift+clique investe o caminho todo até o nó, botão direito devolve (só na Área de Descanso). Role para aproximar, arraste para mover, "Núcleo" recentraliza e "Expandir" usa a janela toda. A busca aceita nome ou atributo (ex.: "crítico", "mana").
+- **Aprimoramentos e especializações**: no menu Habilidades, cada habilidade mostra três caminhos; passe o mouse para comparar original, atual e após. A aba "Classe" tem as seis especializações; a especialização predominante aparece em Personagem → Especialização.
+- **Redistribuir**: na Área de Descanso, os botões "Redistribuir" de Talentos e Habilidades devolvem tudo por ouro, com confirmação. Builds salvas também trocam talentos e habilidades ali.
 - **Bandeja**: um clique no ícone mostra a janela. O menu (botão direito) tem "Mostrar / Ocultar", "Reposicionar no canto", "Sempre no topo" e "Sair do SOULBAR".
 - **Save**: automático a cada 30 s, ao trocar de área e ao sair. Fica em `%APPDATA%\com.soulbar.desktop\soulbar.db`.
 
@@ -117,6 +124,24 @@ Roda os testes e gera:
 | `01-area-de-descanso.png` | Área de Descanso |
 | `02`–`06` | Menus Personagem, Talentos, Habilidades, Mundos e Configurações |
 | `07`–`09` | Combate e chefe do 1.0 |
+
+## Capturas da v0.0.3 (Windows 10, 125% de DPI)
+
+`docs/screenshots/v0.0.3/`, janela nativa sobre a área de trabalho, perfil de teste:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `v003-01-descanso.png` | Área de Descanso |
+| `v003-02-talentos.png` | Árvore de talentos com dica e caminho destacado |
+| `v003-03-talentos-expandido.png` | Árvore expandida (o chão não muda de lugar) |
+| `v003-04-talentos-busca.png` | Busca por "mana" |
+| `v003-05-aprimoramentos.png` | Aprimoramentos com comparação original, atual e após |
+| `v003-06-arvore-da-classe.png` | Árvore do Guerreiro com as 6 especializações |
+| `v003-07-maestrias.png` | Maestria de armas e de habilidades |
+| `v003-08-especializacao.png` | Especialização reconhecida |
+| `v003-09-nucleo-de-alma.png` | Núcleo de Alma |
+| `v003-10-builds.png` | Builds com talentos e árvore |
+| `v003-11-caca.png` | Caçada no 1.0 |
 
 Folhas de sprites geradas: `docs/sprites/`.
 
@@ -145,6 +170,10 @@ docs/           arquitetura, relatório de testes, capturas
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): camadas, janela nativa e laço de jogo
 - [docs/TEST_REPORT.md](docs/TEST_REPORT.md): o que foi validado e o que está pendente
 - [docs/TEST_REPORT_PHASE2.md](docs/TEST_REPORT_PHASE2.md): evidências da v0.0.2
+- [docs/TEST_REPORT_PHASE3.md](docs/TEST_REPORT_PHASE3.md): evidências da v0.0.3
+- [docs/COMBAT.md](docs/COMBAT.md): fórmulas de combate, incluindo as da Fase 3
+- [docs/TALENTS.md](docs/TALENTS.md) · [docs/SPECIALIZATIONS.md](docs/SPECIALIZATIONS.md) · [docs/SKILL_UPGRADES.md](docs/SKILL_UPGRADES.md) · [docs/MASTERY_AND_SOUL.md](docs/MASTERY_AND_SOUL.md): referência gerada dos dados
+- [docs/BALANCE_REPORT_PHASE3.md](docs/BALANCE_REPORT_PHASE3.md): balanceamento medido
 - [CHANGELOG.md](CHANGELOG.md): mudanças por versão
 - [GAME_DESIGN.md](GAME_DESIGN.md) · [ROADMAP.md](ROADMAP.md) · [ASSET_LICENSES.md](ASSET_LICENSES.md)
 

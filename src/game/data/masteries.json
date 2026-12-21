@@ -1,0 +1,850 @@
+{
+ "note": "Gerado por tools/content/build-progression.ts (npm run talents).",
+ "maxLevel": 50,
+ "perLevel": {
+  "damage": 0.005,
+  "accuracy": 0.0005
+ },
+ "weapons": [
+  {
+   "id": "sword_shield",
+   "name": "Espada e escudo",
+   "classId": "warrior",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [
+      {
+       "stat": "block",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "description": "+2% bloqueio"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "counterChance",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% de chance de contra-atacar ao bloquear"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "damageReduction",
+       "value": 0.05
+      }
+     ],
+     "description": "+5% de redução do dano recebido"
+    }
+   ]
+  },
+  {
+   "id": "dual_swords",
+   "name": "Espadas duplas",
+   "classId": "warrior",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [
+      {
+       "stat": "haste",
+       "op": "add",
+       "value": 0.04
+      }
+     ],
+     "description": "+4% velocidade de ataque"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "frenzy",
+       "value": 0.005
+      }
+     ],
+     "description": "+0,5% velocidade de ataque por golpe seguido no mesmo alvo (até 5)"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "lifeSteal",
+       "value": 0.02
+      }
+     ],
+     "description": "+2% do dano causado volta como vida"
+    }
+   ]
+  },
+  {
+   "id": "longsword",
+   "name": "Espada longa",
+   "classId": "warrior",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [
+      {
+       "stat": "critDmg",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% dano crítico"
+    },
+    {
+     "level": 25,
+     "mods": [
+      {
+       "stat": "crit",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "description": "+3% chance de crítico"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "aoeDamage",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% dano em área"
+    }
+   ]
+  },
+  {
+   "id": "spear",
+   "name": "Lança",
+   "classId": "warrior",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "rangeBonus",
+       "value": 4
+      }
+     ],
+     "description": "+4 px de alcance"
+    },
+    {
+     "level": 25,
+     "mods": [
+      {
+       "stat": "penetration",
+       "op": "add",
+       "value": 0.05
+      }
+     ],
+     "description": "+5% penetração de defesa"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "singleDamage",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% dano em alvo único"
+    }
+   ]
+  },
+  {
+   "id": "halberd",
+   "name": "Alabarda",
+   "classId": "warrior",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "rangeBonus",
+       "value": 3
+      }
+     ],
+     "description": "+3 px de alcance"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "aoeRadius",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% raio das áreas"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "aoeDamage",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% dano em área"
+    }
+   ]
+  },
+  {
+   "id": "axe",
+   "name": "Machado",
+   "classId": "warrior",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "dotDamage",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% dano de queimadura e sangramento"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "executeDamage",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% dano contra alvos abaixo de 35% de vida"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "lifeSteal",
+       "value": 0.02
+      }
+     ],
+     "description": "+2% do dano causado volta como vida"
+    }
+   ]
+  },
+  {
+   "id": "hammer",
+   "name": "Martelo",
+   "classId": "warrior",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "ccDuration",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% duração de atordoar, congelar, lentidão e provocação"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "bossDamage",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% dano contra chefes"
+    },
+    {
+     "level": 50,
+     "mods": [
+      {
+       "stat": "maxHp",
+       "op": "mul",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% vida máxima"
+    }
+   ]
+  },
+  {
+   "id": "one_hand_sword",
+   "name": "Espada de uma mão",
+   "classId": "warrior",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [
+      {
+       "stat": "crit",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "description": "+2% chance de crítico"
+    },
+    {
+     "level": 25,
+     "mods": [
+      {
+       "stat": "dodge",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "description": "+2% esquiva"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "firstStrike",
+       "value": 0.2
+      }
+     ],
+     "description": "+20% dano do primeiro golpe em alvo com vida cheia"
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "name": "Foco de fogo",
+   "classId": "mage",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "dotDamage",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% dano de queimadura e sangramento"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "elementalDamage",
+       "value": 0.06
+      }
+     ],
+     "description": "+6% dano elemental"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "aoeDamage",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% dano em área"
+    }
+   ]
+  },
+  {
+   "id": "water_ice",
+   "name": "Foco de água e gelo",
+   "classId": "mage",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "ccDuration",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% duração de atordoar, congelar, lentidão e provocação"
+    },
+    {
+     "level": 25,
+     "mods": [
+      {
+       "stat": "res",
+       "op": "mul",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% defesa mágica"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "executeDamage",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% dano contra alvos abaixo de 35% de vida"
+    }
+   ]
+  },
+  {
+   "id": "earth",
+   "name": "Foco de terra",
+   "classId": "mage",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "shieldPower",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% força dos escudos"
+    },
+    {
+     "level": 25,
+     "mods": [
+      {
+       "stat": "def",
+       "op": "mul",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% defesa física"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "damageReduction",
+       "value": 0.04
+      }
+     ],
+     "description": "+4% de redução do dano recebido"
+    }
+   ]
+  },
+  {
+   "id": "air_storm",
+   "name": "Foco de ar e tempestade",
+   "classId": "mage",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [
+      {
+       "stat": "cdr",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "description": "+2% redução de recarga"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "aoeRadius",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% raio das áreas"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "skillDamage",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% dano de habilidades"
+    }
+   ]
+  },
+  {
+   "id": "arcane",
+   "name": "Foco arcano",
+   "classId": "mage",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [
+      {
+       "stat": "maxMp",
+       "op": "mul",
+       "value": 0.06
+      }
+     ],
+     "description": "+6% mana máxima"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "manaCost",
+       "value": 0.05
+      }
+     ],
+     "description": "+5% de custo de mana a menos"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "manaOnKill",
+       "value": 0.02
+      }
+     ],
+     "description": "+2% da mana máxima ao derrotar um inimigo"
+    }
+   ]
+  },
+  {
+   "id": "shortbow",
+   "name": "Arco curto",
+   "classId": "archer",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [
+      {
+       "stat": "haste",
+       "op": "add",
+       "value": 0.04
+      }
+     ],
+     "description": "+4% velocidade de ataque"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "basicDamage",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% dano do ataque básico"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "extraTargets",
+       "value": 1
+      }
+     ],
+     "description": "+1 alvo extra em habilidades de vários alvos"
+    }
+   ]
+  },
+  {
+   "id": "longbow",
+   "name": "Arco longo",
+   "classId": "archer",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "rangeBonus",
+       "value": 4
+      }
+     ],
+     "description": "+4 px de alcance"
+    },
+    {
+     "level": 25,
+     "mods": [
+      {
+       "stat": "critDmg",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "description": "+12% dano crítico"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "singleDamage",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% dano em alvo único"
+    }
+   ]
+  },
+  {
+   "id": "crossbow",
+   "name": "Besta",
+   "classId": "archer",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [
+      {
+       "stat": "penetration",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "description": "+3% penetração de defesa"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "bossDamage",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% dano contra chefes"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "physDamage",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% dano físico"
+    }
+   ]
+  },
+  {
+   "id": "mystic_bow",
+   "name": "Arco místico",
+   "classId": "archer",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "elementalDamage",
+       "value": 0.05
+      }
+     ],
+     "description": "+5% dano elemental"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "elementalReaction",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% dano das reações elementais"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "elementalDamage",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% dano elemental"
+    }
+   ]
+  },
+  {
+   "id": "holy_staff",
+   "name": "Cajado sagrado",
+   "classId": "healer",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "healPower",
+       "value": 0.06
+      }
+     ],
+     "description": "+6% cura realizada"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "undeadDamage",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% dano contra mortos-vivos"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "healTaken",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% cura recebida"
+    }
+   ]
+  },
+  {
+   "id": "censer",
+   "name": "Incensário",
+   "classId": "healer",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "dotDamage",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% dano de queimadura e sangramento"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "undeadDamage",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% dano contra mortos-vivos"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "magicDamage",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% dano mágico"
+    }
+   ]
+  },
+  {
+   "id": "tome",
+   "name": "Tomo",
+   "classId": "healer",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "buffDuration",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% duração de bênçãos, guardas e escudos"
+    },
+    {
+     "level": 25,
+     "mods": [
+      {
+       "stat": "cdr",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "description": "+2% redução de recarga"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "skillDamage",
+       "value": 0.06
+      }
+     ],
+     "description": "+6% dano de habilidades"
+    }
+   ]
+  },
+  {
+   "id": "nature_staff",
+   "name": "Cajado natural",
+   "classId": "healer",
+   "milestones": [
+    {
+     "level": 10,
+     "mods": [
+      {
+       "stat": "hpRegen",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% regeneração de vida"
+    },
+    {
+     "level": 25,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "healPower",
+       "value": 0.08
+      }
+     ],
+     "description": "+8% cura realizada"
+    },
+    {
+     "level": 50,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "waveRecovery",
+       "value": 0.3
+      }
+     ],
+     "description": "+30% regeneração entre ondas"
+    }
+   ]
+  }
+ ]
+}

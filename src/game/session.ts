@@ -7,13 +7,20 @@ import { CLASSES, SCENES, SKILLS, SLOTS, STAGES } from './data';
 import { Hunt, type HuntEvent, type HuntMode } from './hunt/hunt';
 import { RestSim } from './rest/restSim';
 import { gainXp, SOUL_SOURCES } from './progression/leveling';
-import { canAllocate, talentNode } from './progression/talents';
-import { canUpgrade } from './progression/skills';
+import { canAllocate, canRemove, respecCost, sanitizeTalents, spentTalentPoints, talentNode, talentPointsTotal, validateAllocation } from './progression/talents';
+import { canDowngrade, canUpgrade, sanitizeUpgrades } from './progression/skills';
+import { canAllocateNode, canRemoveNode, classTreeNode, sanitizeTree, skillPointsTotal, spentTreePoints, spentUpgradePoints } from './progression/classTree';
+import { canRaiseFacet, pendingAchievements } from './progression/soul';
+import { heroBuild, type HeroBuild } from './progression/build';
+import { hybridSpecs, predominantSpec } from './progression/specs';
 import { heroStats, refreshHeroLoadout } from './combat/factory';
 import { comparisonScore, equippedItems, equipmentPreset, equippedWeapon, INVENTORY_CAPACITY, planEquipment, slotsFor, statChanges, type EquipmentComparison } from './equipment';
 import { rollDrops } from './loot';
 import { newLootReport, normalizeLootRules, protectedUids, recordLoot, resolveFullBag, sellPrice } from './autoLoot';
 import { chooseClass, newGame, normalizeCombatSettings, type GameState, type Settings } from './state/state';
+import { masteryLevel } from './progression/leveling';
+
+const masteryLevelOf = (xp: number) => masteryLevel(xp).level;
 import type { AttributeKey, Build, BuildPurpose, ClassId, CombatSettings, EquipmentPreset, ItemInstance, LootRules, PriorityRule, SlotId } from './types';
 import type { SaveManager } from '../persistence/saveManager';
 
@@ -38,12 +45,17 @@ export class GameSession {
   private playAcc = 0;
   /** Avisos já dados desde que a mochila encheu: repetir a cada item cobriria a tela em caçadas longas. */
   private bagNotices = new Set<'auto' | 'lost'>();
+  /** Segundos caçando sem cair (Ritmo de Caçada). Não é salvo. */
+  private streakSeconds = 0;
+  private buildCache: { version: number; build: HeroBuild } | null = null;
   version = 0;
 
   constructor(state: GameState = newGame(), private saver?: SaveManager) {
     this.state = state;
     this.rest = this.buildRest();
     this.mode = state.classId ? 'rest' : 'select';
+    // conquistas retroativas: quem já tinha progresso recebe os marcos de uma vez
+    if (state.classId) this.checkAchievements(false);
     if (state.classId && state.world.location === 'hunt') {
       this.startHunt(state.world.stage, false);
       if (!this.hunt) state.world.location = 'rest';
@@ -80,8 +92,22 @@ export class GameSession {
   }
 
   step(dt: number) {
-    if (this.mode === 'hunt' && this.hunt) this.hunt.step(dt);
-    else this.rest.step(dt);
+    if (this.mode === 'hunt' && this.hunt) {
+      this.hunt.step(dt);
+      this.streakSeconds += dt;
+    } else this.rest.step(dt);
+  }
+
+  /** Cálculo completo do herói (cacheado até a próxima mudança). */
+  heroBuild(): HeroBuild | undefined {
+    if (!this.state.classId) return undefined;
+    if (this.buildCache?.version !== this.version) this.buildCache = { version: this.version, build: heroBuild(this.state) };
+    return this.buildCache.build;
+  }
+
+  /** Pilhas do Ritmo de Caçada: uma a cada 10 minutos sem cair, até 10. */
+  get streakStacks() {
+    return Math.min(10, Math.floor(this.streakSeconds / 600));
   }
 
   /** Impede novas gravações (usado ao apagar o progresso). */
@@ -147,12 +173,15 @@ export class GameSession {
     const mode = this.state.character.huntMode ?? (this.state.settings.autoAdvance ? 'advance' : 'farm');
     this.hunt = new Hunt(() => this.state, stageId, mode, { seed: this.rng.int(1, 1e6) });
     this.hunt.events.on((e) => this.onHunt(e));
+    // maestria de habilidade: só usos válidos (acertou, curou ou protegeu em combate)
     this.hunt.simEvents.on((e) => {
-      if (e.type !== 'action' || e.id !== this.hunt?.hero.id || !e.skill) return;
+      if (e.type !== 'skillUse' || e.id !== this.hunt?.hero.id) return;
       const skill = this.state.character.skills[e.skill];
       if (!skill) return;
-      skill.masteryXp += 1 + this.hunt.hero.stats.masteryGain;
+      const before = skill.masteryXp;
+      skill.masteryXp += 1 + Math.max(0, this.hunt.hero.stats.masteryGain);
       this.dirty = true;
+      if (Math.floor(before) !== Math.floor(skill.masteryXp)) this.onMasteryXp(e.skill, before);
     });
     this.state.world.location = 'hunt';
     this.state.world.stage = stageId;
@@ -190,31 +219,38 @@ export class GameSession {
     const c = this.state.character;
     switch (e.type) {
       case 'kill': {
-        const stats = this.hunt!.hero.stats;
-        const xp = Math.round(e.xp * (1 + stats.xpGain));
-        const gold = Math.round(e.gold * (1 + stats.goldGain));
+        const hero = this.hunt!.hero;
+        const stats = hero.stats;
+        const bonus = hero.bonus;
+        const challenge = e.boss || e.elite;
+        const streak = 1 + this.streakStacks * (bonus?.streakGain ?? 0);
+        const xp = Math.round(e.xp * (1 + stats.xpGain) * (challenge ? 1 + (bonus?.challengeXp ?? 0) : 1) * streak);
+        const gold = Math.round(e.gold * (1 + stats.goldGain) * (challenge ? 1 + (bonus?.challengeGold ?? 0) : 1) * streak);
         c.gold += gold;
         this.state.stats.kills++;
-        const mastery = (e.boss ? 5 : e.elite ? 3 : 1) * (1 + stats.masteryGain);
+        const mastery = (e.boss ? 5 : e.elite ? 3 : 1) * (1 + Math.max(0, stats.masteryGain));
         c.classProficiency += mastery;
+        // maestria de arma: só abates com a arma equipada contam (equipar e desequipar não dá XP)
         const weapon = equippedWeapon(this.state.classId!, c.equipment);
         c.weaponMastery[weapon] = (c.weaponMastery[weapon] ?? 0) + mastery;
         const lv = gainXp(c, xp);
         if (lv > 0) {
-          this.toast(`Nível ${c.level}! +${lv * 3} atributos, +${lv} talento, +${lv} habilidade`, 'level');
+          this.toast(`Nível ${c.level}! Novos pontos de atributo, talento e habilidade.`, 'level');
           this.unlockSkillsForLevel();
-          this.refreshHeroStats();
         }
-        const drops = rollDrops(this.hunt!.stage.id, this.rng, c.level, e.boss ? 'boss' : e.elite ? 'elite' : 'normal');
+        const drops = rollDrops(this.hunt!.stage.id, this.rng, c.level, e.boss ? 'boss' : e.elite ? 'elite' : 'normal', bonus?.dropRarity ?? 0);
         for (const d of drops) this.addItem(d, false);
+        const materialChance = 1 + (bonus?.materialFind ?? 0);
         for (const m of this.hunt!.stage.materials) {
-          if (e.boss || this.rng.chance(e.elite ? 0.55 : 0.25)) c.materials[m] = (c.materials[m] ?? 0) + (e.boss ? 2 : 1);
+          if (e.boss || this.rng.chance(Math.min(1, (e.elite ? 0.55 : 0.25) * materialChance))) c.materials[m] = (c.materials[m] ?? 0) + (e.boss ? 2 : 1);
         }
         if (e.boss) {
           this.state.stats.bossKills++;
           const key = `boss:${this.hunt!.stage.id}`;
           if (!this.state.soul.milestones.includes(key)) this.addSoul(SOUL_SOURCES.firstBossKill, key);
         }
+        this.checkAchievements(true, !!(e.boss && e.flawless));
+        if (lv > 0) this.refreshHeroStats();
         break;
       }
       case 'stageCleared': {
@@ -236,6 +272,7 @@ export class GameSession {
         break;
       case 'heroDied':
         this.state.stats.deaths++;
+        this.streakSeconds = 0;
         this.toast('Você caiu... reerguendo em 3s.', 'warn');
         break;
       case 'retreat':
@@ -272,10 +309,57 @@ export class GameSession {
     refreshHeroLoadout(this.hunt.hero, this.state);
   }
 
-  private addSoul(points: number, milestone: string) {
+  private addSoul(points: number, milestone: string, name?: string) {
+    if (this.state.soul.milestones.includes(milestone)) return;
     this.state.soul.points += points;
     this.state.soul.milestones.push(milestone);
-    this.toast(`Núcleo de Alma +${points}`, 'level');
+    this.toast(name ? `Núcleo de Alma +${points}: ${name}` : `Núcleo de Alma +${points}`, 'level');
+  }
+
+  private onMasteryXp(skillId: string, before: number) {
+    const prog = this.state.character.skills[skillId];
+    const lvBefore = masteryLevelOf(before);
+    const lvAfter = masteryLevelOf(prog.masteryXp);
+    if (lvAfter > lvBefore) {
+      this.toast(`Maestria de ${SKILLS[skillId]?.name ?? skillId}: nível ${lvAfter}`, 'level');
+      this.checkAchievements(true);
+      this.refreshHeroStats();
+      this.notify();
+    }
+  }
+
+  /** Concede as conquistas do Núcleo de Alma ainda não registradas (nunca em dobro). */
+  checkAchievements(announce = true, flawlessBoss = false) {
+    const { classId, character: c, stats, soul } = this.state;
+    if (!classId) return 0;
+    const specInput = { classId, classTree: c.classTree, weaponMastery: c.weaponMastery, skills: c.skills };
+    const earned = pendingAchievements({
+      classId, level: c.level, gold: c.gold, classProficiency: c.classProficiency, weaponMastery: c.weaponMastery, skills: c.skills,
+      talents: c.talents, items: [...c.inventory, ...equippedItems(c.equipment)], stats, autoSold: c.lootReport.sold,
+      keystones: Object.keys(c.talents).filter((id) => talentNode(id)?.size === 'keystone' && id !== 'root').length,
+      specRecognized: !!predominantSpec(specInput), hybrid: hybridSpecs(specInput).length > 0, flawlessBoss,
+    }, soul.milestones);
+    if (!earned.length) return 0;
+    for (const a of earned) {
+      soul.points += a.points;
+      soul.milestones.push(a.key);
+    }
+    const total = earned.reduce((sum, a) => sum + a.points, 0);
+    if (announce) this.toast(earned.length === 1 ? `Núcleo de Alma +${total}: ${earned[0].name}` : `Núcleo de Alma +${total} (${earned.length} conquistas)`, 'level');
+    this.dirty = true;
+    return total;
+  }
+
+  raiseFacet(id: string) {
+    const chk = canRaiseFacet(this.state.soul, id);
+    if (!chk.ok) {
+      this.toast(chk.reason!, 'warn');
+      return false;
+    }
+    this.state.soul.facets[id] = (this.state.soul.facets[id] ?? 0) + 1;
+    this.refreshHeroStats();
+    this.notify();
+    return true;
   }
 
   addItem(item: ItemInstance, publish = true) {
@@ -333,17 +417,101 @@ export class GameSession {
     return true;
   }
 
+  /** Redistribuir pontos só é permitido na Área de Descanso. */
+  private requireRest(what: string) {
+    if (this.mode === 'rest') return true;
+    this.toast(`${what} só na Área de Descanso.`, 'warn');
+    return false;
+  }
+
   allocateTalent(id: string) {
     const c = this.state.character;
-    const chk = canAllocate(c.talents, id, c.talentPoints);
+    const chk = canAllocate(c.talents, id, c.talentPoints, c.level);
     if (!chk.ok) {
       this.toast(chk.reason!, 'warn');
       return false;
     }
     c.talentPoints -= talentNode(id)?.cost ?? 1;
     c.talents[id] = (c.talents[id] ?? 0) + 1;
-    this.refreshHeroStats();
-    this.notify();
+    this.afterProgression();
+    return true;
+  }
+
+  /** Custo em ouro para devolver `points` pontos (talentos, árvore da classe ou aprimoramentos). */
+  refundCost(points: number) {
+    return respecCost(points, this.state.character.level);
+  }
+
+  private payRefund(points: number) {
+    const cost = this.refundCost(points);
+    const c = this.state.character;
+    if (c.gold < cost) {
+      this.toast(`Ouro insuficiente: a redistribuição custa ${cost}.`, 'warn');
+      return false;
+    }
+    c.gold -= cost;
+    return true;
+  }
+
+  removeTalent(id: string) {
+    if (!this.requireRest('Redistribuir talentos')) return false;
+    const c = this.state.character;
+    const chk = canRemove(c.talents, id, c.level);
+    if (!chk.ok) {
+      this.toast(chk.reason!, 'warn');
+      return false;
+    }
+    const cost = talentNode(id)!.cost;
+    if (!this.payRefund(cost)) return false;
+    c.talents[id] -= 1;
+    if (c.talents[id] <= 0) delete c.talents[id];
+    c.talentPoints += cost;
+    this.afterProgression();
+    return true;
+  }
+
+  /** Devolve todos os pontos da árvore geral (o Núcleo permanece). */
+  respecTalents() {
+    if (!this.requireRest('Redistribuir talentos')) return false;
+    const c = this.state.character;
+    const spent = spentTalentPoints(c.talents);
+    if (spent <= 0) return false;
+    if (!this.payRefund(spent)) return false;
+    c.talents = { root: 1 };
+    c.talentPoints = talentPointsTotal(c.level);
+    this.toast(`Talentos redistribuídos: ${spent} pontos devolvidos.`, 'info');
+    this.afterProgression();
+    return true;
+  }
+
+  allocateClassNode(id: string) {
+    const { classId, character: c } = this.state;
+    if (!classId) return false;
+    const chk = canAllocateNode(c.classTree, classId, id, c.skillPoints, c.classProficiency);
+    if (!chk.ok) {
+      this.toast(chk.reason!, 'warn');
+      return false;
+    }
+    c.skillPoints -= classTreeNode(id)!.cost;
+    c.classTree[id] = (c.classTree[id] ?? 0) + 1;
+    this.afterProgression();
+    return true;
+  }
+
+  removeClassNode(id: string) {
+    if (!this.requireRest('Redistribuir a árvore da classe')) return false;
+    const c = this.state.character;
+    const chk = canRemoveNode(c.classTree, id);
+    if (!chk.ok) {
+      this.toast(chk.reason!, 'warn');
+      return false;
+    }
+    const cost = classTreeNode(id)!.cost;
+    if (!this.payRefund(cost)) return false;
+    c.classTree[id] -= 1;
+    if (c.classTree[id] <= 0) delete c.classTree[id];
+    c.skillPoints += cost;
+    this.afterProgression();
     return true;
   }
 
@@ -358,9 +526,47 @@ export class GameSession {
     }
     c.skillPoints--;
     prog.upgrades[upgradeId] = (prog.upgrades[upgradeId] ?? 0) + 1;
-    this.refreshHeroStats();
-    this.notify();
+    this.afterProgression();
     return true;
+  }
+
+  downgradeSkill(skillId: string, upgradeId: string) {
+    if (!this.requireRest('Redistribuir aprimoramentos')) return false;
+    const c = this.state.character;
+    const prog = c.skills[skillId];
+    if (!prog) return false;
+    const chk = canDowngrade(SKILLS[skillId], prog, upgradeId);
+    if (!chk.ok) {
+      this.toast(chk.reason!, 'warn');
+      return false;
+    }
+    if (!this.payRefund(1)) return false;
+    prog.upgrades[upgradeId] -= 1;
+    if (prog.upgrades[upgradeId] <= 0) delete prog.upgrades[upgradeId];
+    c.skillPoints += 1;
+    this.afterProgression();
+    return true;
+  }
+
+  /** Devolve todos os pontos de habilidade (árvore da classe e aprimoramentos). */
+  respecSkills() {
+    if (!this.requireRest('Redistribuir habilidades')) return false;
+    const c = this.state.character;
+    const spent = spentUpgradePoints(c.skills) + spentTreePoints(c.classTree);
+    if (spent <= 0) return false;
+    if (!this.payRefund(spent)) return false;
+    c.classTree = {};
+    for (const prog of Object.values(c.skills)) prog.upgrades = {};
+    c.skillPoints = skillPointsTotal(c.level);
+    this.toast(`Habilidades redistribuídas: ${spent} pontos devolvidos.`, 'info');
+    this.afterProgression();
+    return true;
+  }
+
+  private afterProgression() {
+    this.refreshHeroStats();
+    this.checkAchievements(true);
+    this.notify();
   }
 
   setPriorities(rules: PriorityRule[]) {
@@ -510,6 +716,8 @@ export class GameSession {
       combatSettings: normalizeCombatSettings(c.combatSettings),
       huntMode: c.huntMode ?? (this.state.settings.autoAdvance ? 'advance' : 'farm'),
       talents: { ...c.talents },
+      classTree: { ...c.classTree },
+      spec: this.heroBuild()?.spec?.spec.id,
       skills: Object.fromEntries(Object.entries(c.skills).map(([k, v]) => [k, { rank: v.rank, upgrades: { ...v.upgrades } }])),
       priorities: c.priorities.map((p) => ({ ...p, condition: { ...p.condition } })),
       attributes: { ...c.attributes },
@@ -519,11 +727,52 @@ export class GameSession {
     return b;
   }
 
-  /** Talentos, atributos e ranks ficam como referência da distribuição ao salvar. */
+  /** Pontos que deixariam de estar investidos ao trocar `from` por `to`. */
+  private static removedPoints(from: Record<string, number>, to: Record<string, number>, cost: (id: string) => number) {
+    let sum = 0;
+    for (const [id, r] of Object.entries(from)) sum += Math.max(0, r - (to[id] ?? 0)) * cost(id);
+    return sum;
+  }
+
+  /** O que mudaria ao aplicar a build: pontos devolvidos e custo em ouro. */
+  buildPlan(id: string): { ok: boolean; reason?: string; refunded: number; cost: number; points: boolean } {
+    const { classId, character: c } = this.state;
+    const b = c.builds.find((build) => build.id === id);
+    if (!b || !classId) return { ok: false, reason: 'Build inexistente', refunded: 0, cost: 0, points: false };
+    const talents = { ...sanitizeTalents(b.talents), root: 1 };
+    const tree = sanitizeTree(b.classTree ?? {}, classId);
+    const upgrades = Object.fromEntries(Object.keys(c.skills).map((k) => [k, sanitizeUpgrades(SKILLS[k], b.skills?.[k]?.upgrades)]));
+    const curUp = Object.fromEntries(Object.entries(c.skills).map(([k, v]) => [k, v.upgrades]));
+    const same = JSON.stringify([c.talents, c.classTree, curUp]) === JSON.stringify([talents, tree, upgrades]);
+    if (same) return { ok: true, refunded: 0, cost: 0, points: false };
+    const check = validateAllocation(talents, c.level);
+    if (!check.ok) return { ok: false, reason: `Talentos da build inválidos: ${check.reason}`, refunded: 0, cost: 0, points: true };
+    const skillSpent = spentTreePoints(tree) + Object.values(upgrades).reduce((sum, u) => sum + Object.values(u).reduce((a, r) => a + r, 0), 0);
+    if (skillSpent > skillPointsTotal(c.level)) return { ok: false, reason: 'A build usa mais pontos de habilidade do que o seu nível permite.', refunded: 0, cost: 0, points: true };
+    const refunded = GameSession.removedPoints(c.talents, talents, (k) => talentNode(k)?.cost ?? 0)
+      + GameSession.removedPoints(c.classTree, tree, (k) => classTreeNode(k)?.cost ?? 0)
+      + Object.keys(c.skills).reduce((sum, k) => sum + GameSession.removedPoints(curUp[k], upgrades[k], () => 1), 0);
+    const cost = this.refundCost(refunded);
+    if (c.gold < cost) return { ok: false, reason: `Ouro insuficiente: trocar a distribuição custa ${cost}.`, refunded, cost, points: true };
+    return { ok: true, refunded, cost, points: true };
+  }
+
+  /**
+   * Aplica equipamento, prioridades e habilidades ativas em qualquer lugar.
+   * Talentos, árvore da classe e aprimoramentos só mudam na Área de Descanso,
+   * pagando a redistribuição dos pontos removidos.
+   */
   loadBuild(id: string): boolean {
     const c = this.state.character;
     const b = c.builds.find((build) => build.id === id);
-    if (!b || (b.equipment && !this.applyEquipment(b.equipment))) return false;
+    if (!b) return false;
+    const plan = this.buildPlan(id);
+    const swapPoints = plan.points && this.mode === 'rest';
+    if (swapPoints && !plan.ok) {
+      this.toast(plan.reason!, 'warn');
+      return false;
+    }
+    if (b.equipment && !this.applyEquipment(b.equipment)) return false;
     c.priorities = b.priorities
       .filter((rule) => SKILLS[rule.skill]?.classId === this.state.classId)
       .map((rule) => ({ ...rule, condition: { ...rule.condition } }));
@@ -534,9 +783,18 @@ export class GameSession {
       this.state.settings.autoAdvance = b.huntMode === 'advance';
       if (this.hunt) this.hunt.mode = b.huntMode;
     }
+    if (swapPoints) {
+      c.gold -= plan.cost;
+      c.talents = { ...sanitizeTalents(b.talents), root: 1 };
+      c.classTree = sanitizeTree(b.classTree ?? {}, this.state.classId);
+      for (const [k, prog] of Object.entries(c.skills)) prog.upgrades = sanitizeUpgrades(SKILLS[k], b.skills?.[k]?.upgrades);
+      c.talentPoints = talentPointsTotal(c.level) - spentTalentPoints(c.talents);
+      c.skillPoints = skillPointsTotal(c.level) - spentUpgradePoints(c.skills) - spentTreePoints(c.classTree);
+    }
     this.refreshHeroStats();
     this.notify();
-    this.toast(`Build "${b.name}" aplicada.`, 'info');
+    if (plan.points && !swapPoints) this.toast(`Build "${b.name}" aplicada sem talentos e habilidades: troque-os na Área de Descanso.`, 'info');
+    else this.toast(plan.cost ? `Build "${b.name}" aplicada (${plan.cost} de ouro).` : `Build "${b.name}" aplicada.`, 'info');
     return true;
   }
 
@@ -554,7 +812,8 @@ export class GameSession {
   applyOffline(now = Date.now()): { seconds: number; kills: number; xp: number; gold: number } | null {
     const s = this.state;
     if (!s.classId || s.world.location !== 'hunt' || !Number.isFinite(now)) return null;
-    const seconds = Math.min(8 * 3600, Math.max(0, (now - s.lastSeen) / 1000));
+    const hours = 8 + heroBuild(s).bonus.offlineHours;
+    const seconds = Math.min(hours * 3600, Math.max(0, (now - s.lastSeen) / 1000));
     if (seconds < 120) return null;
     const st = STAGES[s.world.stage] ?? STAGES['1.0'];
     const eff = 0.35 * (1 + heroStats(s).offlineGain);

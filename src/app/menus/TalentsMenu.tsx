@@ -1,99 +1,210 @@
-// Árvore geral de talentos: SVG com conexões, zoom e arraste.
-import { useRef, useState } from 'react';
+// Árvore geral de talentos (240 nós). O desenho fica num canvas PixiJS
+// próprio (src/render/talentTree.ts); aqui só ficam a barra de ferramentas,
+// a busca, os filtros e a dica. O React re-renderiza com a sessão, mas a
+// árvore só é redesenhada quando a distribuição, os pontos, a busca, o filtro
+// ou o caminho destacado mudam.
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { TALENTS } from '@/game/data';
-import { canAllocate } from '@/game/progression/talents';
+import {
+  canAllocate, canRemove, categoryPoints, pathTo, respecCost, spentTalentPoints, talentNode, talentPointsTotal,
+} from '@/game/progression/talents';
 import type { GameSession } from '@/game/session';
-import type { TalentNode } from '@/game/types';
+import type { TalentCategory, TalentNode } from '@/game/types';
+import { TalentTreeView, ZOOMS } from '@/render/talentTree';
+import { NodeIcon } from '../sprites';
 
-const CAT_COLOR: Record<string, string> = { core: '#f4f0ec', combat: '#d93a4b', defense: '#b5bac8', experience: '#e0b04f', economy: '#86cc48', utility: '#7cc3d8' };
-const CAT_NAME: Record<string, string> = { core: 'Núcleo', combat: 'Combate', defense: 'Defesa', experience: 'Experiência', economy: 'Economia', utility: 'Utilidade' };
-const SIZE_R = { minor: 6, notable: 9, keystone: 12 };
+export const CATEGORY: Record<Exclude<TalentCategory, 'core'>, { name: string; color: string }> = {
+  physical: { name: 'Físico', color: '#d93a4b' },
+  magical: { name: 'Mágico', color: '#b07ce0' },
+  defense: { name: 'Defesa', color: '#b5bac8' },
+  support: { name: 'Suporte', color: '#fbf8f4' },
+  experience: { name: 'Experiência', color: '#7cc3d8' },
+  economy: { name: 'Ouro', color: '#e0b04f' },
+  utility: { name: 'Utilidade', color: '#86cc48' },
+  idle: { name: 'Idle', color: '#f39a3d' },
+};
+const SIZE_NAME = { minor: 'Menor', notable: 'Intermediário', keystone: 'Principal' };
+const SIZES = { normal: { w: 540, h: 150 }, expanded: { w: 558, h: 368 } };
 
-export function TalentsMenu({ session }: { session: GameSession }) {
+const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+interface Tip { id: string; x: number; y: number }
+
+export function TalentsMenu({ session, expanded, onExpand }: { session: GameSession; expanded: boolean; onExpand: (on: boolean) => void }) {
   const c = session.state.character;
-  const [view, setView] = useState({ x: 0, y: -30, z: 0.55 });
-  const [hover, setHover] = useState<TalentNode | null>(null);
-  const drag = useRef<{ x: number; y: number; vx: number; vy: number } | null>(null);
-  const W = 390, H = 168;
+  const host = useRef<HTMLDivElement>(null);
+  const view = useRef<TalentTreeView | null>(null);
+  const [tip, setTip] = useState<Tip | null>(null);
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<Set<string>>(new Set());
+  const [zoom, setZoom] = useState(2);
+  const [confirm, setConfirm] = useState(false);
+  const scale = session.state.settings.scale;
+  const size = expanded ? SIZES.expanded : SIZES.normal;
+  const inRest = session.mode === 'rest';
 
-  const onWheel = (e: React.WheelEvent) => setView((v) => ({ ...v, z: Math.min(2, Math.max(0.3, v.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15))) }));
-  const onDown = (e: React.PointerEvent) => {
-    (e.target as Element).setPointerCapture?.(e.pointerId);
-    drag.current = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
+  // chave da distribuição: só ela (e busca/filtro/caminho) redesenha a árvore
+  const allocKey = JSON.stringify([c.talents, c.talentPoints, c.level]);
+  const hoverId = tip?.id ?? null;
+  const path = useMemo(() => {
+    if (!hoverId || (c.talents[hoverId] ?? 0) > 0) return [] as string[];
+    return pathTo(c.talents, hoverId);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hoverId, allocKey]);
+
+  const dimmed = useMemo(() => {
+    const q = norm(query.trim());
+    if (!q && !filter.size) return null;
+    const out = new Set<string>();
+    for (const t of TALENTS) {
+      const matchQ = !q || norm(`${t.name} ${t.description}`).includes(q);
+      const matchF = !filter.size || filter.has(t.category);
+      if (!(matchQ && matchF)) out.add(t.id);
+    }
+    return out;
+  }, [query, filter]);
+
+  // cria a Application ao abrir e destrói ao fechar
+  useEffect(() => {
+    const v = new TalentTreeView(TALENTS, {
+      hover: (id, x, y) => setTip(id ? { id, x, y } : null),
+      click: (id, e) => click(id, e.button, e.shift),
+    }, size.w, size.h, scale);
+    view.current = v;
+    void v.init(host.current!);
+    return () => {
+      v.destroy();
+      view.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => view.current?.resize(size.w, size.h, scale), [size.w, size.h, scale]);
+
+  useEffect(() => {
+    const alloc = session.state.character.talents;
+    const points = session.state.character.talentPoints;
+    const level = session.state.character.level;
+    const available = new Set(TALENTS.filter((t) => canAllocate(alloc, t.id, points, level).ok).map((t) => t.id));
+    view.current?.setVisual({ ranks: { ...alloc }, available, path: new Set(path), dimmed });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [allocKey, path, dimmed]);
+
+  function click(id: string, button: number, shift: boolean) {
+    const s = session.state.character;
+    if (button === 2) {
+      session.removeTalent(id);
+      return;
+    }
+    if (shift && !(s.talents[id] ?? 0)) {
+      // Shift+clique: investe o caminho todo, nó a nó, enquanto houver pontos
+      for (const step of pathTo(s.talents, id)) if (!(s.talents[step] ?? 0) && !session.allocateTalent(step)) break;
+      return;
+    }
+    session.allocateTalent(id);
+  }
+
+  const spent = spentTalentPoints(c.talents);
+  const total = talentPointsTotal(c.level);
+  const cost = respecCost(spent, c.level);
+  const node = tip ? talentNode(tip.id) : undefined;
+  const zoomBy = (d: 1 | -1) => {
+    view.current?.zoomStep(d);
+    setZoom((z) => Math.max(0, Math.min(ZOOMS.length - 1, z + d)));
   };
-  const onMove = (e: React.PointerEvent) => {
-    const d = drag.current;
-    if (!d) return;
-    const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s') || '1') || 1;
-    setView((v) => ({ ...v, x: d.vx - (e.clientX - d.x) / (v.z * s), y: d.vy - (e.clientY - d.y) / (v.z * s) }));
-  };
+  const toggle = (cat: string) => setFilter((f) => {
+    const n = new Set(f);
+    if (n.has(cat)) n.delete(cat);
+    else n.add(cat);
+    return n;
+  });
 
   return (
-    <div className="sb-talents">
-      <div className="sb-talent-side">
-        <div className="sb-section">Pontos: {c.talentPoints}</div>
-        {Object.entries(CAT_NAME).map(([k, n]) => (
-          <div key={k} className="sb-legend"><i style={{ background: CAT_COLOR[k] }} />{n}</div>
-        ))}
-        <div className="sb-zoom">
-          <button className="sb-chip" onClick={() => setView((v) => ({ ...v, z: Math.min(2, v.z * 1.25) }))}>+</button>
-          <button className="sb-chip" onClick={() => setView((v) => ({ ...v, z: Math.max(0.3, v.z / 1.25) }))}>−</button>
-          <button className="sb-chip" onClick={() => setView({ x: 0, y: -30, z: 0.55 })}>⟲</button>
-        </div>
-        <div className="sb-muted sb-small">Amostra: {TALENTS.length} nós. Estrutura pronta para 200–300 talentos.</div>
+    <div className="sb-tree">
+      <div className="sb-tree-bar">
+        <span className="sb-tree-pts" title="Pontos disponíveis / investidos / ganhos até o nível">
+          Disponíveis <b>{c.talentPoints}</b> · investidos {spent} de {total}
+        </span>
+        <input className="sb-input sb-tree-search" placeholder="Buscar nome ou atributo" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <span className="sb-spacer" />
+        <button className="sb-chip" onClick={() => zoomBy(-1)} disabled={zoom <= 0} title="Afastar">−</button>
+        <span className="sb-small sb-muted">{Math.round(ZOOMS[zoom] * 100)}%</span>
+        <button className="sb-chip" onClick={() => zoomBy(1)} disabled={zoom >= ZOOMS.length - 1} title="Aproximar">+</button>
+        <button className="sb-chip" onClick={() => { view.current?.center(); setZoom(2); }} title="Centralizar no Núcleo">Núcleo</button>
+        <button className="sb-chip" onClick={() => onExpand(!expanded)} title={expanded ? 'Voltar ao painel' : 'Abrir em tela maior'}>{expanded ? 'Recolher' : 'Expandir'}</button>
       </div>
-      <svg
-        className="sb-talent-svg"
-        width={W}
-        height={H}
-        viewBox={`${view.x - W / 2 / view.z} ${view.y - H / 2 / view.z} ${W / view.z} ${H / view.z}`}
-        onWheel={onWheel}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={() => (drag.current = null)}
-        shapeRendering="crispEdges"
-      >
-        {TALENTS.flatMap((n) =>
-          n.links.map((l) => {
-            const m = TALENTS.find((t) => t.id === l)!;
-            const on = (c.talents[n.id] ?? 0) > 0 && (c.talents[l] ?? 0) > 0;
-            return <line key={`${n.id}-${l}`} x1={n.x} y1={n.y} x2={m.x} y2={m.y} stroke={on ? '#d93a4b' : '#4a444a'} strokeWidth={on ? 3 : 2} />;
-          }),
-        )}
-        {TALENTS.map((n) => {
-          const rank = c.talents[n.id] ?? 0;
-          const can = canAllocate(c.talents, n.id, c.talentPoints).ok;
-          const r = SIZE_R[n.size];
-          return (
-            <g
-              key={n.id}
-              className="sb-tnode"
-              onPointerDown={(e) => e.stopPropagation()}
-              onClick={() => session.allocateTalent(n.id)}
-              onPointerEnter={() => setHover(n)}
-              onPointerLeave={() => setHover(null)}
-            >
-              <rect x={n.x - r} y={n.y - r} width={r * 2} height={r * 2} transform={n.size === 'minor' ? undefined : `rotate(45 ${n.x} ${n.y})`}
-                fill={rank > 0 ? CAT_COLOR[n.category] : '#1a1418'} stroke={can ? '#fbf8f4' : CAT_COLOR[n.category]} strokeWidth={can ? 2.5 : 1.5} />
-              {n.maxRank > 1 && <text x={n.x} y={n.y + r + 9} textAnchor="middle" className="sb-tnode-rank">{rank}/{n.maxRank}</text>}
-            </g>
-          );
-        })}
-      </svg>
-      <div className="sb-talent-info">
-        {hover ? (
+      <div className="sb-tree-filters">
+        {Object.entries(CATEGORY).map(([k, v]) => (
+          <button key={k} className={`sb-chip sb-cat ${filter.has(k) ? 'on' : ''}`} onClick={() => toggle(k)} title={`Mostrar só ${v.name}`}>
+            <i style={{ background: v.color }} />{v.name}
+          </button>
+        ))}
+        {filter.size > 0 && <button className="sb-chip sb-cat" onClick={() => setFilter(new Set())}>Todas</button>}
+      </div>
+      <div className="sb-tree-host" ref={host} style={{ width: size.w, height: size.h }} />
+      <div className="sb-tree-foot">
+        <span className="sb-small sb-muted">Clique investe · Shift+clique: caminho todo · Direito remove · Arraste e role</span>
+        <span className="sb-spacer" />
+        {confirm ? (
           <>
-            <div className="sb-strong" style={{ color: CAT_COLOR[hover.category] }}>{hover.name}</div>
-            <div className="sb-muted">{CAT_NAME[hover.category]} · {hover.size === 'minor' ? 'Menor' : hover.size === 'notable' ? 'Intermediário' : 'Grande'}</div>
-            {hover.mods.map((m, i) => (
-              <div key={i} className="sb-small">{m.op === 'mul' || Math.abs(m.value) < 1 ? `+${(m.value * 100).toFixed(1)}%` : `+${m.value}`} {m.stat}</div>
-            ))}
-            <div className="sb-small">Nível {c.talents[hover.id] ?? 0}/{hover.maxRank}</div>
+            <span className="sb-small">Devolver {spent} pontos por {cost} de ouro?</span>
+            <button className="sb-chip danger" onClick={() => { session.respecTalents(); setConfirm(false); }}>Confirmar</button>
+            <button className="sb-chip" onClick={() => setConfirm(false)}>Cancelar</button>
           </>
         ) : (
-          <div className="sb-muted sb-small">Passe o mouse sobre um nó. Clique para investir. Arraste para mover, role para zoom.</div>
+          <button className="sb-chip" disabled={!inRest || spent === 0 || c.gold < cost} onClick={() => setConfirm(true)}
+            title={inRest ? `Custa ${cost} de ouro (${Math.ceil(cost / Math.max(1, spent))} por ponto)` : 'Só na Área de Descanso'}>
+            Redistribuir ({cost} ouro)
+          </button>
         )}
       </div>
+      {node && tip && <TalentTip node={node} session={session} path={path} x={tip.x} y={tip.y} />}
+    </div>
+  );
+}
+
+function TalentTip({ node, session, path, x, y }: { node: TalentNode; session: GameSession; path: string[]; x: number; y: number }) {
+  const c = session.state.character;
+  const rank = c.talents[node.id] ?? 0;
+  const check = canAllocate(c.talents, node.id, c.talentPoints, c.level);
+  const removable = rank > 0 && canRemove(c.talents, node.id, c.level).ok;
+  const cat = node.category === 'core' ? { name: 'Núcleo', color: '#fbf8f4' } : CATEGORY[node.category];
+  const pathCost = path.reduce((s, id) => s + (talentNode(id)?.cost ?? 0), 0);
+  const ref = useRef<HTMLDivElement>(null);
+  // a dica fica dentro do painel escalado: converte a posição da tela para px do jogo
+  const [pos, setPos] = useState({ left: 0, top: 0 });
+  useEffect(() => {
+    const el = ref.current;
+    const parent = el?.offsetParent as HTMLElement | null;
+    if (!el || !parent) return;
+    const r = parent.getBoundingClientRect();
+    const k = parent.offsetWidth / (r.width || 1);
+    let left = (x - r.left) * k + 10;
+    let top = (y - r.top) * k + 10;
+    if (left + el.offsetWidth > parent.offsetWidth - 4) left = (x - r.left) * k - el.offsetWidth - 10;
+    if (top + el.offsetHeight > parent.offsetHeight - 4) top = Math.max(2, parent.offsetHeight - el.offsetHeight - 4);
+    setPos({ left: Math.max(2, left), top });
+  }, [x, y, node.id]);
+  return (
+    <div className="sb-tip" ref={ref} style={pos}>
+      <div className="sb-tip-head">
+        <NodeIcon size={node.size} state={rank ? 'on' : check.ok ? 'open' : 'locked'} icon={node.icon} />
+        <div>
+          <div className="sb-strong">{node.name}</div>
+          <div className="sb-small" style={{ color: cat.color }}>{cat.name} · {SIZE_NAME[node.size]}</div>
+        </div>
+      </div>
+      <div className="sb-tip-desc">{node.description}</div>
+      <div className="sb-small">Nível {rank}/{node.maxRank} · custo {node.cost} por nível</div>
+      {node.requires?.categoryPoints && node.category !== 'core' && (
+        <div className="sb-small" style={{ color: categoryPoints(c.talents, node.category, node.id) >= node.requires.categoryPoints ? '#86cc48' : '#d93a4b' }}>
+          Requer {node.requires.categoryPoints} pontos em {cat.name} ({categoryPoints(c.talents, node.category, node.id)})
+        </div>
+      )}
+      {node.exclusive?.length ? <div className="sb-small" style={{ color: '#e0b04f' }}>Exclusivo com: {node.exclusive.map((e) => talentNode(e)?.name).join(', ')}</div> : null}
+      {!check.ok && rank < node.maxRank && <div className="sb-small" style={{ color: '#d93a4b' }}>{check.reason}</div>}
+      {path.length > 1 && <div className="sb-small sb-muted">Caminho até aqui: {path.length} talentos, {pathCost} pontos</div>}
+      {removable && <div className="sb-small sb-muted">Botão direito remove 1 nível ({respecCost(node.cost, c.level)} de ouro)</div>}
     </div>
   );
 }

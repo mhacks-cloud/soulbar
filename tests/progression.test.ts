@@ -15,7 +15,7 @@ describe('nível', () => {
     const s = { level: 1, xp: 0, attrPoints: 0, talentPoints: 0, skillPoints: 0 };
     const gained = gainXp(s, xpToNext(1) + xpToNext(2) + 5);
     expect(gained).toBe(2);
-    expect(s).toMatchObject({ level: 3, xp: 5, attrPoints: 6, talentPoints: 2, skillPoints: 2 });
+    expect(s).toMatchObject({ level: 3, xp: 5, attrPoints: 6, talentPoints: 2, skillPoints: 4 });
     expect(gainXp(s, -10)).toBe(0);
   });
 
@@ -37,25 +37,28 @@ describe('talentos', () => {
   });
 
   it('exige vizinho alocado, pontos e respeita o nível máximo', () => {
-    expect(canAllocate({}, 'c1', 5).ok).toBe(false);
-    expect(canAllocate({ root: 1 }, 'c1', 0).ok).toBe(false);
-    expect(canAllocate({ root: 1 }, 'c1', 1).ok).toBe(true);
-    expect(canAllocate({ root: 1, c1: 3 }, 'c1', 1).ok).toBe(false);
+    expect(canAllocate({}, 'phy_e', 5).ok).toBe(false);
+    expect(canAllocate({ root: 1 }, 'phy_e', 0).ok).toBe(false);
+    expect(canAllocate({ root: 1 }, 'phy_e', 1).ok).toBe(true);
+    expect(canAllocate({ root: 1, phy_e: 3 }, 'phy_e', 1).ok).toBe(false);
+    expect(canAllocate({ root: 1 }, 'phy_0_0', 5).ok).toBe(false); // sem vizinho investido
     expect(canAllocate({ root: 1 }, 'nao_existe', 1).ok).toBe(false);
   });
 
   it('modificadores escalam com o rank', () => {
-    const mods = talentMods({ c1: 2 });
-    expect(mods.find((m) => m.stat === 'atk')!.value).toBeCloseTo(0.06);
-    expect(spentTalentPoints({ root: 1, c1: 2 })).toBe(2); // root custa 0
+    const node = TALENTS.find((t) => t.id === 'phy_e')!;
+    const mods = talentMods({ root: 1, phy_e: 2 });
+    expect(mods[0].value).toBeCloseTo(node.mods[0].value * 2);
+    expect(spentTalentPoints({ root: 1, phy_e: 2 })).toBe(2); // o Núcleo custa 0
   });
 
   it('a sessão desconta os pontos de talento', () => {
     const sess = new GameSession(newGame());
     sess.selectClass('warrior');
-    expect(sess.allocateTalent('c1')).toBe(true);
+    expect(sess.state.character.talentPoints).toBe(1);
+    expect(sess.allocateTalent('phy_e')).toBe(true);
     expect(sess.state.character.talentPoints).toBe(0);
-    expect(sess.allocateTalent('c1')).toBe(false);
+    expect(sess.allocateTalent('phy_e')).toBe(false);
   });
 });
 
@@ -72,10 +75,10 @@ describe('habilidades', () => {
 
   it('respeita pré-requisitos e limites', () => {
     const p = { rank: 1, upgrades: {} as Record<string, number>, masteryXp: 0 };
-    expect(canUpgrade(fb, p, 'area', 1).ok).toBe(false); // requer "dmg"
+    expect(canUpgrade(fb, p, 'cd', 1).ok).toBe(false); // requer "dmg"
     expect(canUpgrade(fb, p, 'dmg', 0).ok).toBe(false);
     expect(canUpgrade(fb, p, 'dmg', 1).ok).toBe(true);
-    expect(canUpgrade(fb, { ...p, upgrades: { dmg: 5 } }, 'dmg', 1).ok).toBe(false);
+    expect(canUpgrade(fb, { ...p, upgrades: { dmg: 3 } }, 'dmg', 1).ok).toBe(false);
   });
 
   it('recarga e custo nunca ficam negativos', () => {

@@ -7,11 +7,14 @@ interface Meta { frames: Record<string, Frame>; animations: Record<string, { fra
 let meta: Meta | null = null;
 let img: HTMLImageElement | null = null;
 let loading: Promise<void> | null = null;
+/** Atlas separado da Fase 3 (ícones de talentos, molduras e selos). */
+let iconMeta: { frames: Record<string, { frame: { x: number; y: number; w: number; h: number } }>; meta: { size: { w: number } } } | null = null;
 
 export function loadAtlasMeta(): Promise<void> {
   if (!loading) {
     loading = (async () => {
       meta = await (await fetch('./assets/atlas.json')).json();
+      iconMeta = await (await fetch('./assets/icons-p3.json')).json();
       img = await new Promise<HTMLImageElement>((res, rej) => {
         const i = new Image();
         i.onload = () => res(i);
@@ -38,6 +41,28 @@ export function Icon({ name, size = 16 }: { name: string; size?: number }) {
         backgroundSize: `${2048 * k}px auto`,
       }}
     />
+  );
+}
+
+/** Ícone do atlas da Fase 3 (icons-p3.png), em escala inteira. */
+export function P3Icon({ name, zoom = 1, className }: { name: string; zoom?: number; className?: string }) {
+  const f = iconMeta?.frames[name]?.frame;
+  if (!f || !iconMeta) return <span className={className} style={{ width: 13 * zoom, height: 13 * zoom, display: 'inline-block' }} />;
+  return (
+    <span
+      className={`sb-p3 ${className ?? ''}`}
+      style={{ width: f.w * zoom, height: f.h * zoom, backgroundPosition: `${-f.x * zoom}px ${-f.y * zoom}px`, backgroundSize: `${iconMeta.meta.size.w * zoom}px auto` }}
+    />
+  );
+}
+
+/** Nó com moldura e glifo (árvore da classe, aprimoramentos, legendas). */
+export function NodeIcon({ size, state, icon }: { size: 'minor' | 'notable' | 'keystone'; state: 'locked' | 'open' | 'on' | 'max' | 'path'; icon: string }) {
+  return (
+    <span className={`sb-node-icon sb-node-${size}`}>
+      <P3Icon name={`f_${size}_${state}`} />
+      <P3Icon name={`g_${icon}`} className={state === 'locked' ? 'sb-glyph sb-glyph-off' : 'sb-glyph'} />
+    </span>
   );
 }
 

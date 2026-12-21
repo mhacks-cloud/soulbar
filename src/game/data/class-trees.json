@@ -1,0 +1,3883 @@
+{
+ "note": "Gerado por tools/content/build-class-trees.ts (npm run talents).",
+ "specs": {
+  "warrior": [
+   {
+    "id": "knight",
+    "name": "Cavaleiro",
+    "focus": "Espada e escudo",
+    "description": "Bloqueio, defesa, proteção do grupo e contra-ataques.",
+    "weapons": [
+     "sword_shield"
+    ],
+    "skills": [
+     "w_guard",
+     "w_reprisal",
+     "w_taunt",
+     "w_stance"
+    ],
+    "seal": {
+     "text": "Bloquear cura e pode devolver o golpe.",
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "blockHeal",
+       "value": 0.01
+      },
+      {
+       "key": "counterChance",
+       "value": 0.1
+      }
+     ]
+    }
+   },
+   {
+    "id": "berserker",
+    "name": "Berserker",
+    "focus": "Duas espadas",
+    "description": "Velocidade de ataque, golpes seguidos e dano físico em troca de defesa.",
+    "weapons": [
+     "dual_swords"
+    ],
+    "skills": [
+     "w_cleave",
+     "w_warcry",
+     "w_heavy"
+    ],
+    "seal": {
+     "text": "A fúria alimenta o corpo.",
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "frenzy",
+       "value": 0.01
+      },
+      {
+       "key": "lifeSteal",
+       "value": 0.01
+      }
+     ]
+    }
+   },
+   {
+    "id": "swordsman",
+    "name": "Espadachim",
+    "focus": "Espada longa",
+    "description": "Crítico, cortes amplos e golpes que terminam lutas.",
+    "weapons": [
+     "longsword"
+    ],
+    "skills": [
+     "w_cleave",
+     "w_crush",
+     "w_heavy"
+    ],
+    "seal": {
+     "text": "Cada corte encontra uma brecha.",
+     "mods": [
+      {
+       "stat": "crit",
+       "op": "add",
+       "value": 0.03
+      },
+      {
+       "stat": "critDmg",
+       "op": "add",
+       "value": 0.1
+      }
+     ]
+    }
+   },
+   {
+    "id": "lancer",
+    "name": "Lanceiro",
+    "focus": "Lança e alabarda",
+    "description": "Alcance aumentado, perfuração e controle de inimigos.",
+    "weapons": [
+     "spear",
+     "halberd"
+    ],
+    "skills": [
+     "w_spear",
+     "w_charge"
+    ],
+    "seal": {
+     "text": "A ponta chega antes do inimigo.",
+     "mods": [
+      {
+       "stat": "penetration",
+       "op": "add",
+       "value": 0.05
+      }
+     ],
+     "bonuses": [
+      {
+       "key": "rangeBonus",
+       "value": 8
+      }
+     ]
+    }
+   },
+   {
+    "id": "colossus",
+    "name": "Colosso",
+    "focus": "Machado e martelo",
+    "description": "Vida, golpes pesados, atordoamento e dano contra chefes.",
+    "weapons": [
+     "axe",
+     "hammer"
+    ],
+    "skills": [
+     "w_crush",
+     "w_heavy",
+     "w_stance"
+    ],
+    "seal": {
+     "text": "Inabalável como uma montanha.",
+     "mods": [
+      {
+       "stat": "maxHp",
+       "op": "mul",
+       "value": 0.06
+      }
+     ],
+     "bonuses": [
+      {
+       "key": "ccDuration",
+       "value": 0.15
+      }
+     ]
+    }
+   },
+   {
+    "id": "duelist",
+    "name": "Duelista",
+    "focus": "Espada de uma mão",
+    "description": "Esquiva, contra-ataque e golpes iniciais decisivos.",
+    "weapons": [
+     "one_hand_sword"
+    ],
+    "skills": [
+     "w_reprisal",
+     "w_heavy",
+     "w_charge"
+    ],
+    "seal": {
+     "text": "Lê o golpe antes dele acontecer.",
+     "mods": [
+      {
+       "stat": "dodge",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "bonuses": [
+      {
+       "key": "counterChance",
+       "value": 0.1
+      }
+     ]
+    }
+   }
+  ],
+  "mage": [
+   {
+    "id": "pyromancer",
+    "name": "Piromante",
+    "focus": "Fogo",
+    "description": "Queimaduras, explosões, dano contínuo e em área.",
+    "element": "fire",
+    "weapons": [
+     "fire"
+    ],
+    "skills": [
+     "m_fireball",
+     "m_meteor"
+    ],
+    "seal": {
+     "text": "O fogo não se apaga.",
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "dotDamage",
+       "value": 0.15
+      },
+      {
+       "key": "aoeDamage",
+       "value": 0.05
+      }
+     ]
+    }
+   },
+   {
+    "id": "cryomancer",
+    "name": "Criomante",
+    "focus": "Água e gelo",
+    "description": "Lentidão, congelamento, controle e proteção.",
+    "element": "frost",
+    "weapons": [
+     "water_ice"
+    ],
+    "skills": [
+     "m_frostnova",
+     "m_ice"
+    ],
+    "seal": {
+     "text": "O frio protege quem o domina.",
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "ccDuration",
+       "value": 0.15
+      },
+      {
+       "key": "damageReduction",
+       "value": 0.04
+      }
+     ]
+    }
+   },
+   {
+    "id": "geomancer",
+    "name": "Geomante",
+    "focus": "Terra",
+    "description": "Defesa, impactos, controle do terreno e proteção de pedra.",
+    "element": "earth",
+    "weapons": [
+     "earth"
+    ],
+    "skills": [
+     "m_earth",
+     "m_stoneguard"
+    ],
+    "seal": {
+     "text": "A pedra sustenta o conjurador.",
+     "mods": [
+      {
+       "stat": "def",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "bonuses": [
+      {
+       "key": "shieldPower",
+       "value": 0.1
+      }
+     ]
+    }
+   },
+   {
+    "id": "aeromancer",
+    "name": "Aeromante",
+    "focus": "Ar e tempestades",
+    "description": "Velocidade, tempestades, ataques seguidos e controle.",
+    "element": "storm",
+    "weapons": [
+     "air_storm"
+    ],
+    "skills": [
+     "m_wind",
+     "m_storm"
+    ],
+    "seal": {
+     "text": "O vento empurra cada feitiço.",
+     "mods": [
+      {
+       "stat": "cdr",
+       "op": "add",
+       "value": 0.04
+      },
+      {
+       "stat": "moveSpeed",
+       "op": "add",
+       "value": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "arcanist",
+    "name": "Arcanista",
+    "focus": "Arcano",
+    "description": "Manipulação de mana, projéteis arcanos, escudos mágicos e conjuração eficiente.",
+    "element": "arcane",
+    "weapons": [
+     "arcane"
+    ],
+    "skills": [
+     "m_arcanebolt",
+     "m_manashield"
+    ],
+    "seal": {
+     "text": "A mana nunca falta a quem a entende.",
+     "mods": [
+      {
+       "stat": "mpRegen",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "bonuses": [
+      {
+       "key": "manaCost",
+       "value": 0.08
+      },
+      {
+       "key": "skillDamage",
+       "value": 0.08
+      }
+     ]
+    }
+   },
+   {
+    "id": "elementalist",
+    "name": "Elementalista",
+    "focus": "Os quatro elementos",
+    "description": "Combina fogo, gelo, terra e tempestade em reações e sinergias.",
+    "weapons": [],
+    "skills": [
+     "m_fireball",
+     "m_frostnova",
+     "m_earth",
+     "m_storm",
+     "m_ice",
+     "m_wind",
+     "m_meteor"
+    ],
+    "seal": {
+     "text": "Cada elemento prepara o próximo.",
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "elementalReaction",
+       "value": 0.15
+      },
+      {
+       "key": "elementalDamage",
+       "value": 0.05
+      }
+     ]
+    }
+   }
+  ],
+  "archer": [
+   {
+    "id": "marksman",
+    "name": "Atirador",
+    "focus": "Precisão e crítico",
+    "description": "Tiros precisos e críticos devastadores.",
+    "weapons": [
+     "longbow"
+    ],
+    "skills": [
+     "a_precision",
+     "a_piercing"
+    ],
+    "seal": {
+     "text": "Nenhum tiro desperdiçado.",
+     "mods": [
+      {
+       "stat": "crit",
+       "op": "add",
+       "value": 0.03
+      },
+      {
+       "stat": "accuracy",
+       "op": "add",
+       "value": 0.02
+      }
+     ]
+    }
+   },
+   {
+    "id": "hunter",
+    "name": "Caçador",
+    "focus": "Disparos múltiplos",
+    "description": "Rajadas, chuva de flechas e marcas. Preparado para companheiros animais no futuro.",
+    "weapons": [
+     "shortbow"
+    ],
+    "skills": [
+     "a_multishot",
+     "a_rain",
+     "a_mark"
+    ],
+    "companion": {
+     "reserved": true,
+     "note": "Companheiros animais virão em uma fase futura. Nenhum bônus depende deles hoje."
+    },
+    "seal": {
+     "text": "Muitas flechas, muitos alvos.",
+     "mods": [
+      {
+       "stat": "haste",
+       "op": "add",
+       "value": 0.04
+      }
+     ],
+     "bonuses": [
+      {
+       "key": "aoeDamage",
+       "value": 0.08
+      }
+     ]
+    }
+   },
+   {
+    "id": "crossbowman",
+    "name": "Besteiro",
+    "focus": "Ataques pesados",
+    "description": "Virotes pesados que quebram defesas e chefes.",
+    "weapons": [
+     "crossbow"
+    ],
+    "skills": [
+     "a_piercing",
+     "a_precision"
+    ],
+    "seal": {
+     "text": "Cada virote pesa como um martelo.",
+     "mods": [
+      {
+       "stat": "penetration",
+       "op": "add",
+       "value": 0.04
+      }
+     ],
+     "bonuses": [
+      {
+       "key": "bossDamage",
+       "value": 0.08
+      }
+     ]
+    }
+   },
+   {
+    "id": "tracker",
+    "name": "Rastreador",
+    "focus": "Armadilhas e controle",
+    "description": "Armadilhas, marcas e inimigos presos no lugar.",
+    "weapons": [],
+    "skills": [
+     "a_trap",
+     "a_mark",
+     "a_icearrow"
+    ],
+    "seal": {
+     "text": "A presa nunca escapa.",
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "ccDuration",
+       "value": 0.15
+      },
+      {
+       "key": "eliteDamage",
+       "value": 0.08
+      }
+     ]
+    }
+   },
+   {
+    "id": "ranger",
+    "name": "Patrulheiro",
+    "focus": "Mobilidade",
+    "description": "Esquiva, deslocamento e combate em movimento.",
+    "weapons": [],
+    "skills": [
+     "a_evade",
+     "a_multishot"
+    ],
+    "seal": {
+     "text": "Sempre um passo à frente.",
+     "mods": [
+      {
+       "stat": "dodge",
+       "op": "add",
+       "value": 0.03
+      },
+      {
+       "stat": "moveSpeed",
+       "op": "add",
+       "value": 5
+      }
+     ]
+    }
+   },
+   {
+    "id": "mystic_archer",
+    "name": "Arqueiro Místico",
+    "focus": "Flechas elementais",
+    "description": "Flechas de fogo e gelo com reações elementais.",
+    "weapons": [
+     "mystic_bow"
+    ],
+    "skills": [
+     "a_firearrow",
+     "a_icearrow"
+    ],
+    "seal": {
+     "text": "As flechas carregam o elemento.",
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "elementalDamage",
+       "value": 0.08
+      },
+      {
+       "key": "elementalReaction",
+       "value": 0.08
+      }
+     ]
+    }
+   }
+  ],
+  "healer": [
+   {
+    "id": "priest",
+    "name": "Sacerdote",
+    "focus": "Cura direta e em área",
+    "description": "Curas fortes, rápidas e que viram proteção.",
+    "weapons": [
+     "holy_staff"
+    ],
+    "skills": [
+     "h_heal",
+     "h_groupheal"
+    ],
+    "seal": {
+     "text": "A luz responde com força.",
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "healPower",
+       "value": 0.12
+      },
+      {
+       "key": "overhealShield",
+       "value": 0.05
+      }
+     ]
+    }
+   },
+   {
+    "id": "oracle",
+    "name": "Oráculo",
+    "focus": "Bênçãos e purificação",
+    "description": "Bênçãos longas, purificação ágil e recargas curtas.",
+    "weapons": [
+     "tome"
+    ],
+    "skills": [
+     "h_bless",
+     "h_purify"
+    ],
+    "seal": {
+     "text": "O futuro favorece o grupo.",
+     "mods": [
+      {
+       "stat": "cdr",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "bonuses": [
+      {
+       "key": "buffDuration",
+       "value": 0.15
+      }
+     ]
+    }
+   },
+   {
+    "id": "inquisitor",
+    "name": "Inquisidor",
+    "focus": "Magia sagrada ofensiva",
+    "description": "Troca parte da cura por dano sagrado direto e em área.",
+    "weapons": [
+     "holy_staff"
+    ],
+    "skills": [
+     "h_smite",
+     "h_judgment"
+    ],
+    "seal": {
+     "text": "A fé vira lâmina.",
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "magicDamage",
+       "value": 0.1
+      },
+      {
+       "key": "undeadDamage",
+       "value": 0.08
+      }
+     ]
+    }
+   },
+   {
+    "id": "divine_guardian",
+    "name": "Guardião Divino",
+    "focus": "Escudos",
+    "description": "Escudos fortes, proteção a cada onda e redução de dano.",
+    "weapons": [
+     "censer"
+    ],
+    "skills": [
+     "h_barrier",
+     "h_aegis"
+    ],
+    "seal": {
+     "text": "Nenhum golpe passa inteiro.",
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "shieldPower",
+       "value": 0.12
+      },
+      {
+       "key": "damageReduction",
+       "value": 0.03
+      }
+     ]
+    }
+   },
+   {
+    "id": "druid",
+    "name": "Druida",
+    "focus": "Regeneração",
+    "description": "Curas contínuas, regeneração e recuperação entre ondas.",
+    "weapons": [
+     "nature_staff"
+    ],
+    "skills": [
+     "h_renew",
+     "h_groupheal"
+    ],
+    "seal": {
+     "text": "A vida volta sozinha.",
+     "mods": [
+      {
+       "stat": "hpRegen",
+       "op": "mul",
+       "value": 0.2
+      }
+     ],
+     "bonuses": [
+      {
+       "key": "waveRecovery",
+       "value": 0.3
+      }
+     ]
+    }
+   },
+   {
+    "id": "exorcist",
+    "name": "Exorcista",
+    "focus": "Dano contínuo e purificação",
+    "description": "Chama sagrada contínua, banimento de mortos-vivos e purificação.",
+    "weapons": [
+     "censer"
+    ],
+    "skills": [
+     "h_bolt",
+     "h_smite",
+     "h_purify"
+    ],
+    "seal": {
+     "text": "Nada profano resiste à chama.",
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "dotDamage",
+       "value": 0.15
+      },
+      {
+       "key": "undeadDamage",
+       "value": 0.1
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "nodes": [
+  {
+   "id": "w_knight_1",
+   "name": "Guarda Alta",
+   "description": "Por nível: +4% defesa física.",
+   "icon": "shield",
+   "classId": "warrior",
+   "spec": "knight",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "def",
+     "op": "mul",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "w_knight_2",
+   "name": "Escudo Erguido",
+   "description": "Por nível: +2% bloqueio. Só com espada e escudo.",
+   "icon": "buckler",
+   "classId": "warrior",
+   "spec": "knight",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "w_knight_1"
+   },
+   "weapons": [
+    "sword_shield"
+   ],
+   "mods": [
+    {
+     "stat": "block",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "w_knight_3",
+   "name": "Muralha Disciplinada",
+   "description": "Por nível: Muralha de Prata: +0,5 s duração; Postura de Bastião: +10% força dos efeitos.",
+   "icon": "shield",
+   "classId": "warrior",
+   "spec": "knight",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "w_knight_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "w_guard",
+     "field": "duration",
+     "op": "add",
+     "value": 0.5
+    },
+    {
+     "skill": "w_stance",
+     "field": "effectPower",
+     "op": "add",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "w_knight_4",
+   "name": "Revide do Paladino",
+   "description": "Por nível: +10% de chance de contra-atacar ao bloquear; +0,6% da vida máxima ao bloquear. Só com espada e escudo.",
+   "icon": "buckler",
+   "classId": "warrior",
+   "spec": "knight",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "w_knight_3",
+    "proficiency": 4
+   },
+   "weapons": [
+    "sword_shield"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "counterChance",
+     "value": 0.1
+    },
+    {
+     "key": "blockHeal",
+     "value": 0.006
+    }
+   ]
+  },
+  {
+   "id": "w_knight_5",
+   "name": "Juramento do Cavaleiro",
+   "description": "+6% de redução do dano recebido; +10% do dano corpo a corpo recebido é devolvido; Desafio de Ferro: −2 s recarga.",
+   "icon": "aegis",
+   "classId": "warrior",
+   "spec": "knight",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "w_knight_4",
+    "proficiency": 7
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "damageReduction",
+     "value": 0.06
+    },
+    {
+     "key": "thorns",
+     "value": 0.1
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "w_taunt",
+     "field": "cooldown",
+     "op": "add",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "w_berserker_1",
+   "name": "Sangue Fervente",
+   "description": "Por nível: +2% velocidade de ataque.",
+   "icon": "wind",
+   "classId": "warrior",
+   "spec": "berserker",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "w_berserker_2",
+   "name": "Golpes Gêmeos",
+   "description": "Por nível: +5% dano do ataque básico. Só com duas espadas.",
+   "icon": "sword",
+   "classId": "warrior",
+   "spec": "berserker",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "w_berserker_1"
+   },
+   "weapons": [
+    "dual_swords"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "basicDamage",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "w_berserker_3",
+   "name": "Fúria Crescente",
+   "description": "Por nível: +0,7% velocidade de ataque por golpe seguido no mesmo alvo (até 5).",
+   "icon": "wind",
+   "classId": "warrior",
+   "spec": "berserker",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "w_berserker_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "frenzy",
+     "value": 0.007
+    }
+   ]
+  },
+  {
+   "id": "w_berserker_4",
+   "name": "Talho Voraz",
+   "description": "Por nível: +0,8% do dano causado volta como vida; Talho Carmesim: +12% potência.",
+   "icon": "fang",
+   "classId": "warrior",
+   "spec": "berserker",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "w_berserker_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "lifeSteal",
+     "value": 0.008
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "w_cleave",
+     "field": "power",
+     "op": "mul",
+     "value": 0.12
+    }
+   ]
+  },
+  {
+   "id": "w_berserker_5",
+   "name": "Ira Sem Fim",
+   "description": "+8% ataque físico; +5% velocidade de ataque; −10% defesa física.",
+   "icon": "skull",
+   "classId": "warrior",
+   "spec": "berserker",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "w_berserker_4",
+    "proficiency": 7
+   },
+   "mods": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 0.08
+    },
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": 0.05
+    },
+    {
+     "stat": "def",
+     "op": "mul",
+     "value": -0.1
+    }
+   ]
+  },
+  {
+   "id": "w_swordsman_1",
+   "name": "Postura Longa",
+   "description": "Por nível: +1% chance de crítico.",
+   "icon": "eye",
+   "classId": "warrior",
+   "spec": "swordsman",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.01
+    }
+   ]
+  },
+  {
+   "id": "w_swordsman_2",
+   "name": "Gume Preciso",
+   "description": "Por nível: +8% dano crítico. Só com espada longa.",
+   "icon": "star",
+   "classId": "warrior",
+   "spec": "swordsman",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "w_swordsman_1"
+   },
+   "weapons": [
+    "longsword"
+   ],
+   "mods": [
+    {
+     "stat": "critDmg",
+     "op": "add",
+     "value": 0.08
+    }
+   ]
+  },
+  {
+   "id": "w_swordsman_3",
+   "name": "Corte Amplo",
+   "description": "Por nível: Talho Carmesim: +6 área; Impacto de Aço: +10% potência.",
+   "icon": "burst",
+   "classId": "warrior",
+   "spec": "swordsman",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "w_swordsman_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "w_cleave",
+     "field": "aoe",
+     "op": "add",
+     "value": 6
+    },
+    {
+     "skill": "w_crush",
+     "field": "power",
+     "op": "mul",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "w_swordsman_4",
+   "name": "Lâmina Veloz",
+   "description": "Por nível: +3% velocidade de ataque; +1% chance de crítico. Só com espada longa.",
+   "icon": "wind",
+   "classId": "warrior",
+   "spec": "swordsman",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "w_swordsman_3",
+    "proficiency": 4
+   },
+   "weapons": [
+    "longsword"
+   ],
+   "mods": [
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": 0.03
+    },
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.01
+    }
+   ]
+  },
+  {
+   "id": "w_swordsman_5",
+   "name": "Corte Definitivo",
+   "description": "+4% chance de crítico; +20% dano contra alvos abaixo de 35% de vida.",
+   "icon": "skull",
+   "classId": "warrior",
+   "spec": "swordsman",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "w_swordsman_4",
+    "proficiency": 7
+   },
+   "mods": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.04
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "executeDamage",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "w_lancer_1",
+   "name": "Haste Firme",
+   "description": "Por nível: +1,5% penetração de defesa.",
+   "icon": "pierce",
+   "classId": "warrior",
+   "spec": "lancer",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "penetration",
+     "op": "add",
+     "value": 0.015
+    }
+   ]
+  },
+  {
+   "id": "w_lancer_2",
+   "name": "Alcance de Lança",
+   "description": "Por nível: +3 px de alcance. Só com lança e alabarda.",
+   "icon": "arrow",
+   "classId": "warrior",
+   "spec": "lancer",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "w_lancer_1"
+   },
+   "weapons": [
+    "spear",
+    "halberd"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "rangeBonus",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "w_lancer_3",
+   "name": "Estocada Profunda",
+   "description": "Por nível: Estocada Longa: +12% potência; Estocada Longa: −0,5 s recarga.",
+   "icon": "pierce",
+   "classId": "warrior",
+   "spec": "lancer",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "w_lancer_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "w_spear",
+     "field": "power",
+     "op": "mul",
+     "value": 0.12
+    },
+    {
+     "skill": "w_spear",
+     "field": "cooldown",
+     "op": "add",
+     "value": -0.5
+    }
+   ]
+  },
+  {
+   "id": "w_lancer_4",
+   "name": "Muralha de Pontas",
+   "description": "Por nível: +10% duração de atordoar, congelar, lentidão e provocação; Investida: −1,5 s recarga.",
+   "icon": "thorns",
+   "classId": "warrior",
+   "spec": "lancer",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "w_lancer_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "ccDuration",
+     "value": 0.1
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "w_charge",
+     "field": "cooldown",
+     "op": "add",
+     "value": -1.5
+    }
+   ]
+  },
+  {
+   "id": "w_lancer_5",
+   "name": "Perfuração Total",
+   "description": "+8% penetração de defesa; +10% dano em alvo único; +6 px de alcance. Só com lança e alabarda.",
+   "icon": "pierce",
+   "classId": "warrior",
+   "spec": "lancer",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "w_lancer_4",
+    "proficiency": 7
+   },
+   "weapons": [
+    "spear",
+    "halberd"
+   ],
+   "mods": [
+    {
+     "stat": "penetration",
+     "op": "add",
+     "value": 0.08
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "singleDamage",
+     "value": 0.1
+    },
+    {
+     "key": "rangeBonus",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "w_colossus_1",
+   "name": "Corpo de Pedra",
+   "description": "Por nível: +3% vida máxima.",
+   "icon": "heart",
+   "classId": "warrior",
+   "spec": "colossus",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "maxHp",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "w_colossus_2",
+   "name": "Peso do Aço",
+   "description": "Por nível: +5% dano físico. Só com machado e martelo.",
+   "icon": "sword",
+   "classId": "warrior",
+   "spec": "colossus",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "w_colossus_1"
+   },
+   "weapons": [
+    "axe",
+    "hammer"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "physDamage",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "w_colossus_3",
+   "name": "Terremoto",
+   "description": "Por nível: +10% duração de atordoar, congelar, lentidão e provocação; Impacto de Aço: +8 área.",
+   "icon": "burst",
+   "classId": "warrior",
+   "spec": "colossus",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "w_colossus_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "ccDuration",
+     "value": 0.1
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "w_crush",
+     "field": "aoe",
+     "op": "add",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "id": "w_colossus_4",
+   "name": "Inabalável",
+   "description": "Por nível: +1 regeneração de vida/s; +2% de redução do dano recebido.",
+   "icon": "shield",
+   "classId": "warrior",
+   "spec": "colossus",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "w_colossus_3",
+    "proficiency": 4
+   },
+   "mods": [
+    {
+     "stat": "hpRegen",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "damageReduction",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "w_colossus_5",
+   "name": "Golpe Titânico",
+   "description": "−5% velocidade de ataque; +10% dano contra chefes; Golpe de Ruptura: +15% potência.",
+   "icon": "crown",
+   "classId": "warrior",
+   "spec": "colossus",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "w_colossus_4",
+    "proficiency": 7
+   },
+   "mods": [
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": -0.05
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "bossDamage",
+     "value": 0.1
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "w_heavy",
+     "field": "power",
+     "op": "mul",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "w_duelist_1",
+   "name": "Pés Leves",
+   "description": "Por nível: +1% esquiva.",
+   "icon": "feather",
+   "classId": "warrior",
+   "spec": "duelist",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "dodge",
+     "op": "add",
+     "value": 0.01
+    }
+   ]
+  },
+  {
+   "id": "w_duelist_2",
+   "name": "Esgrima",
+   "description": "Por nível: +1% precisão; +0,8% chance de crítico. Só com espada de uma mão.",
+   "icon": "eye",
+   "classId": "warrior",
+   "spec": "duelist",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "w_duelist_1"
+   },
+   "weapons": [
+    "one_hand_sword"
+   ],
+   "mods": [
+    {
+     "stat": "accuracy",
+     "op": "add",
+     "value": 0.01
+    },
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "w_duelist_3",
+   "name": "Riposte",
+   "description": "Por nível: +10% de chance de contra-atacar ao bloquear.",
+   "icon": "buckler",
+   "classId": "warrior",
+   "spec": "duelist",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "w_duelist_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "counterChance",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "w_duelist_4",
+   "name": "Finta",
+   "description": "Por nível: +1% esquiva; Contra-ataque: +15% reflexo.",
+   "icon": "feather",
+   "classId": "warrior",
+   "spec": "duelist",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "w_duelist_3",
+    "proficiency": 4
+   },
+   "mods": [
+    {
+     "stat": "dodge",
+     "op": "add",
+     "value": 0.01
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "w_reprisal",
+     "field": "reflect",
+     "op": "add",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "w_duelist_5",
+   "name": "Duelo Mortal",
+   "description": "+3% esquiva; +30% dano do primeiro golpe em alvo com vida cheia; +10% dano em alvo único.",
+   "icon": "skull",
+   "classId": "warrior",
+   "spec": "duelist",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "w_duelist_4",
+    "proficiency": 7
+   },
+   "mods": [
+    {
+     "stat": "dodge",
+     "op": "add",
+     "value": 0.03
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "firstStrike",
+     "value": 0.3
+    },
+    {
+     "key": "singleDamage",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "m_pyromancer_1",
+   "name": "Chama Interior",
+   "description": "Por nível: +3% ataque mágico.",
+   "icon": "flame",
+   "classId": "mage",
+   "spec": "pyromancer",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "matk",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "m_pyromancer_2",
+   "name": "Combustível",
+   "description": "Por nível: +6% dano de queimadura e sangramento.",
+   "icon": "flame",
+   "classId": "mage",
+   "spec": "pyromancer",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "m_pyromancer_1"
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "dotDamage",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "m_pyromancer_3",
+   "name": "Bola Incandescente",
+   "description": "Por nível: Bola de Fogo: +12% potência; Bola de Fogo: +4 área.",
+   "icon": "flame",
+   "classId": "mage",
+   "spec": "pyromancer",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "m_pyromancer_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "m_fireball",
+     "field": "power",
+     "op": "mul",
+     "value": 0.12
+    },
+    {
+     "skill": "m_fireball",
+     "field": "aoe",
+     "op": "add",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "m_pyromancer_4",
+   "name": "Inferno",
+   "description": "Por nível: Meteoro Carmesim: −2 s recarga; Meteoro Carmesim: +10% potência.",
+   "icon": "burst",
+   "classId": "mage",
+   "spec": "pyromancer",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "m_pyromancer_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "m_meteor",
+     "field": "cooldown",
+     "op": "add",
+     "value": -2
+    },
+    {
+     "skill": "m_meteor",
+     "field": "power",
+     "op": "mul",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "m_pyromancer_5",
+   "name": "Coração Vulcânico",
+   "description": "+25% dano de queimadura e sangramento; +10% dano em área; +5% dano elemental.",
+   "icon": "flame",
+   "classId": "mage",
+   "spec": "pyromancer",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "m_pyromancer_4",
+    "proficiency": 7
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "dotDamage",
+     "value": 0.25
+    },
+    {
+     "key": "aoeDamage",
+     "value": 0.1
+    },
+    {
+     "key": "elementalDamage",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "m_cryomancer_1",
+   "name": "Pele Fria",
+   "description": "Por nível: +4% defesa mágica.",
+   "icon": "ward",
+   "classId": "mage",
+   "spec": "cryomancer",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "res",
+     "op": "mul",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "m_cryomancer_2",
+   "name": "Toque Glacial",
+   "description": "Por nível: +6% duração de atordoar, congelar, lentidão e provocação.",
+   "icon": "elements",
+   "classId": "mage",
+   "spec": "cryomancer",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "m_cryomancer_1"
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "ccDuration",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "m_cryomancer_3",
+   "name": "Lança Cortante",
+   "description": "Por nível: Lança de Gelo: +12% potência; Lança de Gelo: −0,5 s recarga.",
+   "icon": "pierce",
+   "classId": "mage",
+   "spec": "cryomancer",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "m_cryomancer_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "m_ice",
+     "field": "power",
+     "op": "mul",
+     "value": 0.12
+    },
+    {
+     "skill": "m_ice",
+     "field": "cooldown",
+     "op": "add",
+     "value": -0.5
+    }
+   ]
+  },
+  {
+   "id": "m_cryomancer_4",
+   "name": "Nevasca",
+   "description": "Por nível: Nova Glacial: +8 área; Nova Glacial: −1 s recarga.",
+   "icon": "burst",
+   "classId": "mage",
+   "spec": "cryomancer",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "m_cryomancer_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "m_frostnova",
+     "field": "aoe",
+     "op": "add",
+     "value": 8
+    },
+    {
+     "skill": "m_frostnova",
+     "field": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "m_cryomancer_5",
+   "name": "Inverno Eterno",
+   "description": "+25% duração de atordoar, congelar, lentidão e provocação; +5% de redução do dano recebido; +10% dano contra alvos abaixo de 35% de vida.",
+   "icon": "elements",
+   "classId": "mage",
+   "spec": "cryomancer",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "m_cryomancer_4",
+    "proficiency": 7
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "ccDuration",
+     "value": 0.25
+    },
+    {
+     "key": "damageReduction",
+     "value": 0.05
+    },
+    {
+     "key": "executeDamage",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "m_geomancer_1",
+   "name": "Raiz de Pedra",
+   "description": "Por nível: +5% defesa física.",
+   "icon": "shield",
+   "classId": "mage",
+   "spec": "geomancer",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "def",
+     "op": "mul",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "m_geomancer_2",
+   "name": "Pele de Rocha",
+   "description": "Por nível: +6% força dos escudos.",
+   "icon": "aegis",
+   "classId": "mage",
+   "spec": "geomancer",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "m_geomancer_1"
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "shieldPower",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "m_geomancer_3",
+   "name": "Abalo",
+   "description": "Por nível: Erupção de Terra: +12% potência; Erupção de Terra: +6 área.",
+   "icon": "burst",
+   "classId": "mage",
+   "spec": "geomancer",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "m_geomancer_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "m_earth",
+     "field": "power",
+     "op": "mul",
+     "value": 0.12
+    },
+    {
+     "skill": "m_earth",
+     "field": "aoe",
+     "op": "add",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": "m_geomancer_4",
+   "name": "Fortaleza",
+   "description": "Por nível: Proteção de Pedra: +15% força dos efeitos; Proteção de Pedra: −1,5 s recarga.",
+   "icon": "aegis",
+   "classId": "mage",
+   "spec": "geomancer",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "m_geomancer_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "m_stoneguard",
+     "field": "effectPower",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "skill": "m_stoneguard",
+     "field": "cooldown",
+     "op": "add",
+     "value": -1.5
+    }
+   ]
+  },
+  {
+   "id": "m_geomancer_5",
+   "name": "Coração da Montanha",
+   "description": "+10% vida máxima; +5% de redução do dano recebido; +10% duração de atordoar, congelar, lentidão e provocação.",
+   "icon": "heart",
+   "classId": "mage",
+   "spec": "geomancer",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "m_geomancer_4",
+    "proficiency": 7
+   },
+   "mods": [
+    {
+     "stat": "maxHp",
+     "op": "mul",
+     "value": 0.1
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "damageReduction",
+     "value": 0.05
+    },
+    {
+     "key": "ccDuration",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "m_aeromancer_1",
+   "name": "Brisa",
+   "description": "Por nível: +0,8% redução de recarga.",
+   "icon": "wind",
+   "classId": "mage",
+   "spec": "aeromancer",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "m_aeromancer_2",
+   "name": "Corrente Ascendente",
+   "description": "Por nível: +3 velocidade de movimento; +0,4% redução de recarga.",
+   "icon": "boot",
+   "classId": "mage",
+   "spec": "aeromancer",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "m_aeromancer_1"
+   },
+   "mods": [
+    {
+     "stat": "moveSpeed",
+     "op": "add",
+     "value": 3
+    },
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.004
+    }
+   ]
+  },
+  {
+   "id": "m_aeromancer_3",
+   "name": "Lâmina Dupla",
+   "description": "Por nível: Lâmina de Vento: +1 alvos; Lâmina de Vento: +8% potência.",
+   "icon": "wind",
+   "classId": "mage",
+   "spec": "aeromancer",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "m_aeromancer_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "m_wind",
+     "field": "maxTargets",
+     "op": "add",
+     "value": 1
+    },
+    {
+     "skill": "m_wind",
+     "field": "power",
+     "op": "mul",
+     "value": 0.08
+    }
+   ]
+  },
+  {
+   "id": "m_aeromancer_4",
+   "name": "Olho do Furacão",
+   "description": "Por nível: Tempestade: +10 área; Tempestade: −2 s recarga.",
+   "icon": "burst",
+   "classId": "mage",
+   "spec": "aeromancer",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "m_aeromancer_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "m_storm",
+     "field": "aoe",
+     "op": "add",
+     "value": 10
+    },
+    {
+     "skill": "m_storm",
+     "field": "cooldown",
+     "op": "add",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "m_aeromancer_5",
+   "name": "Tempestade Viva",
+   "description": "+5% redução de recarga; +10% dano de habilidades; +1 alvo extra em habilidades de vários alvos.",
+   "icon": "elements",
+   "classId": "mage",
+   "spec": "aeromancer",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "m_aeromancer_4",
+    "proficiency": 7
+   },
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.05
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "skillDamage",
+     "value": 0.1
+    },
+    {
+     "key": "extraTargets",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "m_arcanist_1",
+   "name": "Mente Arcana",
+   "description": "Por nível: +5% mana máxima.",
+   "icon": "drop",
+   "classId": "mage",
+   "spec": "arcanist",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "maxMp",
+     "op": "mul",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "m_arcanist_2",
+   "name": "Eficiência",
+   "description": "Por nível: +3% de custo de mana a menos; +3% dano mágico.",
+   "icon": "drop",
+   "classId": "mage",
+   "spec": "arcanist",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "m_arcanist_1"
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "manaCost",
+     "value": 0.03
+    },
+    {
+     "key": "magicDamage",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "m_arcanist_3",
+   "name": "Dardo Duplo",
+   "description": "Por nível: Dardo Arcano: +15% potência; Dardo Arcano: −0,3 s recarga.",
+   "icon": "orb",
+   "classId": "mage",
+   "spec": "arcanist",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "m_arcanist_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "m_arcanebolt",
+     "field": "power",
+     "op": "mul",
+     "value": 0.15
+    },
+    {
+     "skill": "m_arcanebolt",
+     "field": "cooldown",
+     "op": "add",
+     "value": -0.3
+    }
+   ]
+  },
+  {
+   "id": "m_arcanist_4",
+   "name": "Escudo Vivo",
+   "description": "Por nível: +5% força dos escudos; Escudo de Mana: +15% força dos efeitos.",
+   "icon": "manaShield",
+   "classId": "mage",
+   "spec": "arcanist",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "m_arcanist_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "shieldPower",
+     "value": 0.05
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "m_manashield",
+     "field": "effectPower",
+     "op": "add",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "m_arcanist_5",
+   "name": "Domínio Arcano",
+   "description": "Ganha 5% da mana máxima como ataque mágico; +2% da mana máxima ao derrotar um inimigo; +12% dano de habilidades.",
+   "icon": "orb",
+   "classId": "mage",
+   "spec": "arcanist",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "m_arcanist_4",
+    "proficiency": 7
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "manaOnKill",
+     "value": 0.02
+    },
+    {
+     "key": "skillDamage",
+     "value": 0.12
+    }
+   ],
+   "converts": [
+    {
+     "from": "maxMp",
+     "to": "matk",
+     "ratio": 0.05
+    }
+   ]
+  },
+  {
+   "id": "m_elementalist_1",
+   "name": "Afinidade",
+   "description": "Por nível: +3% dano elemental.",
+   "icon": "elements",
+   "classId": "mage",
+   "spec": "elementalist",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "elementalDamage",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "m_elementalist_2",
+   "name": "Reação",
+   "description": "Por nível: +8% dano das reações elementais.",
+   "icon": "elements",
+   "classId": "mage",
+   "spec": "elementalist",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "m_elementalist_1"
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "elementalReaction",
+     "value": 0.08
+    }
+   ]
+  },
+  {
+   "id": "m_elementalist_3",
+   "name": "Ciclo Elemental",
+   "description": "Por nível: +1% redução de recarga; +3% dano elemental.",
+   "icon": "hourglass",
+   "classId": "mage",
+   "spec": "elementalist",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "m_elementalist_2",
+    "proficiency": 2
+   },
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.01
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "elementalDamage",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "m_elementalist_4",
+   "name": "Harmonia",
+   "description": "Por nível: +12% dano das reações elementais; +5% raio das áreas.",
+   "icon": "elements",
+   "classId": "mage",
+   "spec": "elementalist",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "m_elementalist_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "elementalReaction",
+     "value": 0.12
+    },
+    {
+     "key": "aoeRadius",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "m_elementalist_5",
+   "name": "Quatro Pilares",
+   "description": "+5% resistência a fogo; +5% resistência a gelo; +5% resistência a terra; +5% resistência a vento; +5% resistência a tempestade; +5% resistência arcana; +5% resistência sagrada; +10% dano elemental; +20% dano das reações elementais.",
+   "icon": "elements",
+   "classId": "mage",
+   "spec": "elementalist",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "m_elementalist_4",
+    "proficiency": 7
+   },
+   "mods": [
+    {
+     "stat": "resFire",
+     "op": "add",
+     "value": 0.05
+    },
+    {
+     "stat": "resFrost",
+     "op": "add",
+     "value": 0.05
+    },
+    {
+     "stat": "resEarth",
+     "op": "add",
+     "value": 0.05
+    },
+    {
+     "stat": "resWind",
+     "op": "add",
+     "value": 0.05
+    },
+    {
+     "stat": "resStorm",
+     "op": "add",
+     "value": 0.05
+    },
+    {
+     "stat": "resArcane",
+     "op": "add",
+     "value": 0.05
+    },
+    {
+     "stat": "resHoly",
+     "op": "add",
+     "value": 0.05
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "elementalDamage",
+     "value": 0.1
+    },
+    {
+     "key": "elementalReaction",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "a_marksman_1",
+   "name": "Olho Treinado",
+   "description": "Por nível: +1% precisão; +0,6% chance de crítico.",
+   "icon": "eye",
+   "classId": "archer",
+   "spec": "marksman",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "accuracy",
+     "op": "add",
+     "value": 0.01
+    },
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.006
+    }
+   ]
+  },
+  {
+   "id": "a_marksman_2",
+   "name": "Mira Firme",
+   "description": "Por nível: +8% dano crítico. Só com precisão e crítico.",
+   "icon": "star",
+   "classId": "archer",
+   "spec": "marksman",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "a_marksman_1"
+   },
+   "weapons": [
+    "longbow"
+   ],
+   "mods": [
+    {
+     "stat": "critDmg",
+     "op": "add",
+     "value": 0.08
+    }
+   ]
+  },
+  {
+   "id": "a_marksman_3",
+   "name": "Tiro Certeiro",
+   "description": "Por nível: Tiro de Precisão: +15% potência.",
+   "icon": "arrow",
+   "classId": "archer",
+   "spec": "marksman",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "a_marksman_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "a_precision",
+     "field": "power",
+     "op": "mul",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "a_marksman_4",
+   "name": "Flecha Rompe-Couraça",
+   "description": "Por nível: +3% penetração de defesa; Flecha Perfurante: +12% potência.",
+   "icon": "pierce",
+   "classId": "archer",
+   "spec": "marksman",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "a_marksman_3",
+    "proficiency": 4
+   },
+   "mods": [
+    {
+     "stat": "penetration",
+     "op": "add",
+     "value": 0.03
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "a_piercing",
+     "field": "power",
+     "op": "mul",
+     "value": 0.12
+    }
+   ]
+  },
+  {
+   "id": "a_marksman_5",
+   "name": "Tiro Mortal",
+   "description": "+5% chance de crítico; +20% dano crítico; +8% dano em alvo único.",
+   "icon": "skull",
+   "classId": "archer",
+   "spec": "marksman",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "a_marksman_4",
+    "proficiency": 7
+   },
+   "mods": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.05
+    },
+    {
+     "stat": "critDmg",
+     "op": "add",
+     "value": 0.2
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "singleDamage",
+     "value": 0.08
+    }
+   ]
+  },
+  {
+   "id": "a_hunter_1",
+   "name": "Aljava Cheia",
+   "description": "Por nível: +2% velocidade de ataque.",
+   "icon": "wind",
+   "classId": "archer",
+   "spec": "hunter",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "a_hunter_2",
+   "name": "Disparo Rápido",
+   "description": "Por nível: +5% dano do ataque básico. Só com disparos múltiplos.",
+   "icon": "arrow",
+   "classId": "archer",
+   "spec": "hunter",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "a_hunter_1"
+   },
+   "weapons": [
+    "shortbow"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "basicDamage",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "a_hunter_3",
+   "name": "Rajada Ampla",
+   "description": "Por nível: Rajada Tripla: +1 alvos.",
+   "icon": "burst",
+   "classId": "archer",
+   "spec": "hunter",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "a_hunter_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "a_multishot",
+     "field": "maxTargets",
+     "op": "add",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "a_hunter_4",
+   "name": "Chuva Densa",
+   "description": "Por nível: Chuva de Flechas: +10 área; Chuva de Flechas: +10% potência.",
+   "icon": "burst",
+   "classId": "archer",
+   "spec": "hunter",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "a_hunter_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "a_rain",
+     "field": "aoe",
+     "op": "add",
+     "value": 10
+    },
+    {
+     "skill": "a_rain",
+     "field": "power",
+     "op": "mul",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "a_hunter_5",
+   "name": "Matilha de Flechas",
+   "description": "+15% dano em área; +1 alvo extra em habilidades de vários alvos; Marca do Caçador: −2 s recarga.",
+   "icon": "arrow",
+   "classId": "archer",
+   "spec": "hunter",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "a_hunter_4",
+    "proficiency": 7
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "aoeDamage",
+     "value": 0.15
+    },
+    {
+     "key": "extraTargets",
+     "value": 1
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "a_mark",
+     "field": "cooldown",
+     "op": "add",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "a_crossbowman_1",
+   "name": "Corda Tensa",
+   "description": "Por nível: +3% ataque físico.",
+   "icon": "sword",
+   "classId": "archer",
+   "spec": "crossbowman",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "a_crossbowman_2",
+   "name": "Virote Pesado",
+   "description": "Por nível: +5% dano físico. Só com ataques pesados.",
+   "icon": "pierce",
+   "classId": "archer",
+   "spec": "crossbowman",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "a_crossbowman_1"
+   },
+   "weapons": [
+    "crossbow"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "physDamage",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "a_crossbowman_3",
+   "name": "Recarga Treinada",
+   "description": "Por nível: Flecha Perfurante: −1 s recarga.",
+   "icon": "hourglass",
+   "classId": "archer",
+   "spec": "crossbowman",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "a_crossbowman_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "a_piercing",
+     "field": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "a_crossbowman_4",
+   "name": "Impacto",
+   "description": "Por nível: +8% duração de atordoar, congelar, lentidão e provocação; +6% dano contra chefes.",
+   "icon": "crown",
+   "classId": "archer",
+   "spec": "crossbowman",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "a_crossbowman_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "ccDuration",
+     "value": 0.08
+    },
+    {
+     "key": "bossDamage",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "a_crossbowman_5",
+   "name": "Balestra de Cerco",
+   "description": "+6% penetração de defesa; −5% velocidade de ataque; +15% dano contra chefes.",
+   "icon": "crown",
+   "classId": "archer",
+   "spec": "crossbowman",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "a_crossbowman_4",
+    "proficiency": 7
+   },
+   "mods": [
+    {
+     "stat": "penetration",
+     "op": "add",
+     "value": 0.06
+    },
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": -0.05
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "bossDamage",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "a_tracker_1",
+   "name": "Leitor de Rastros",
+   "description": "Por nível: +4% dano contra elites.",
+   "icon": "eye",
+   "classId": "archer",
+   "spec": "tracker",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "eliteDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "a_tracker_2",
+   "name": "Laço",
+   "description": "Por nível: +6% duração de atordoar, congelar, lentidão e provocação.",
+   "icon": "thorns",
+   "classId": "archer",
+   "spec": "tracker",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "a_tracker_1"
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "ccDuration",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "a_tracker_3",
+   "name": "Espinhos Afiados",
+   "description": "Por nível: Armadilha de Espinhos: +15% potência; Armadilha de Espinhos: −1,5 s recarga.",
+   "icon": "thorns",
+   "classId": "archer",
+   "spec": "tracker",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "a_tracker_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "a_trap",
+     "field": "power",
+     "op": "mul",
+     "value": 0.15
+    },
+    {
+     "skill": "a_trap",
+     "field": "cooldown",
+     "op": "add",
+     "value": -1.5
+    }
+   ]
+  },
+  {
+   "id": "a_tracker_4",
+   "name": "Marca Profunda",
+   "description": "Por nível: Marca do Caçador: +25% duração dos efeitos; Marca do Caçador: −2 s recarga.",
+   "icon": "eye",
+   "classId": "archer",
+   "spec": "tracker",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "a_tracker_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "a_mark",
+     "field": "effectDuration",
+     "op": "add",
+     "value": 0.25
+    },
+    {
+     "skill": "a_mark",
+     "field": "cooldown",
+     "op": "add",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "a_tracker_5",
+   "name": "Senhor das Armadilhas",
+   "description": "+20% duração de atordoar, congelar, lentidão e provocação; +10% dano contra alvos abaixo de 35% de vida; Armadilha de Espinhos: +10 área.",
+   "icon": "thorns",
+   "classId": "archer",
+   "spec": "tracker",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "a_tracker_4",
+    "proficiency": 7
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "ccDuration",
+     "value": 0.2
+    },
+    {
+     "key": "executeDamage",
+     "value": 0.1
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "a_trap",
+     "field": "aoe",
+     "op": "add",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "id": "a_ranger_1",
+   "name": "Passo Ágil",
+   "description": "Por nível: +3 velocidade de movimento.",
+   "icon": "boot",
+   "classId": "archer",
+   "spec": "ranger",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "moveSpeed",
+     "op": "add",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "a_ranger_2",
+   "name": "Instinto",
+   "description": "Por nível: +1% esquiva.",
+   "icon": "feather",
+   "classId": "archer",
+   "spec": "ranger",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "a_ranger_1"
+   },
+   "mods": [
+    {
+     "stat": "dodge",
+     "op": "add",
+     "value": 0.01
+    }
+   ]
+  },
+  {
+   "id": "a_ranger_3",
+   "name": "Salto Treinado",
+   "description": "Por nível: Salto Evasivo: −1,5 s recarga.",
+   "icon": "feather",
+   "classId": "archer",
+   "spec": "ranger",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "a_ranger_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "a_evade",
+     "field": "cooldown",
+     "op": "add",
+     "value": -1.5
+    }
+   ]
+  },
+  {
+   "id": "a_ranger_4",
+   "name": "Corrida",
+   "description": "Por nível: +3% velocidade de ataque; +1% esquiva.",
+   "icon": "wind",
+   "classId": "archer",
+   "spec": "ranger",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "a_ranger_3",
+    "proficiency": 4
+   },
+   "mods": [
+    {
+     "stat": "haste",
+     "op": "add",
+     "value": 0.03
+    },
+    {
+     "stat": "dodge",
+     "op": "add",
+     "value": 0.01
+    }
+   ]
+  },
+  {
+   "id": "a_ranger_5",
+   "name": "Vento nos Pés",
+   "description": "+4% esquiva; +20% dano do primeiro golpe em alvo com vida cheia; +30% regeneração entre ondas.",
+   "icon": "boot",
+   "classId": "archer",
+   "spec": "ranger",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "a_ranger_4",
+    "proficiency": 7
+   },
+   "mods": [
+    {
+     "stat": "dodge",
+     "op": "add",
+     "value": 0.04
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "firstStrike",
+     "value": 0.2
+    },
+    {
+     "key": "waveRecovery",
+     "value": 0.3
+    }
+   ]
+  },
+  {
+   "id": "a_mystic_archer_1",
+   "name": "Ponta Rúnica",
+   "description": "Por nível: +3% dano elemental.",
+   "icon": "elements",
+   "classId": "archer",
+   "spec": "mystic_archer",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "elementalDamage",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "a_mystic_archer_2",
+   "name": "Seta Flamejante",
+   "description": "Por nível: +5% dano de queimadura e sangramento; Flecha Incendiária: +10% potência.",
+   "icon": "flame",
+   "classId": "archer",
+   "spec": "mystic_archer",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "a_mystic_archer_1"
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "dotDamage",
+     "value": 0.05
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "a_firearrow",
+     "field": "power",
+     "op": "mul",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "a_mystic_archer_3",
+   "name": "Seta Gélida",
+   "description": "Por nível: Flecha Glacial: +12% potência.",
+   "icon": "elements",
+   "classId": "archer",
+   "spec": "mystic_archer",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "a_mystic_archer_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "a_icearrow",
+     "field": "power",
+     "op": "mul",
+     "value": 0.12
+    }
+   ]
+  },
+  {
+   "id": "a_mystic_archer_4",
+   "name": "Reação Mística",
+   "description": "Por nível: +10% dano das reações elementais. Só com flechas elementais.",
+   "icon": "elements",
+   "classId": "archer",
+   "spec": "mystic_archer",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "a_mystic_archer_3",
+    "proficiency": 4
+   },
+   "weapons": [
+    "mystic_bow"
+   ],
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "elementalReaction",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "a_mystic_archer_5",
+   "name": "Arqueiro Arcano",
+   "description": "+12% dano elemental; +15% dano das reações elementais; +5% raio das áreas.",
+   "icon": "elements",
+   "classId": "archer",
+   "spec": "mystic_archer",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "a_mystic_archer_4",
+    "proficiency": 7
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "elementalDamage",
+     "value": 0.12
+    },
+    {
+     "key": "elementalReaction",
+     "value": 0.15
+    },
+    {
+     "key": "aoeRadius",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "h_priest_1",
+   "name": "Prece",
+   "description": "Por nível: +4% cura realizada.",
+   "icon": "cross",
+   "classId": "healer",
+   "spec": "priest",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healPower",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "h_priest_2",
+   "name": "Mãos de Luz",
+   "description": "Por nível: Luz Restauradora: +10% potência.",
+   "icon": "cross",
+   "classId": "healer",
+   "spec": "priest",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "h_priest_1"
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "h_heal",
+     "field": "power",
+     "op": "mul",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "h_priest_3",
+   "name": "Onda Abençoada",
+   "description": "Por nível: Onda de Graça: +12% potência; Onda de Graça: −1 s recarga.",
+   "icon": "cross",
+   "classId": "healer",
+   "spec": "priest",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "h_priest_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "h_groupheal",
+     "field": "power",
+     "op": "mul",
+     "value": 0.12
+    },
+    {
+     "skill": "h_groupheal",
+     "field": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "h_priest_4",
+   "name": "Milagre",
+   "description": "Por nível: +5% cura recebida; +5% da cura excedente vira escudo.",
+   "icon": "heart",
+   "classId": "healer",
+   "spec": "priest",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "h_priest_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healTaken",
+     "value": 0.05
+    },
+    {
+     "key": "overhealShield",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "h_priest_5",
+   "name": "Santo Remédio",
+   "description": "+20% cura realizada; Luz Restauradora: −1 s recarga.",
+   "icon": "cross",
+   "classId": "healer",
+   "spec": "priest",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "h_priest_4",
+    "proficiency": 7
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healPower",
+     "value": 0.2
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "h_heal",
+     "field": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "h_oracle_1",
+   "name": "Visão",
+   "description": "Por nível: +0,8% redução de recarga.",
+   "icon": "hourglass",
+   "classId": "healer",
+   "spec": "oracle",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.008
+    }
+   ]
+  },
+  {
+   "id": "h_oracle_2",
+   "name": "Presságio",
+   "description": "Por nível: +6% duração de bênçãos, guardas e escudos.",
+   "icon": "sun",
+   "classId": "healer",
+   "spec": "oracle",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "h_oracle_1"
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "buffDuration",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "h_oracle_3",
+   "name": "Alvorada",
+   "description": "Por nível: Bênção da Alvorada: −3 s recarga; Bênção da Alvorada: +15% força dos efeitos.",
+   "icon": "sun",
+   "classId": "healer",
+   "spec": "oracle",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "h_oracle_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "h_bless",
+     "field": "cooldown",
+     "op": "add",
+     "value": -3
+    },
+    {
+     "skill": "h_bless",
+     "field": "effectPower",
+     "op": "add",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "h_oracle_4",
+   "name": "Purificação Ágil",
+   "description": "Por nível: +4% cura recebida; Purificação: −3 s recarga.",
+   "icon": "cross",
+   "classId": "healer",
+   "spec": "oracle",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "h_oracle_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healTaken",
+     "value": 0.04
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "h_purify",
+     "field": "cooldown",
+     "op": "add",
+     "value": -3
+    }
+   ]
+  },
+  {
+   "id": "h_oracle_5",
+   "name": "Profecia",
+   "description": "+4% redução de recarga; +25% duração de bênçãos, guardas e escudos; +6% dano de habilidades.",
+   "icon": "sun",
+   "classId": "healer",
+   "spec": "oracle",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "h_oracle_4",
+    "proficiency": 7
+   },
+   "mods": [
+    {
+     "stat": "cdr",
+     "op": "add",
+     "value": 0.04
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "buffDuration",
+     "value": 0.25
+    },
+    {
+     "key": "skillDamage",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "h_inquisitor_1",
+   "name": "Fé Armada",
+   "description": "Por nível: +3% ataque mágico.",
+   "icon": "orb",
+   "classId": "healer",
+   "spec": "inquisitor",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "matk",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "h_inquisitor_2",
+   "name": "Clarão Intenso",
+   "description": "Por nível: Clarão Sagrado: +10% potência.",
+   "icon": "sun",
+   "classId": "healer",
+   "spec": "inquisitor",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "h_inquisitor_1"
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "h_smite",
+     "field": "power",
+     "op": "mul",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "h_inquisitor_3",
+   "name": "Julgamento Veloz",
+   "description": "Por nível: Julgamento: −2 s recarga; Julgamento: +8% potência.",
+   "icon": "burst",
+   "classId": "healer",
+   "spec": "inquisitor",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "h_inquisitor_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "h_judgment",
+     "field": "cooldown",
+     "op": "add",
+     "value": -2
+    },
+    {
+     "skill": "h_judgment",
+     "field": "power",
+     "op": "mul",
+     "value": 0.08
+    }
+   ]
+  },
+  {
+   "id": "h_inquisitor_4",
+   "name": "Zelo",
+   "description": "Por nível: +6% dano em área; +4% dano mágico.",
+   "icon": "burst",
+   "classId": "healer",
+   "spec": "inquisitor",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "h_inquisitor_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "aoeDamage",
+     "value": 0.06
+    },
+    {
+     "key": "magicDamage",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "h_inquisitor_5",
+   "name": "Martelo dos Céus",
+   "description": "+12% dano mágico; +12% dano em área; −15% cura realizada.",
+   "icon": "crown",
+   "classId": "healer",
+   "spec": "inquisitor",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "h_inquisitor_4",
+    "proficiency": 7
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "magicDamage",
+     "value": 0.12
+    },
+    {
+     "key": "aoeDamage",
+     "value": 0.12
+    },
+    {
+     "key": "healPower",
+     "value": -0.15
+    }
+   ]
+  },
+  {
+   "id": "h_divine_guardian_1",
+   "name": "Fé Sólida",
+   "description": "Por nível: +3% defesa física; +3% defesa mágica.",
+   "icon": "shield",
+   "classId": "healer",
+   "spec": "divine_guardian",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "def",
+     "op": "mul",
+     "value": 0.03
+    },
+    {
+     "stat": "res",
+     "op": "mul",
+     "value": 0.03
+    }
+   ]
+  },
+  {
+   "id": "h_divine_guardian_2",
+   "name": "Barreira",
+   "description": "Por nível: +6% força dos escudos.",
+   "icon": "aegis",
+   "classId": "healer",
+   "spec": "divine_guardian",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "h_divine_guardian_1"
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "shieldPower",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "h_divine_guardian_3",
+   "name": "Égide Ampliada",
+   "description": "Por nível: Égide Divina: +15% força dos efeitos.",
+   "icon": "aegis",
+   "classId": "healer",
+   "spec": "divine_guardian",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "h_divine_guardian_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "h_barrier",
+     "field": "effectPower",
+     "op": "add",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "h_divine_guardian_4",
+   "name": "Escudo Partilhado",
+   "description": "Por nível: +5% força dos escudos; Égide Partilhada: −2 s recarga.",
+   "icon": "aegis",
+   "classId": "healer",
+   "spec": "divine_guardian",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "h_divine_guardian_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "shieldPower",
+     "value": 0.05
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "h_aegis",
+     "field": "cooldown",
+     "op": "add",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "h_divine_guardian_5",
+   "name": "Guardião",
+   "description": "+20% força dos escudos; +5% da vida máxima como escudo no início de cada onda; +4% de redução do dano recebido.",
+   "icon": "aegis",
+   "classId": "healer",
+   "spec": "divine_guardian",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "h_divine_guardian_4",
+    "proficiency": 7
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "shieldPower",
+     "value": 0.2
+    },
+    {
+     "key": "waveShield",
+     "value": 0.05
+    },
+    {
+     "key": "damageReduction",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "id": "h_druid_1",
+   "name": "Raiz Viva",
+   "description": "Por nível: +5% regeneração de vida; +0,5 regeneração de vida/s.",
+   "icon": "heart",
+   "classId": "healer",
+   "spec": "druid",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [
+    {
+     "stat": "hpRegen",
+     "op": "mul",
+     "value": 0.05
+    },
+    {
+     "stat": "hpRegen",
+     "op": "add",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "h_druid_2",
+   "name": "Seiva",
+   "description": "Por nível: Renovação Serena: +15% força dos efeitos.",
+   "icon": "heart",
+   "classId": "healer",
+   "spec": "druid",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "h_druid_1"
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "h_renew",
+     "field": "effectPower",
+     "op": "add",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "h_druid_3",
+   "name": "Florescer",
+   "description": "Por nível: +6% cura realizada.",
+   "icon": "cross",
+   "classId": "healer",
+   "spec": "druid",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "h_druid_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "healPower",
+     "value": 0.06
+    }
+   ]
+  },
+  {
+   "id": "h_druid_4",
+   "name": "Bosque Sagrado",
+   "description": "Por nível: +1 regeneração de vida/s; +20% regeneração entre ondas.",
+   "icon": "wave",
+   "classId": "healer",
+   "spec": "druid",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "h_druid_3",
+    "proficiency": 4
+   },
+   "mods": [
+    {
+     "stat": "hpRegen",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "waveRecovery",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "h_druid_5",
+   "name": "Ciclo da Vida",
+   "description": "+30% regeneração de vida; +10% cura realizada; +2% do dano causado volta como vida.",
+   "icon": "fang",
+   "classId": "healer",
+   "spec": "druid",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "h_druid_4",
+    "proficiency": 7
+   },
+   "mods": [
+    {
+     "stat": "hpRegen",
+     "op": "mul",
+     "value": 0.3
+    }
+   ],
+   "bonuses": [
+    {
+     "key": "healPower",
+     "value": 0.1
+    },
+    {
+     "key": "lifeSteal",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "id": "h_exorcist_1",
+   "name": "Incenso",
+   "description": "Por nível: +5% dano contra mortos-vivos.",
+   "icon": "sun",
+   "classId": "healer",
+   "spec": "exorcist",
+   "tier": 1,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {},
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "undeadDamage",
+     "value": 0.05
+    }
+   ]
+  },
+  {
+   "id": "h_exorcist_2",
+   "name": "Selo Sagrado",
+   "description": "Por nível: Dardo Consagrado: +10% potência.",
+   "icon": "orb",
+   "classId": "healer",
+   "spec": "exorcist",
+   "tier": 2,
+   "maxRank": 3,
+   "cost": 1,
+   "requires": {
+    "node": "h_exorcist_1"
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "h_bolt",
+     "field": "power",
+     "op": "mul",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "h_exorcist_3",
+   "name": "Chama Sagrada",
+   "description": "Por nível: Dardo Consagrado: +30% dano contínuo (queimadura sagrada).",
+   "icon": "flame",
+   "classId": "healer",
+   "spec": "exorcist",
+   "tier": 3,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "h_exorcist_2",
+    "proficiency": 2
+   },
+   "mods": [],
+   "skillMods": [
+    {
+     "skill": "h_bolt",
+     "field": "dot",
+     "op": "add",
+     "value": 0.3,
+     "behavior": "burn"
+    }
+   ]
+  },
+  {
+   "id": "h_exorcist_4",
+   "name": "Expurgo",
+   "description": "Por nível: +10% dano de queimadura e sangramento; Purificação: −2 s recarga.",
+   "icon": "flame",
+   "classId": "healer",
+   "spec": "exorcist",
+   "tier": 4,
+   "maxRank": 2,
+   "cost": 2,
+   "requires": {
+    "node": "h_exorcist_3",
+    "proficiency": 4
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "dotDamage",
+     "value": 0.1
+    }
+   ],
+   "skillMods": [
+    {
+     "skill": "h_purify",
+     "field": "cooldown",
+     "op": "add",
+     "value": -2
+    }
+   ]
+  },
+  {
+   "id": "h_exorcist_5",
+   "name": "Banimento",
+   "description": "+25% dano contra mortos-vivos; +20% dano de queimadura e sangramento; +8% dano contra alvos abaixo de 35% de vida.",
+   "icon": "skull",
+   "classId": "healer",
+   "spec": "exorcist",
+   "tier": 5,
+   "maxRank": 1,
+   "cost": 3,
+   "requires": {
+    "node": "h_exorcist_4",
+    "proficiency": 7
+   },
+   "mods": [],
+   "bonuses": [
+    {
+     "key": "undeadDamage",
+     "value": 0.25
+    },
+    {
+     "key": "dotDamage",
+     "value": 0.2
+    },
+    {
+     "key": "executeDamage",
+     "value": 0.08
+    }
+   ]
+  }
+ ]
+}

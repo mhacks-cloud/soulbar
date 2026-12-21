@@ -1,9 +1,11 @@
 import { CLASSES } from '@/game/data';
 import { heroStats, heroWeapon } from '@/game/combat/factory';
-import { masteryLevel, soulLevel, xpToNext } from '@/game/progression/leveling';
+import { masteryLevel, xpToNext } from '@/game/progression/leveling';
 import type { GameSession } from '@/game/session';
 import type { AttributeKey } from '@/game/types';
+import { useState } from 'react';
 import { SpriteAnim } from '../sprites';
+import { SoulTab, SpecTab } from './SoulTab';
 
 const ATTRS: [AttributeKey, string, string][] = [
   ['str', 'FOR', 'Força'],
@@ -16,6 +18,21 @@ const ATTRS: [AttributeKey, string, string][] = [
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`;
 
 export function CharacterMenu({ session }: { session: GameSession }) {
+  const [tab, setTab] = useState<'attrs' | 'spec' | 'soul'>('attrs');
+  if (!session.state.classId) return null;
+  return (
+    <div>
+      <div className="sb-tabs">
+        <button className={`sb-chip ${tab === 'attrs' ? 'on' : ''}`} onClick={() => setTab('attrs')}>Atributos</button>
+        <button className={`sb-chip ${tab === 'spec' ? 'on' : ''}`} onClick={() => setTab('spec')}>Especialização</button>
+        <button className={`sb-chip ${tab === 'soul' ? 'on' : ''}`} onClick={() => setTab('soul')}>Núcleo de Alma</button>
+      </div>
+      {tab === 'attrs' ? <Attributes session={session} /> : tab === 'spec' ? <SpecTab session={session} /> : <SoulTab session={session} />}
+    </div>
+  );
+}
+
+function Attributes({ session }: { session: GameSession }) {
   const st = session.state;
   if (!st.classId) return null;
   const c = st.character;
@@ -49,7 +66,8 @@ export function CharacterMenu({ session }: { session: GameSession }) {
         <div className="sb-section">Progressões</div>
         <div className="sb-row"><span className="sb-k">Proficiência de classe</span><span className="sb-v">Nv {prof.level}</span></div>
         <div className="sb-row"><span className="sb-k">Maestria de arma</span><span className="sb-v">Nv {wm.level}</span></div>
-        <div className="sb-row"><span className="sb-k">Núcleo de Alma</span><span className="sb-v">Nv {soulLevel(st.soul.points)} ({st.soul.points} pts)</span></div>
+        <div className="sb-row"><span className="sb-k">Núcleo de Alma</span><span className="sb-v">{st.soul.points} pts</span></div>
+        <div className="sb-row"><span className="sb-k">Especialização</span><span className="sb-v">{session.heroBuild()?.spec?.spec.name ?? '—'}</span></div>
         <div className="sb-row"><span className="sb-k">Talentos / Habilidade</span><span className="sb-v">{c.talentPoints} / {c.skillPoints} pts</span></div>
       </div>
       <div className="sb-col">

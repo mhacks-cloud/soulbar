@@ -37,6 +37,10 @@ export function App({ ctx }: { ctx: AppContext }) {
   const stageHost = useRef<HTMLDivElement>(null);
   const stageRef = useRef<PixiStage | null>(null);
   const [menu, setMenu] = useState<MenuId | null>(null);
+  /** Árvore de talentos em tela maior: cobre a janela toda (sem redimensioná-la). */
+  const [expanded, setExpanded] = useState(false);
+  const expandedRef = useRef(false);
+  expandedRef.current = expanded && menu === 'talents';
   const [ready, setReady] = useState(false);
   const [mode, setMode] = useState(session.mode);
   const [visible, setVisible] = useState(!document.hidden);
@@ -79,7 +83,7 @@ export function App({ ctx }: { ctx: AppContext }) {
     }, 50);
     const onVis = () => {
       const shown = !document.hidden && nativeVisible.current;
-      stage.setPaused(!shown);
+      stage.setPaused(!shown || expandedRef.current);
       setVisible(shown);
     };
     document.addEventListener('visibilitychange', onVis);
@@ -136,7 +140,7 @@ export function App({ ctx }: { ctx: AppContext }) {
     offs.push(bridge.on<boolean>('visibility', (v) => {
       nativeVisible.current = v;
       const shown = v && !document.hidden;
-      stageRef.current?.setPaused(!shown);
+      stageRef.current?.setPaused(!shown || expandedRef.current);
       setVisible(shown);
     }));
     let moveTimer = 0;
@@ -205,6 +209,14 @@ export function App({ ctx }: { ctx: AppContext }) {
   };
 
   const toggleMenu = useCallback((id: MenuId) => setMenu((m) => (m === id ? null : id)), []);
+  const covering = expanded && menu === 'talents';
+  // com a árvore expandida cobrindo a faixa, o palco principal não desenha (a simulação continua)
+  useEffect(() => {
+    if (ready) stageRef.current?.setPaused(!visible || covering);
+  }, [covering, visible, ready]);
+  useEffect(() => {
+    if (menu !== 'talents') setExpanded(false);
+  }, [menu]);
 
   return (
     <div
@@ -212,11 +224,11 @@ export function App({ ctx }: { ctx: AppContext }) {
       style={{ width: layout.windowW, height: layout.windowH, ['--s' as string]: layout.scale } as React.CSSProperties}
     >
       {/* Área livre acima do jogo: menus expandem aqui; vazia = transparente e clicável através */}
-      <div className="sb-headroom" style={{ height: layout.headroom }}>
+      <div className={`sb-headroom ${covering ? 'sb-covering' : ''}`} style={{ height: layout.headroom }}>
         <div className="sb-scaled sb-headroom-inner" style={{ height: layout.headroom / layout.scale }}>
           <Toasts session={session} />
           {mode === 'select' && ready && <ClassSelect session={session} visible={visible} />}
-          {mode !== 'select' && menu && <MenuPanel id={menu} ctx={ctx} onClose={() => setMenu(null)} onSwitch={setMenu} />}
+          {mode !== 'select' && menu && <MenuPanel id={menu} ctx={ctx} onClose={() => setMenu(null)} onSwitch={setMenu} expanded={covering} onExpand={setExpanded} />}
         </div>
       </div>
       <div className="sb-stage" style={{ width: layout.stageW, height: layout.stageH }} onPointerDown={onStagePointerDown}>

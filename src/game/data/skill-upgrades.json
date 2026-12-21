@@ -1,0 +1,7568 @@
+{
+ "note": "Gerado por tools/content/build-skill-upgrades.ts (npm run talents).",
+ "skills": {
+  "w_cleave": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Lâmina Rubra",
+     "description": "+10% potência. Ápice: Corte Executor."
+    },
+    {
+     "id": "b",
+     "name": "Arco Largo",
+     "description": "+6 área. Ápice: Ciclone de Aço."
+    },
+    {
+     "id": "c",
+     "name": "Sangria",
+     "description": "+15% dano ou cura contínua. Ápice: Sede de Sangue."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "dmg",
+     "name": "Lâmina Rubra I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Lâmina Rubra II",
+     "description": "Por nível: +8% potência; +5% chance de crítico.",
+     "maxRank": 2,
+     "requires": [
+      "dmg"
+     ],
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.08
+      },
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.05
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Corte Executor",
+     "description": "+40% dano contra alvos abaixo de 35% de vida. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "execute",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "wide",
+     "name": "Arco Largo I",
+     "description": "Por nível: +6 área.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 6
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Arco Largo II",
+     "description": "Por nível: +6 área; −10% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "wide"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 6
+      },
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Ciclone de Aço",
+     "description": "+50% segundo golpe (da potência). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.5
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "bleed",
+     "name": "Sangria I",
+     "description": "Por nível: +15% dano ou cura contínua. Aplica sangramento.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.15
+      }
+     ],
+     "behavior": "bleed",
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Sangria II",
+     "description": "Por nível: +12% dano ou cura contínua; +3% do dano vira vida.",
+     "maxRank": 2,
+     "requires": [
+      "bleed"
+     ],
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.12
+      },
+      {
+       "field": "lifesteal",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Sede de Sangue",
+     "description": "+10% do dano vira vida. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "lifesteal",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "w_guard": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Postura",
+     "description": "+0,5 s duração. Ápice: Fortaleza Viva."
+    },
+    {
+     "id": "b",
+     "name": "Contragolpe",
+     "description": "+10% do dano bloqueado refletido. Ápice: Espinhos de Prata."
+    },
+    {
+     "id": "c",
+     "name": "Recomposição",
+     "description": "−12% custo de mana. Ápice: Bastião Restaurador."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "long",
+     "name": "Postura I",
+     "description": "Por nível: +0,5 s duração.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "duration",
+       "op": "add",
+       "value": 0.5
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Postura II",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "long"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Fortaleza Viva",
+     "description": "+1,2 escudo ao usar (× atributo). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 1.2
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "reflect",
+     "name": "Contragolpe I",
+     "description": "Por nível: +10% do dano bloqueado refletido. Reflete o dano bloqueado.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "reflect",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "behavior": "reflect",
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Contragolpe II",
+     "description": "Por nível: +10% do dano bloqueado refletido.",
+     "maxRank": 2,
+     "requires": [
+      "reflect"
+     ],
+     "mods": [
+      {
+       "field": "reflect",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Espinhos de Prata",
+     "description": "+30% do dano bloqueado refletido. Reflete o dano bloqueado. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "reflect",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "behavior": "reflect",
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Recomposição I",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Recomposição II",
+     "description": "Por nível: +3% da vida máxima curada ao usar.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Bastião Restaurador",
+     "description": "aplica regeneração por 4 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "regen",
+       "duration": 4,
+       "value": 0.15
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "w_warcry": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Brado Longo",
+     "description": "+12% duração dos efeitos. Ápice: Couraça do Grito."
+    },
+    {
+     "id": "b",
+     "name": "Ira",
+     "description": "+10% força dos efeitos. Ápice: Sede de Batalha."
+    },
+    {
+     "id": "c",
+     "name": "Fôlego",
+     "description": "−15% custo de mana. Ápice: Segundo Vento."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Brado Longo I",
+     "description": "Por nível: +12% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Brado Longo II",
+     "description": "Por nível: −1,5 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1.5
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Couraça do Grito",
+     "description": "+0,8 escudo ao usar (× atributo). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 0.8
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Ira I",
+     "description": "Por nível: +10% força dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Ira II",
+     "description": "Por nível: +8% força dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Sede de Batalha",
+     "description": "aplica regeneração por 6 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "regen",
+       "duration": 6,
+       "value": 0.12
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Fôlego I",
+     "description": "Por nível: −15% custo de mana.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.15
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Fôlego II",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Segundo Vento",
+     "description": "+10% da vida máxima curada ao usar. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "w_charge": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Impacto",
+     "description": "+10% potência. Ápice: Aríete."
+    },
+    {
+     "id": "b",
+     "name": "Atordoar",
+     "description": "+12% duração dos efeitos. Ápice: Choque."
+    },
+    {
+     "id": "c",
+     "name": "Ímpeto",
+     "description": "+8 alcance. Ápice: Avanço Protegido."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Impacto I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Impacto II",
+     "description": "Por nível: +6% chance de crítico.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.06
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Aríete",
+     "description": "+60% segundo golpe (da potência). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.6
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Atordoar I",
+     "description": "Por nível: +12% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Atordoar II",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Choque",
+     "description": "+25 área. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 25
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Ímpeto I",
+     "description": "Por nível: +8 alcance.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "range",
+       "op": "add",
+       "value": 8
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Ímpeto II",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Avanço Protegido",
+     "description": "+1 escudo ao usar (× atributo). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "w_heavy": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Ruptura",
+     "description": "+10% potência. Ápice: Esmagar Defesas."
+    },
+    {
+     "id": "b",
+     "name": "Golpe Rápido",
+     "description": "−0,6 s recarga. Ápice: Duplo Impacto."
+    },
+    {
+     "id": "c",
+     "name": "Golpe Faminto",
+     "description": "+3% do dano vira vida. Ápice: Ruína de Chefes."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Ruptura I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Ruptura II",
+     "description": "Por nível: +8% potência; +10% dano contra alvos abaixo de 35% de vida.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.08
+      },
+      {
+       "field": "execute",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Esmagar Defesas",
+     "description": "aplica marca (dano recebido maior) por 4 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "mark",
+       "duration": 4,
+       "value": 0.15
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Golpe Rápido I",
+     "description": "Por nível: −0,6 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.6
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Golpe Rápido II",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Duplo Impacto",
+     "description": "+50% segundo golpe (da potência). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.5
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Golpe Faminto I",
+     "description": "Por nível: +3% do dano vira vida.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "lifesteal",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Golpe Faminto II",
+     "description": "Por nível: +10% dano contra chefes.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "bossBonus",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Ruína de Chefes",
+     "description": "+35% dano contra chefes. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "bossBonus",
+       "op": "add",
+       "value": 0.35
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "w_reprisal": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Retaliação",
+     "description": "+8% do dano bloqueado refletido. Ápice: Ira Refletida."
+    },
+    {
+     "id": "b",
+     "name": "Prontidão",
+     "description": "−0,8 s recarga. Ápice: Postura Eterna."
+    },
+    {
+     "id": "c",
+     "name": "Reflexo Curativo",
+     "description": "+2% da vida máxima curada ao usar. Ápice: Sangue por Sangue."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Retaliação I",
+     "description": "Por nível: +8% do dano bloqueado refletido.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "reflect",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Retaliação II",
+     "description": "Por nível: +15% duração dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.15
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Ira Refletida",
+     "description": "+40% do dano bloqueado refletido. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "reflect",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Prontidão I",
+     "description": "Por nível: −0,8 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.8
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Prontidão II",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Postura Eterna",
+     "description": "+50% duração dos efeitos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.5
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Reflexo Curativo I",
+     "description": "Por nível: +2% da vida máxima curada ao usar.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Reflexo Curativo II",
+     "description": "Por nível: +2% da vida máxima curada ao usar.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Sangue por Sangue",
+     "description": "+1 escudo ao usar (× atributo). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "w_taunt": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Voz de Ferro",
+     "description": "+12% duração dos efeitos. Ápice: Desafio Total."
+    },
+    {
+     "id": "b",
+     "name": "Ameaça",
+     "description": "−1 s recarga. Ápice: Provocação Protetora."
+    },
+    {
+     "id": "c",
+     "name": "Intimidação",
+     "description": "+8 alcance. Ápice: Medo."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Voz de Ferro I",
+     "description": "Por nível: +12% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Voz de Ferro II",
+     "description": "Por nível: +1 alvos.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "maxTargets",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Desafio Total",
+     "description": "+3 alvos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "maxTargets",
+       "op": "add",
+       "value": 3
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Ameaça I",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Ameaça II",
+     "description": "Por nível: −15% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.15
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Provocação Protetora",
+     "description": "+1,2 escudo ao usar (× atributo). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 1.2
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Intimidação I",
+     "description": "Por nível: +8 alcance.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "range",
+       "op": "add",
+       "value": 8
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Intimidação II",
+     "description": "Por nível: +2% da vida máxima curada ao usar.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Medo",
+     "description": "aplica lentidão por 3 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "slow",
+       "duration": 3,
+       "value": 0.3
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "w_stance": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Postura Longa",
+     "description": "+10% duração dos efeitos. Ápice: Muralha Eterna."
+    },
+    {
+     "id": "b",
+     "name": "Raízes",
+     "description": "+8% força dos efeitos. Ápice: Bastião Vivo."
+    },
+    {
+     "id": "c",
+     "name": "Economia",
+     "description": "−12% custo de mana. Ápice: Espinhos do Bastião."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Postura Longa I",
+     "description": "Por nível: +10% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Postura Longa II",
+     "description": "Por nível: −1,5 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1.5
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Muralha Eterna",
+     "description": "+40% duração dos efeitos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Raízes I",
+     "description": "Por nível: +8% força dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Raízes II",
+     "description": "Por nível: +6% força dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.06
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Bastião Vivo",
+     "description": "+12% da vida máxima curada ao usar. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Economia I",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Economia II",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Espinhos do Bastião",
+     "description": "+30% do dano bloqueado refletido. Reflete o dano bloqueado. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "reflect",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "behavior": "reflect",
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "w_spear": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Perfurar",
+     "description": "+10% potência. Ápice: Lança Fantasma."
+    },
+    {
+     "id": "b",
+     "name": "Alcance",
+     "description": "+6 alcance. Ápice: Varredura de Haste."
+    },
+    {
+     "id": "c",
+     "name": "Golpe Preciso",
+     "description": "+8% dano contra alvos abaixo de 35% de vida. Ápice: Empalar."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Perfurar I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Perfurar II",
+     "description": "Por nível: +6% chance de crítico.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.06
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Lança Fantasma",
+     "description": "+2 saltos para inimigos próximos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "chain",
+       "op": "add",
+       "value": 2
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Alcance I",
+     "description": "Por nível: +6 alcance.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "range",
+       "op": "add",
+       "value": 6
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Alcance II",
+     "description": "Por nível: −0,6 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.6
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Varredura de Haste",
+     "description": "+24 área. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 24
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Golpe Preciso I",
+     "description": "Por nível: +8% dano contra alvos abaixo de 35% de vida.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "execute",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Golpe Preciso II",
+     "description": "Por nível: +10% dano contra chefes.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "bossBonus",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Empalar",
+     "description": "aplica atordoamento por 1 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "stun",
+       "duration": 1,
+       "value": 1
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "w_crush": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Peso",
+     "description": "+10% potência. Ápice: Terremoto de Aço."
+    },
+    {
+     "id": "b",
+     "name": "Tontura",
+     "description": "+15% duração dos efeitos. Ápice: Abalo Sísmico."
+    },
+    {
+     "id": "c",
+     "name": "Fúria Pesada",
+     "description": "−12% custo de mana. Ápice: Golpe de Titã."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Peso I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Peso II",
+     "description": "Por nível: +6 área.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 6
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Terremoto de Aço",
+     "description": "+40% segundo golpe (da potência). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Tontura I",
+     "description": "Por nível: +15% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.15
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Tontura II",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Abalo Sísmico",
+     "description": "aplica lentidão por 3 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "slow",
+       "duration": 3,
+       "value": 0.4
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Fúria Pesada I",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Fúria Pesada II",
+     "description": "Por nível: +3% do dano vira vida.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "lifesteal",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Golpe de Titã",
+     "description": "+30% dano contra chefes. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "bossBonus",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "m_fireball": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Incinerar",
+     "description": "+10% potência. Ápice: Núcleo Solar."
+    },
+    {
+     "id": "b",
+     "name": "Combustão",
+     "description": "+6 área. Ápice: Explosões Secundárias."
+    },
+    {
+     "id": "c",
+     "name": "Fogo Eterno",
+     "description": "+20% dano ou cura contínua. Ápice: Chama Perpétua."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "dmg",
+     "name": "Incinerar I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "cd",
+     "name": "Incinerar II",
+     "description": "Por nível: −0,3 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "dmg"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.3
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Núcleo Solar",
+     "description": "+25% potência; +15% dano contra alvos abaixo de 35% de vida. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "cd"
+     ],
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.25
+      },
+      {
+       "field": "execute",
+       "op": "add",
+       "value": 0.15
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "explode",
+      "c3"
+     ]
+    },
+    {
+     "id": "area",
+     "name": "Combustão I",
+     "description": "Por nível: +6 área.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 6
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "mana",
+     "name": "Combustão II",
+     "description": "Por nível: −8% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "area"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.08
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "explode",
+     "name": "Explosões Secundárias",
+     "description": "+2 explosões secundárias. Gera explosões secundárias. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "mana"
+     ],
+     "mods": [
+      {
+       "field": "secondary",
+       "op": "add",
+       "value": 2
+      }
+     ],
+     "behavior": "secondary",
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "burn",
+     "name": "Fogo Eterno I",
+     "description": "Por nível: +20% dano ou cura contínua. Aplica queimadura.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.2
+      }
+     ],
+     "behavior": "burn",
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Fogo Eterno II",
+     "description": "Por nível: +25% duração dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "burn"
+     ],
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.25
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Chama Perpétua",
+     "description": "+40% dano ou cura contínua. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "explode"
+     ]
+    }
+   ]
+  },
+  "m_frostnova": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Gelo Profundo",
+     "description": "+12% duração dos efeitos. Ápice: Zero Absoluto."
+    },
+    {
+     "id": "b",
+     "name": "Onda Ampla",
+     "description": "+6 área. Ápice: Avalanche."
+    },
+    {
+     "id": "c",
+     "name": "Escudo Gélido",
+     "description": "−10% custo de mana. Ápice: Armadura de Gelo."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Gelo Profundo I",
+     "description": "Por nível: +12% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Gelo Profundo II",
+     "description": "Por nível: −0,8 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.8
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Zero Absoluto",
+     "description": "+50% duração dos efeitos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.5
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Onda Ampla I",
+     "description": "Por nível: +6 área.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 6
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Onda Ampla II",
+     "description": "Por nível: +6 alcance.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "range",
+       "op": "add",
+       "value": 6
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Avalanche",
+     "description": "+60% potência. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.6
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Escudo Gélido I",
+     "description": "Por nível: −10% custo de mana.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.1
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Escudo Gélido II",
+     "description": "Por nível: +0,4 escudo ao usar (× atributo).",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Armadura de Gelo",
+     "description": "+1,5 escudo ao usar (× atributo). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 1.5
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "m_arcanebolt": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Poder Arcano",
+     "description": "+10% potência. Ápice: Dardo Perfurante."
+    },
+    {
+     "id": "b",
+     "name": "Fluxo",
+     "description": "−12% custo de mana. Ápice: Ciclo Arcano."
+    },
+    {
+     "id": "c",
+     "name": "Rajada",
+     "description": "−0,2 s recarga. Ápice: Dardo Gêmeo."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Poder Arcano I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Poder Arcano II",
+     "description": "Por nível: +5% chance de crítico.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.05
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Dardo Perfurante",
+     "description": "+2 saltos para inimigos próximos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "chain",
+       "op": "add",
+       "value": 2
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Fluxo I",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Fluxo II",
+     "description": "Por nível: +30% do custo devolvido ao derrotar.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "manaRefund",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Ciclo Arcano",
+     "description": "+80% do custo devolvido ao derrotar. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "manaRefund",
+       "op": "add",
+       "value": 0.8
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Rajada I",
+     "description": "Por nível: −0,2 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.2
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Rajada II",
+     "description": "Por nível: +20% segundo golpe (da potência).",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.2
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Dardo Gêmeo",
+     "description": "+60% segundo golpe (da potência). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.6
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "m_meteor": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Impacto Ígneo",
+     "description": "+10% potência. Ápice: Cratera."
+    },
+    {
+     "id": "b",
+     "name": "Chuva de Brasas",
+     "description": "−1,5 s recarga. Ápice: Meteoros Gêmeos."
+    },
+    {
+     "id": "c",
+     "name": "Cometa",
+     "description": "+8% dano contra chefes. Ápice: Estrela Cadente."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Impacto Ígneo I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Impacto Ígneo II",
+     "description": "Por nível: +6 área.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 6
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Cratera",
+     "description": "aplica queimadura por 4 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "burn",
+       "duration": 4,
+       "value": 0.15
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Chuva de Brasas I",
+     "description": "Por nível: −1,5 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1.5
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Chuva de Brasas II",
+     "description": "Por nível: −10% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Meteoros Gêmeos",
+     "description": "+50% segundo golpe (da potência). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.5
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Cometa I",
+     "description": "Por nível: +8% dano contra chefes.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "bossBonus",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Cometa II",
+     "description": "Por nível: +10% dano contra alvos abaixo de 35% de vida.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "execute",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Estrela Cadente",
+     "description": "+30% chance de crítico. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "m_ice": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Lança Afiada",
+     "description": "+10% potência. Ápice: Estilhaçar."
+    },
+    {
+     "id": "b",
+     "name": "Congelamento",
+     "description": "+12% duração dos efeitos. Ápice: Prisão Glacial."
+    },
+    {
+     "id": "c",
+     "name": "Gelo Perfurante",
+     "description": "+8 alcance. Ápice: Lança Tripla."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Lança Afiada I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Lança Afiada II",
+     "description": "Por nível: +6% chance de crítico.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.06
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Estilhaçar",
+     "description": "+40% dano contra alvos abaixo de 35% de vida. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "execute",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Congelamento I",
+     "description": "Por nível: +12% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Congelamento II",
+     "description": "Por nível: −0,6 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.6
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Prisão Glacial",
+     "description": "aplica lentidão por 4 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "slow",
+       "duration": 4,
+       "value": 0.5
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Gelo Perfurante I",
+     "description": "Por nível: +8 alcance.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "range",
+       "op": "add",
+       "value": 8
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Gelo Perfurante II",
+     "description": "Por nível: −10% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.1
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Lança Tripla",
+     "description": "+2 saltos para inimigos próximos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "chain",
+       "op": "add",
+       "value": 2
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "m_earth": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Erupção",
+     "description": "+10% potência. Ápice: Fissura."
+    },
+    {
+     "id": "b",
+     "name": "Tremor",
+     "description": "+15% duração dos efeitos. Ápice: Terra Viva."
+    },
+    {
+     "id": "c",
+     "name": "Rocha Protetora",
+     "description": "−10% custo de mana. Ápice: Muralha de Pedra."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Erupção I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Erupção II",
+     "description": "Por nível: +6 área.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 6
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Fissura",
+     "description": "+40% segundo golpe (da potência). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Tremor I",
+     "description": "Por nível: +15% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.15
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Tremor II",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Terra Viva",
+     "description": "aplica lentidão por 3 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "slow",
+       "duration": 3,
+       "value": 0.35
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Rocha Protetora I",
+     "description": "Por nível: −10% custo de mana.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.1
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Rocha Protetora II",
+     "description": "Por nível: +0,3 escudo ao usar (× atributo).",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Muralha de Pedra",
+     "description": "+1,2 escudo ao usar (× atributo). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 1.2
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "m_stoneguard": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Pedra Densa",
+     "description": "+8% força dos efeitos. Ápice: Granito."
+    },
+    {
+     "id": "b",
+     "name": "Pedra Ligeira",
+     "description": "−1 s recarga. Ápice: Fortaleza Rápida."
+    },
+    {
+     "id": "c",
+     "name": "Pele de Lava",
+     "description": "+10% duração dos efeitos. Ápice: Espinhos de Pedra."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Pedra Densa I",
+     "description": "Por nível: +8% força dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Pedra Densa II",
+     "description": "Por nível: +6% força dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.06
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Granito",
+     "description": "+30% força dos efeitos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Pedra Ligeira I",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Pedra Ligeira II",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Fortaleza Rápida",
+     "description": "−3 s recarga. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -3
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Pele de Lava I",
+     "description": "Por nível: +10% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Pele de Lava II",
+     "description": "Por nível: +3% da vida máxima curada ao usar.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Espinhos de Pedra",
+     "description": "aplica guarda por 3 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "guard",
+       "duration": 3,
+       "value": 0.25,
+       "reflect": 0.3
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "m_wind": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Gume do Vento",
+     "description": "+10% potência. Ápice: Ciclone."
+    },
+    {
+     "id": "b",
+     "name": "Rajada Contínua",
+     "description": "−0,4 s recarga. Ápice: Vento Incessante."
+    },
+    {
+     "id": "c",
+     "name": "Vendaval",
+     "description": "+8 alcance. Ápice: Corte do Vazio."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Gume do Vento I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Gume do Vento II",
+     "description": "Por nível: +5% chance de crítico.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.05
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Ciclone",
+     "description": "+2 alvos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "maxTargets",
+       "op": "add",
+       "value": 2
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Rajada Contínua I",
+     "description": "Por nível: −0,4 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.4
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Rajada Contínua II",
+     "description": "Por nível: −10% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Vento Incessante",
+     "description": "+2,5 s de recarga devolvida ao derrotar. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "cdOnKill",
+       "op": "add",
+       "value": 2.5
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Vendaval I",
+     "description": "Por nível: +8 alcance.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "range",
+       "op": "add",
+       "value": 8
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Vendaval II",
+     "description": "Por nível: +8% dano contra chefes.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "bossBonus",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Corte do Vazio",
+     "description": "aplica lentidão por 2 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "slow",
+       "duration": 2,
+       "value": 0.4
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "m_storm": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Trovoada",
+     "description": "+10% potência. Ápice: Fúria dos Céus."
+    },
+    {
+     "id": "b",
+     "name": "Nuvem Pesada",
+     "description": "+12% duração dos efeitos. Ápice: Tempestade Paralisante."
+    },
+    {
+     "id": "c",
+     "name": "Céu Aberto",
+     "description": "−1,2 s recarga. Ápice: Olho do Ciclone."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Trovoada I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Trovoada II",
+     "description": "Por nível: +8 área.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 8
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Fúria dos Céus",
+     "description": "+40% segundo golpe (da potência). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Nuvem Pesada I",
+     "description": "Por nível: +12% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Nuvem Pesada II",
+     "description": "Por nível: +10% força dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Tempestade Paralisante",
+     "description": "aplica atordoamento por 0,6 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "stun",
+       "duration": 0.6,
+       "value": 1
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Céu Aberto I",
+     "description": "Por nível: −1,2 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1.2
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Céu Aberto II",
+     "description": "Por nível: −10% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.1
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Olho do Ciclone",
+     "description": "+3 s de recarga devolvida ao derrotar. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "cdOnKill",
+       "op": "add",
+       "value": 3
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "m_manashield": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Barreira Densa",
+     "description": "+8% força dos efeitos. Ápice: Muralha Arcana."
+    },
+    {
+     "id": "b",
+     "name": "Fluxo Protetor",
+     "description": "−1 s recarga. Ápice: Recuperação Arcana."
+    },
+    {
+     "id": "c",
+     "name": "Escudo Reativo",
+     "description": "+10% duração dos efeitos. Ápice: Escudo Refletor."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Barreira Densa I",
+     "description": "Por nível: +8% força dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Barreira Densa II",
+     "description": "Por nível: +6% força dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.06
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Muralha Arcana",
+     "description": "+30% força dos efeitos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Fluxo Protetor I",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Fluxo Protetor II",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Recuperação Arcana",
+     "description": "aplica regeneração por 5 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "regen",
+       "duration": 5,
+       "value": 0.1
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Escudo Reativo I",
+     "description": "Por nível: +10% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Escudo Reativo II",
+     "description": "Por nível: +2% da vida máxima curada ao usar.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Escudo Refletor",
+     "description": "aplica guarda por 3 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "guard",
+       "duration": 3,
+       "value": 0.2,
+       "reflect": 0.5
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "a_multishot": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Flechas Afiadas",
+     "description": "+10% potência. Ápice: Rajada Mortal."
+    },
+    {
+     "id": "b",
+     "name": "Mais Flechas",
+     "description": "+1 alvos. Ápice: Leque de Flechas."
+    },
+    {
+     "id": "c",
+     "name": "Ritmo",
+     "description": "−0,4 s recarga. Ápice: Rajada Sem Fim."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "dmg",
+     "name": "Flechas Afiadas I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Flechas Afiadas II",
+     "description": "Por nível: +5% chance de crítico.",
+     "maxRank": 2,
+     "requires": [
+      "dmg"
+     ],
+     "mods": [
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.05
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Rajada Mortal",
+     "description": "+30% dano contra alvos abaixo de 35% de vida. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "execute",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "more",
+     "name": "Mais Flechas I",
+     "description": "Por nível: +1 alvos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "maxTargets",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Mais Flechas II",
+     "description": "Por nível: −10% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "more"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Leque de Flechas",
+     "description": "+2 alvos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "maxTargets",
+       "op": "add",
+       "value": 2
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Ritmo I",
+     "description": "Por nível: −0,4 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.4
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Ritmo II",
+     "description": "Por nível: +2% do dano vira vida.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "lifesteal",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Rajada Sem Fim",
+     "description": "+2 s de recarga devolvida ao derrotar. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "cdOnKill",
+       "op": "add",
+       "value": 2
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "a_piercing": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Ponta de Aço",
+     "description": "+10% potência. Ápice: Matadora de Gigantes."
+    },
+    {
+     "id": "b",
+     "name": "Atravessar",
+     "description": "+8 alcance. Ápice: Flecha Transpassante."
+    },
+    {
+     "id": "c",
+     "name": "Ponto Cego",
+     "description": "+4% chance de crítico. Ápice: Ponto Fraco."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Ponta de Aço I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Ponta de Aço II",
+     "description": "Por nível: +8% dano contra chefes.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "bossBonus",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Matadora de Gigantes",
+     "description": "+35% dano contra chefes. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "bossBonus",
+       "op": "add",
+       "value": 0.35
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Atravessar I",
+     "description": "Por nível: +8 alcance.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "range",
+       "op": "add",
+       "value": 8
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Atravessar II",
+     "description": "Por nível: −0,6 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.6
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Flecha Transpassante",
+     "description": "+2 saltos para inimigos próximos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "chain",
+       "op": "add",
+       "value": 2
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Ponto Cego I",
+     "description": "Por nível: +4% chance de crítico.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.04
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Ponto Cego II",
+     "description": "Por nível: +8% dano contra alvos abaixo de 35% de vida.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "execute",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Ponto Fraco",
+     "description": "aplica marca (dano recebido maior) por 5 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "mark",
+       "duration": 5,
+       "value": 0.15
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "a_evade": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Salto Longo",
+     "description": "+12% duração dos efeitos. Ápice: Fantasma."
+    },
+    {
+     "id": "b",
+     "name": "Cobertura",
+     "description": "+0,3 escudo ao usar (× atributo). Ápice: Recuo Protegido."
+    },
+    {
+     "id": "c",
+     "name": "Contra-disparo",
+     "description": "−12% custo de mana. Ápice: Tiro em Fuga."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Salto Longo I",
+     "description": "Por nível: +12% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Salto Longo II",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Fantasma",
+     "description": "+40% força dos efeitos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Cobertura I",
+     "description": "Por nível: +0,3 escudo ao usar (× atributo).",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Cobertura II",
+     "description": "Por nível: +3% da vida máxima curada ao usar.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Recuo Protegido",
+     "description": "+1,2 escudo ao usar (× atributo). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 1.2
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Contra-disparo I",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Contra-disparo II",
+     "description": "Por nível: −0,6 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.6
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Tiro em Fuga",
+     "description": "aplica bônus de ataque por 4 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "attackUp",
+       "duration": 4,
+       "value": 0.2
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "a_rain": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Chuva Densa",
+     "description": "+10% potência. Ápice: Dilúvio de Aço."
+    },
+    {
+     "id": "b",
+     "name": "Chuva Rápida",
+     "description": "−1,2 s recarga. Ápice: Tempestade de Flechas."
+    },
+    {
+     "id": "c",
+     "name": "Pontas Farpadas",
+     "description": "+10% dano ou cura contínua. Ápice: Chão Cravejado."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Chuva Densa I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Chuva Densa II",
+     "description": "Por nível: +8 área.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 8
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Dilúvio de Aço",
+     "description": "+50% segundo golpe (da potência). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.5
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Chuva Rápida I",
+     "description": "Por nível: −1,2 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1.2
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Chuva Rápida II",
+     "description": "Por nível: −10% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Tempestade de Flechas",
+     "description": "+2,5 s de recarga devolvida ao derrotar. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "cdOnKill",
+       "op": "add",
+       "value": 2.5
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Pontas Farpadas I",
+     "description": "Por nível: +10% dano ou cura contínua. Aplica sangramento.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "behavior": "bleed",
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Pontas Farpadas II",
+     "description": "Por nível: +8% dano ou cura contínua.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Chão Cravejado",
+     "description": "aplica lentidão por 3 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "slow",
+       "duration": 3,
+       "value": 0.3
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "a_precision": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Mira",
+     "description": "+10% potência. Ápice: Tiro na Cabeça."
+    },
+    {
+     "id": "b",
+     "name": "Rapidez",
+     "description": "−0,4 s recarga. Ápice: Duplo Disparo."
+    },
+    {
+     "id": "c",
+     "name": "Distância",
+     "description": "+8 alcance. Ápice: Olho de Águia."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Mira I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Mira II",
+     "description": "Por nível: +6% chance de crítico.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.06
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Tiro na Cabeça",
+     "description": "+45% dano contra alvos abaixo de 35% de vida. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "execute",
+       "op": "add",
+       "value": 0.45
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Rapidez I",
+     "description": "Por nível: −0,4 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.4
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Rapidez II",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Duplo Disparo",
+     "description": "+50% segundo golpe (da potência). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.5
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Distância I",
+     "description": "Por nível: +8 alcance.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "range",
+       "op": "add",
+       "value": 8
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Distância II",
+     "description": "Por nível: +8% dano contra chefes.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "bossBonus",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Olho de Águia",
+     "description": "+25% chance de crítico. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.25
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "a_trap": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Espinhos",
+     "description": "+10% potência. Ápice: Armadilha Explosiva."
+    },
+    {
+     "id": "b",
+     "name": "Mecanismo",
+     "description": "−1 s recarga. Ápice: Laço de Ferro."
+    },
+    {
+     "id": "c",
+     "name": "Veneno",
+     "description": "+12% dano ou cura contínua. Ápice: Toxina."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Espinhos I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Espinhos II",
+     "description": "Por nível: +6 área.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 6
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Armadilha Explosiva",
+     "description": "+20 área; +30% potência. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 20
+      },
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.3
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Mecanismo I",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Mecanismo II",
+     "description": "Por nível: +15% duração dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.15
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Laço de Ferro",
+     "description": "aplica lentidão por 4 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "slow",
+       "duration": 4,
+       "value": 0.5
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Veneno I",
+     "description": "Por nível: +12% dano ou cura contínua. Aplica sangramento.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "behavior": "bleed",
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Veneno II",
+     "description": "Por nível: +10% dano ou cura contínua.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Toxina",
+     "description": "+40% dano ou cura contínua. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "a_mark": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Marca Profunda",
+     "description": "+8% força dos efeitos. Ápice: Presa Condenada."
+    },
+    {
+     "id": "b",
+     "name": "Caça Rápida",
+     "description": "−1 s recarga. Ápice: Marca do Predador."
+    },
+    {
+     "id": "c",
+     "name": "Faro",
+     "description": "+10 alcance. Ápice: Sangue Exposto."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Marca Profunda I",
+     "description": "Por nível: +8% força dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Marca Profunda II",
+     "description": "Por nível: +12% duração dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Presa Condenada",
+     "description": "+35% força dos efeitos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.35
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Caça Rápida I",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Caça Rápida II",
+     "description": "Por nível: −15% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.15
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Marca do Predador",
+     "description": "aplica lentidão por 4 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "slow",
+       "duration": 4,
+       "value": 0.25
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Faro I",
+     "description": "Por nível: +10 alcance.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "range",
+       "op": "add",
+       "value": 10
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Faro II",
+     "description": "Por nível: +2% da vida máxima curada ao usar.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Sangue Exposto",
+     "description": "aplica sangramento por 5 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "bleed",
+       "duration": 5,
+       "value": 0.12
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "a_firearrow": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Brasa",
+     "description": "+10% potência. Ápice: Flecha Solar."
+    },
+    {
+     "id": "b",
+     "name": "Queima Lenta",
+     "description": "+10% dano ou cura contínua. Ápice: Incêndio."
+    },
+    {
+     "id": "c",
+     "name": "Pavio Curto",
+     "description": "−0,6 s recarga. Ápice: Chuva de Fagulhas."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Brasa I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Brasa II",
+     "description": "Por nível: +6 área.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 6
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Flecha Solar",
+     "description": "+40% segundo golpe (da potência). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Queima Lenta I",
+     "description": "Por nível: +10% dano ou cura contínua. Aplica queimadura.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "behavior": "burn",
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Queima Lenta II",
+     "description": "Por nível: +20% duração dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.2
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Incêndio",
+     "description": "+35% dano ou cura contínua. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.35
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Pavio Curto I",
+     "description": "Por nível: −0,6 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.6
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Pavio Curto II",
+     "description": "Por nível: −10% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.1
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Chuva de Fagulhas",
+     "description": "+2 explosões secundárias. Gera explosões secundárias. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "secondary",
+       "op": "add",
+       "value": 2
+      }
+     ],
+     "behavior": "secondary",
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "a_icearrow": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Gelo Cortante",
+     "description": "+10% potência. Ápice: Estilhaço."
+    },
+    {
+     "id": "b",
+     "name": "Frio",
+     "description": "+15% duração dos efeitos. Ápice: Congelamento Súbito."
+    },
+    {
+     "id": "c",
+     "name": "Ventania",
+     "description": "−0,6 s recarga. Ápice: Flecha Ricochete."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Gelo Cortante I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Gelo Cortante II",
+     "description": "Por nível: +5% chance de crítico.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.05
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Estilhaço",
+     "description": "+35% dano contra alvos abaixo de 35% de vida. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "execute",
+       "op": "add",
+       "value": 0.35
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Frio I",
+     "description": "Por nível: +15% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.15
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Frio II",
+     "description": "Por nível: +10% força dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Congelamento Súbito",
+     "description": "aplica congelamento por 0,8 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "freeze",
+       "duration": 0.8,
+       "value": 1
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Ventania I",
+     "description": "Por nível: −0,6 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.6
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Ventania II",
+     "description": "Por nível: +8 alcance.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "range",
+       "op": "add",
+       "value": 8
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Flecha Ricochete",
+     "description": "+2 saltos para inimigos próximos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "chain",
+       "op": "add",
+       "value": 2
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "h_heal": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Luz Forte",
+     "description": "+10% potência. Ápice: Milagre Restaurador."
+    },
+    {
+     "id": "b",
+     "name": "Renovação",
+     "description": "+20% dano ou cura contínua. Ápice: Florescer Sagrado."
+    },
+    {
+     "id": "c",
+     "name": "Luz Protetora",
+     "description": "+10% da cura vira escudo. Ápice: Graça Purificadora."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "pow",
+     "name": "Luz Forte I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Luz Forte II",
+     "description": "Por nível: −0,4 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "pow"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.4
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Milagre Restaurador",
+     "description": "+35% potência. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.35
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "hot",
+     "name": "Renovação I",
+     "description": "Por nível: +20% dano ou cura contínua. A cura continua por alguns segundos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.2
+      }
+     ],
+     "behavior": "regen",
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Renovação II",
+     "description": "Por nível: +20% duração dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "hot"
+     ],
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.2
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Florescer Sagrado",
+     "description": "+40% dano ou cura contínua. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Luz Protetora I",
+     "description": "Por nível: +10% da cura vira escudo.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "healShield",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Luz Protetora II",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Graça Purificadora",
+     "description": "+30% da cura vira escudo. Também remove efeitos negativos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "healShield",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "behavior": "cleanse",
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "h_smite": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Clarão",
+     "description": "+10% potência. Ápice: Clarão Ofuscante."
+    },
+    {
+     "id": "b",
+     "name": "Contra Mortos",
+     "description": "+10% dano contra mortos-vivos. Ápice: Purgar."
+    },
+    {
+     "id": "c",
+     "name": "Luz Ofensiva",
+     "description": "−0,4 s recarga. Ápice: Luz que Fere e Cura."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "dmg",
+     "name": "Clarão I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Clarão II",
+     "description": "Por nível: +6 área.",
+     "maxRank": 2,
+     "requires": [
+      "dmg"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 6
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Clarão Ofuscante",
+     "description": "aplica atordoamento por 0,6 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "stun",
+       "duration": 0.6,
+       "value": 1
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "undead",
+     "name": "Contra Mortos I",
+     "description": "Por nível: +10% dano contra mortos-vivos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "vsUndead",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Contra Mortos II",
+     "description": "Por nível: +10% dano contra alvos abaixo de 35% de vida.",
+     "maxRank": 2,
+     "requires": [
+      "undead"
+     ],
+     "mods": [
+      {
+       "field": "execute",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Purgar",
+     "description": "+40% dano contra mortos-vivos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "vsUndead",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Luz Ofensiva I",
+     "description": "Por nível: −0,4 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.4
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Luz Ofensiva II",
+     "description": "Por nível: +3% do dano vira vida.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "lifesteal",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Luz que Fere e Cura",
+     "description": "+12% do dano vira vida. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "lifesteal",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "h_barrier": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Égide Densa",
+     "description": "+8% força dos efeitos. Ápice: Égide Sagrada."
+    },
+    {
+     "id": "b",
+     "name": "Fé Rápida",
+     "description": "−1 s recarga. Ápice: Barreira Constante."
+    },
+    {
+     "id": "c",
+     "name": "Retribuição",
+     "description": "+10% duração dos efeitos. Ápice: Espelho Divino."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Égide Densa I",
+     "description": "Por nível: +8% força dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Égide Densa II",
+     "description": "Por nível: +6% força dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.06
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Égide Sagrada",
+     "description": "+30% força dos efeitos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Fé Rápida I",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Fé Rápida II",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Barreira Constante",
+     "description": "−3 s recarga. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -3
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Retribuição I",
+     "description": "Por nível: +10% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Retribuição II",
+     "description": "Por nível: +3% da vida máxima curada ao usar.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Espelho Divino",
+     "description": "aplica guarda por 3 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "guard",
+       "duration": 3,
+       "value": 0.2,
+       "reflect": 0.5
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "h_judgment": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Sentença",
+     "description": "+10% potência. Ápice: Juízo Final."
+    },
+    {
+     "id": "b",
+     "name": "Veredito Rápido",
+     "description": "−1,5 s recarga. Ápice: Tribunal."
+    },
+    {
+     "id": "c",
+     "name": "Condenação",
+     "description": "+10% dano ou cura contínua. Ápice: Chama Divina."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Sentença I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Sentença II",
+     "description": "Por nível: +8 área.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "aoe",
+       "op": "add",
+       "value": 8
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Juízo Final",
+     "description": "+40% segundo golpe (da potência). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "extraHit",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Veredito Rápido I",
+     "description": "Por nível: −1,5 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1.5
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Veredito Rápido II",
+     "description": "Por nível: −10% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.1
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Tribunal",
+     "description": "+3 s de recarga devolvida ao derrotar. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "cdOnKill",
+       "op": "add",
+       "value": 3
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Condenação I",
+     "description": "Por nível: +10% dano ou cura contínua. Aplica queimadura.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "behavior": "burn",
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Condenação II",
+     "description": "Por nível: +10% dano contra mortos-vivos.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "vsUndead",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Chama Divina",
+     "description": "+35% dano ou cura contínua. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.35
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "h_groupheal": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Graça Ampla",
+     "description": "+10% potência. Ápice: Coro Celestial."
+    },
+    {
+     "id": "b",
+     "name": "Proteção Coletiva",
+     "description": "+10% da cura vira escudo. Ápice: Escudo Coletivo."
+    },
+    {
+     "id": "c",
+     "name": "Purificação Serena",
+     "description": "+12% dano ou cura contínua. Ápice: Onda Purificadora."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Graça Ampla I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Graça Ampla II",
+     "description": "Por nível: −0,8 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.8
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Coro Celestial",
+     "description": "+35% potência. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.35
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Proteção Coletiva I",
+     "description": "Por nível: +10% da cura vira escudo.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "healShield",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Proteção Coletiva II",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Escudo Coletivo",
+     "description": "+35% da cura vira escudo. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "healShield",
+       "op": "add",
+       "value": 0.35
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Purificação Serena I",
+     "description": "Por nível: +12% dano ou cura contínua. A cura continua por alguns segundos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "behavior": "regen",
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Purificação Serena II",
+     "description": "Por nível: +20% duração dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.2
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Onda Purificadora",
+     "description": "+20% dano ou cura contínua. Também remove efeitos negativos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "dot",
+       "op": "add",
+       "value": 0.2
+      }
+     ],
+     "behavior": "cleanse",
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "h_renew": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Seiva Viva",
+     "description": "+10% força dos efeitos. Ápice: Fonte Perene."
+    },
+    {
+     "id": "b",
+     "name": "Brotar",
+     "description": "−1 s recarga. Ápice: Casca Viva."
+    },
+    {
+     "id": "c",
+     "name": "Raízes Profundas",
+     "description": "+15% potência. Ápice: Árvore da Vida."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Seiva Viva I",
+     "description": "Por nível: +10% força dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Seiva Viva II",
+     "description": "Por nível: +12% duração dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Fonte Perene",
+     "description": "+40% força dos efeitos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Brotar I",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Brotar II",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Casca Viva",
+     "description": "+25% da cura vira escudo. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "healShield",
+       "op": "add",
+       "value": 0.25
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Raízes Profundas I",
+     "description": "Por nível: +15% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.15
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Raízes Profundas II",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Árvore da Vida",
+     "description": "aplica guarda por 4 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "guard",
+       "duration": 4,
+       "value": 0.15
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "h_purify": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Toque Puro",
+     "description": "−1,2 s recarga. Ápice: Pureza Constante."
+    },
+    {
+     "id": "b",
+     "name": "Bênção Curativa",
+     "description": "+3% da vida máxima curada ao usar. Ápice: Purificação Restauradora."
+    },
+    {
+     "id": "c",
+     "name": "Proteção Pura",
+     "description": "+0,3 escudo ao usar (× atributo). Ápice: Imunidade Breve."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Toque Puro I",
+     "description": "Por nível: −1,2 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1.2
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Toque Puro II",
+     "description": "Por nível: −15% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.15
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Pureza Constante",
+     "description": "−4 s recarga. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Bênção Curativa I",
+     "description": "Por nível: +3% da vida máxima curada ao usar.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.03
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Bênção Curativa II",
+     "description": "Por nível: +2% da vida máxima curada ao usar.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Purificação Restauradora",
+     "description": "aplica regeneração por 5 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "regen",
+       "duration": 5,
+       "value": 0.15
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Proteção Pura I",
+     "description": "Por nível: +0,3 escudo ao usar (× atributo).",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Proteção Pura II",
+     "description": "Por nível: +0,2 escudo ao usar (× atributo).",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 0.2
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Imunidade Breve",
+     "description": "aplica guarda por 3 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "guard",
+       "duration": 3,
+       "value": 0.25
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "h_bless": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Bênção Forte",
+     "description": "+10% força dos efeitos. Ápice: Fervor."
+    },
+    {
+     "id": "b",
+     "name": "Bênção Longa",
+     "description": "+12% duração dos efeitos. Ápice: Aurora Perene."
+    },
+    {
+     "id": "c",
+     "name": "Bênção Protetora",
+     "description": "−12% custo de mana. Ápice: Bênção Blindada."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Bênção Forte I",
+     "description": "Por nível: +10% força dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Bênção Forte II",
+     "description": "Por nível: +8% força dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Fervor",
+     "description": "+40% força dos efeitos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.4
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Bênção Longa I",
+     "description": "Por nível: +12% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.12
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Bênção Longa II",
+     "description": "Por nível: −1,5 s recarga.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1.5
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Aurora Perene",
+     "description": "+50% duração dos efeitos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.5
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Bênção Protetora I",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Bênção Protetora II",
+     "description": "Por nível: +2% da vida máxima curada ao usar.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Bênção Blindada",
+     "description": "+1 escudo ao usar (× atributo). Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "shieldSelf",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "h_bolt": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Dardo Ardente",
+     "description": "+10% potência. Ápice: Dardo Penitente."
+    },
+    {
+     "id": "b",
+     "name": "Fé Veloz",
+     "description": "−0,2 s recarga. Ápice: Fluxo Sagrado."
+    },
+    {
+     "id": "c",
+     "name": "Expiação",
+     "description": "+2% do dano vira vida. Ápice: Lança Consagrada."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Dardo Ardente I",
+     "description": "Por nível: +10% potência.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "power",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Dardo Ardente II",
+     "description": "Por nível: +5% chance de crítico.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "critBonus",
+       "op": "add",
+       "value": 0.05
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Dardo Penitente",
+     "description": "+2 saltos para inimigos próximos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "chain",
+       "op": "add",
+       "value": 2
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Fé Veloz I",
+     "description": "Por nível: −0,2 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -0.2
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Fé Veloz II",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Fluxo Sagrado",
+     "description": "+80% do custo devolvido ao derrotar. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "manaRefund",
+       "op": "add",
+       "value": 0.8
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Expiação I",
+     "description": "Por nível: +2% do dano vira vida.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "lifesteal",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Expiação II",
+     "description": "Por nível: +10% dano contra mortos-vivos.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "vsUndead",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Lança Consagrada",
+     "description": "+35% dano contra alvos abaixo de 35% de vida. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [
+      {
+       "field": "execute",
+       "op": "add",
+       "value": 0.35
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  },
+  "h_aegis": {
+   "paths": [
+    {
+     "id": "a",
+     "name": "Égide Forte",
+     "description": "+8% força dos efeitos. Ápice: Bastião Sagrado."
+    },
+    {
+     "id": "b",
+     "name": "Égide Ágil",
+     "description": "−1 s recarga. Ápice: Égide Contínua."
+    },
+    {
+     "id": "c",
+     "name": "Égide Curativa",
+     "description": "+10% duração dos efeitos. Ápice: Égide Vital."
+    }
+   ],
+   "upgrades": [
+    {
+     "id": "a1",
+     "name": "Égide Forte I",
+     "description": "Por nível: +8% força dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.08
+      }
+     ],
+     "path": "a",
+     "tier": 1
+    },
+    {
+     "id": "a2",
+     "name": "Égide Forte II",
+     "description": "Por nível: +6% força dos efeitos.",
+     "maxRank": 2,
+     "requires": [
+      "a1"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.06
+      }
+     ],
+     "path": "a",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "a3",
+     "name": "Bastião Sagrado",
+     "description": "+30% força dos efeitos. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "a2"
+     ],
+     "mods": [
+      {
+       "field": "effectPower",
+       "op": "add",
+       "value": 0.3
+      }
+     ],
+     "path": "a",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "b3",
+      "c3"
+     ]
+    },
+    {
+     "id": "b1",
+     "name": "Égide Ágil I",
+     "description": "Por nível: −1 s recarga.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -1
+      }
+     ],
+     "path": "b",
+     "tier": 1
+    },
+    {
+     "id": "b2",
+     "name": "Égide Ágil II",
+     "description": "Por nível: −12% custo de mana.",
+     "maxRank": 2,
+     "requires": [
+      "b1"
+     ],
+     "mods": [
+      {
+       "field": "mpCost",
+       "op": "mul",
+       "value": -0.12
+      }
+     ],
+     "path": "b",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "b3",
+     "name": "Égide Contínua",
+     "description": "−3 s recarga. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "b2"
+     ],
+     "mods": [
+      {
+       "field": "cooldown",
+       "op": "add",
+       "value": -3
+      }
+     ],
+     "path": "b",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "c3"
+     ]
+    },
+    {
+     "id": "c1",
+     "name": "Égide Curativa I",
+     "description": "Por nível: +10% duração dos efeitos.",
+     "maxRank": 3,
+     "mods": [
+      {
+       "field": "effectDuration",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "path": "c",
+     "tier": 1
+    },
+    {
+     "id": "c2",
+     "name": "Égide Curativa II",
+     "description": "Por nível: +2% da vida máxima curada ao usar.",
+     "maxRank": 2,
+     "requires": [
+      "c1"
+     ],
+     "mods": [
+      {
+       "field": "healSelf",
+       "op": "add",
+       "value": 0.02
+      }
+     ],
+     "path": "c",
+     "tier": 2,
+     "mastery": 2
+    },
+    {
+     "id": "c3",
+     "name": "Égide Vital",
+     "description": "aplica regeneração por 6 s. Ápice: bloqueia os outros dois ápices desta habilidade.",
+     "maxRank": 1,
+     "requires": [
+      "c2"
+     ],
+     "mods": [],
+     "addEffects": [
+      {
+       "kind": "regen",
+       "duration": 6,
+       "value": 0.12
+      }
+     ],
+     "path": "c",
+     "tier": 3,
+     "mastery": 5,
+     "exclusive": [
+      "a3",
+      "b3"
+     ]
+    }
+   ]
+  }
+ }
+}

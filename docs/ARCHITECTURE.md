@@ -54,24 +54,32 @@ A simulação nunca importa render, app ou desktop, por isso o combate inteiro �
 ### Progressão e recompensas
 
 - Os atributos, as fórmulas e os limites ficam no [guia de combate](COMBAT.md).
-- Cada nível exige `arredondar(40 × nível^1,6 + 20)` XP e rende 3 pontos de atributo, 1 de talento e 1 de habilidade.
+- Cada nível exige `arredondar(40 × nível^1,6 + 20)` XP e rende 3 pontos de atributo, 1 de talento (+1 a cada 10 níveis) e 2 de habilidade.
 - XP e ouro dos monstros escalam com dificuldade. Elites valem três vezes o monstro comum equivalente. Chefes têm valores próprios, materiais e um equipamento garantido na tabela disponível da etapa.
-- A maestria de habilidade avança na conjuração. Maestria de arma e proficiência de classe avançam por abate, com peso maior para elites e chefes. A Alma avança por marcos únicos.
+- A maestria de habilidade avança só com uso válido (evento `skillUse` do motor: acertou, curou ou protegeu com inimigos presentes). Maestria de arma e proficiência de classe avançam por abate, com peso maior para elites e chefes. A Alma avança por marcos únicos.
+
+### Fase 3: talentos, árvores, maestrias e Alma
+
+- `src/game/progression/` concentra as regras puras: `talents.ts` (alocação, remoção, caminho, validação e custo da redistribuição), `classTree.ts` (árvore da classe e pontos de habilidade), `skills.ts` (aprimoramentos e maestria da habilidade), `specs.ts` (pontuação e reconhecimento das especializações), `soul.ts` (facetas, custos e conquistas), `bonuses.ts` (chaves de bônus especiais com tetos) e `build.ts` (`heroBuild()`, que monta atributos, conversões e bônus de todas as fontes).
+- O motor de combate recebe os bônus no `Combatant.bonus` e os aplica em pontos fixos (`bonusMultiplier`, `afterHit`, `onKill`, `heal`, `grantShield`, `waveStart`). `factory.ts` aplica os bônus gerais às habilidades efetivas; `hunt.ts` e `session.ts` cuidam de reerguer, ondas, recompensas, ritmo de caçada e offline. Fórmulas em [COMBAT.md](COMBAT.md).
+- `GameSession` é o único ponto que altera a progressão (`allocateTalent`, `removeTalent`, `respecTalents`, `allocateClassNode`, `upgradeSkill`, `downgradeSkill`, `respecSkills`, `raiseFacet`, `loadBuild`). Redistribuir exige a Área de Descanso e paga ouro. `heroBuild()` fica em cache por versão da sessão.
+- A árvore de talentos é desenhada por `src/render/talentTree.ts`: uma `Application` PixiJS própria, criada quando o menu abre e destruída quando fecha, sem ticker (redesenha sob demanda), com texturas do atlas `icons-p3` reaproveitadas. Os menus React só leem o estado. No modo expandido, o painel cobre a janela inteira e o palco principal pausa o desenho; a janela e o chão não mudam de lugar.
 
 ### Equipamento, inventário e builds
 
 - `equipment.ts` valida nível, classe, mão principal/secundária e opções de anel. Oferece a arma efetiva ao combate e reúne afixos específicos de habilidade. `loot.ts` gera itens com a semente da sessão, escalando modificadores por `raridade × (1 + 0,035 × (nível − 1))`. O nível do drop considera a região e o tipo de encontro.
 - O inventário tem 60 vagas. Itens favoritos ficam protegidos contra descarte, troca e retirada acidental.
 - `autoLoot.ts` decide o que sai quando um achado encontra a mochila cheia, um item por achado: vende o mais fraco entre as raridades escolhidas (o achado também concorre); se não houver, e a substituição estiver ligada, descarta um item inferior; senão, o achado é perdido. A ordem de valor é raridade, servir para a classe e nível, e um item nunca sai para dar lugar a outro de menor valor. Favoritos e peças de builds salvas ficam de fora, e o equipamento vestido nem chega à função. Regras (`lootRules`) e relatório (`lootReport`) ficam no save; os dois vêm desligados e vazios em saves antigos.
-- Presets referenciam os identificadores das peças que o jogador possui. A aplicação valida a movimentação inteira, atualiza as regras e preserva vida, mana e recargas existentes dentro dos novos limites. A distribuição de pontos salvos é uma referência de leitura.
+- Presets referenciam os identificadores das peças que o jogador possui. A aplicação valida a movimentação inteira, atualiza as regras e preserva vida, mana e recargas existentes dentro dos novos limites. Desde a v0.0.3, a build também guarda talentos, árvore da classe, aprimoramentos e especialização: na Área de Descanso a aplicação troca tudo e cobra a redistribuição dos pontos removidos (`buildPlan`); durante a caçada só equipamento, prioridades e configurações mudam.
 
 ## Arte
 
-Toda a arte vem de `tools/sprites/`, um gerador em TypeScript que desenha pixel a pixel com primitivas próprias (linhas, discos, contorno, sombreamento de borda) e uma paleta fixa. `npm run assets` gera `public/assets/atlas.png` (2048×512) e `atlas.json` com 405 quadros e 73 animações. Os personagens usam um esqueleto paramétrico em quadros de 64×64; o chefe usa 96×96. O render usa `scaleMode: nearest`, resolução inteira e `roundPixels`, então não há desfoque.
+Toda a arte vem de `tools/sprites/`, um gerador em TypeScript que desenha pixel a pixel com primitivas próprias (linhas, discos, contorno, sombreamento de borda) e uma paleta fixa. `npm run assets` gera `public/assets/atlas.png` (2048×512) e `atlas.json` com 405 quadros e 73 animações. Os personagens usam um esqueleto paramétrico em quadros de 64×64; o chefe usa 96×96. Os ícones da Fase 3 ficam num atlas separado, `public/assets/icons-p3.png` (256×82), gerado por `tools/icons/` com a mesma paleta; o atlas principal e o gerador de sprites não mudaram. O render usa `scaleMode: nearest`, resolução inteira e `roundPixels`, então não há desfoque.
 
 ## Persistência
 
 - **Tauri**: `rusqlite` (embutido) em `%APPDATA%\com.soulbar.desktop\soulbar.db` com WAL. Cada gravação é uma linha nova, e o banco guarda as 10 últimas por slot.
 - **Envelope** `{v, sum, body}` com FNV-1a. Na leitura, `SaveManager.load()` tenta do mais recente para o mais antigo e informa `source: latest | backup | new`.
 - `migrate()` preenche os campos novos e desbloqueia habilidades compatíveis com classe e nível do personagem. Conserva o progresso, os itens e as preferências antigos. Em saves anteriores à v2, também cria regras de combate automático para as habilidades que a v0.0.1 não tinha: quem usava as regras padrão recebe o padrão atual, e quem personalizou mantém as suas e ganha as novas no fim da lista.
-- Antes da primeira gravação no formato v2, `SaveManager` preserva o envelope antigo no slot `main:pre-migration-v1`, fora da rotação normal. Se a cópia falhar, a gravação aguarda nova tentativa. Se o histórico principal ficar ilegível, a leitura tenta também a cópia da migração.
+- Save v3 (v0.0.3): `reconcileProgression()` recalcula os saldos como `total ganho − investido`, descarta talentos da amostra antiga, nós de outra classe e aprimoramentos inválidos (os pontos voltam ao saldo), valida as facetas da Alma e concede retroativamente as conquistas já alcançadas.
+- Antes da primeira gravação num formato novo, `SaveManager` preserva o envelope antigo no slot `main:pre-migration-v{versão antiga}`, fora da rotação normal. Se a cópia falhar, a gravação aguarda nova tentativa. Se o histórico principal ficar ilegível, a leitura tenta também a cópia da migração.

@@ -1,0 +1,536 @@
+{
+ "note": "Gerado por tools/content/build-progression.ts (npm run talents). Chefes e regiões usam as chaves boss:<estágio> e discover:<estágio>.",
+ "firstBossKill": 3,
+ "regionDiscovered": 1,
+ "maxRank": 10,
+ "facets": [
+  {
+   "id": "combat",
+   "name": "Fúria da Alma",
+   "theme": "Combate",
+   "perRank": {
+    "mods": [
+     {
+      "stat": "atk",
+      "op": "mul",
+      "value": 0.01
+     },
+     {
+      "stat": "matk",
+      "op": "mul",
+      "value": 0.01
+     }
+    ],
+    "description": "+1% ataque físico; +1% ataque mágico"
+   },
+   "seals": [
+    {
+     "rank": 5,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "bossDamage",
+       "value": 0.05
+      }
+     ],
+     "description": "+5% dano contra chefes"
+    },
+    {
+     "rank": 10,
+     "mods": [
+      {
+       "stat": "critDmg",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% dano crítico"
+    }
+   ]
+  },
+  {
+   "id": "survival",
+   "name": "Vigor da Alma",
+   "theme": "Sobrevivência",
+   "perRank": {
+    "mods": [
+     {
+      "stat": "maxHp",
+      "op": "mul",
+      "value": 0.015
+     },
+     {
+      "stat": "def",
+      "op": "mul",
+      "value": 0.005
+     },
+     {
+      "stat": "res",
+      "op": "mul",
+      "value": 0.005
+     }
+    ],
+    "description": "+1,5% vida máxima; +0,5% defesa física; +0,5% defesa mágica"
+   },
+   "seals": [
+    {
+     "rank": 5,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "waveShield",
+       "value": 0.03
+      }
+     ],
+     "description": "+3% da vida máxima como escudo no início de cada onda"
+    },
+    {
+     "rank": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "reviveSpeed",
+       "value": 0.15
+      }
+     ],
+     "description": "+15% do tempo para se reerguer a menos"
+    }
+   ]
+  },
+  {
+   "id": "exploration",
+   "name": "Olhar da Alma",
+   "theme": "Exploração",
+   "perRank": {
+    "mods": [
+     {
+      "stat": "goldGain",
+      "op": "add",
+      "value": 0.02
+     }
+    ],
+    "bonuses": [
+     {
+      "key": "dropRarity",
+      "value": 0.005
+     }
+    ],
+    "description": "+2% ouro; +0,5% chance de raridade maior nos drops"
+   },
+   "seals": [
+    {
+     "rank": 5,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "materialFind",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% chance de materiais"
+    },
+    {
+     "rank": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "challengeGold",
+       "value": 0.2
+      }
+     ],
+     "description": "+20% ouro de elites e chefes"
+    }
+   ]
+  },
+  {
+   "id": "mastery",
+   "name": "Memória da Alma",
+   "theme": "Maestria",
+   "perRank": {
+    "mods": [
+     {
+      "stat": "masteryGain",
+      "op": "add",
+      "value": 0.03
+     }
+    ],
+    "description": "+3% ganho de maestria"
+   },
+   "seals": [
+    {
+     "rank": 5,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "challengeXp",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% XP de elites e chefes"
+    },
+    {
+     "rank": 10,
+     "mods": [
+      {
+       "stat": "masteryGain",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "description": "+10% ganho de maestria"
+    }
+   ]
+  },
+  {
+   "id": "efficiency",
+   "name": "Ritmo da Alma",
+   "theme": "Eficiência geral",
+   "perRank": {
+    "mods": [
+     {
+      "stat": "xpGain",
+      "op": "add",
+      "value": 0.015
+     },
+     {
+      "stat": "offlineGain",
+      "op": "add",
+      "value": 0.02
+     }
+    ],
+    "description": "+1,5% XP; +2% eficiência offline"
+   },
+   "seals": [
+    {
+     "rank": 5,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "offlineHours",
+       "value": 1
+      }
+     ],
+     "description": "+1 h no limite de progresso offline"
+    },
+    {
+     "rank": 10,
+     "mods": [],
+     "bonuses": [
+      {
+       "key": "streakGain",
+       "value": 0.005
+      }
+     ],
+     "description": "+0,5% XP e ouro a cada 10 min de caçada sem cair (até 10 vezes)"
+    }
+   ]
+  }
+ ],
+ "achievements": [
+  {
+   "id": "level:5",
+   "name": "Marco do nível 5",
+   "description": "Alcançar o nível 5.",
+   "points": 1,
+   "kind": "level",
+   "value": 5
+  },
+  {
+   "id": "level:10",
+   "name": "Marco do nível 10",
+   "description": "Alcançar o nível 10.",
+   "points": 1,
+   "kind": "level",
+   "value": 10
+  },
+  {
+   "id": "level:15",
+   "name": "Marco do nível 15",
+   "description": "Alcançar o nível 15.",
+   "points": 1,
+   "kind": "level",
+   "value": 15
+  },
+  {
+   "id": "level:20",
+   "name": "Marco do nível 20",
+   "description": "Alcançar o nível 20.",
+   "points": 2,
+   "kind": "level",
+   "value": 20
+  },
+  {
+   "id": "level:30",
+   "name": "Marco do nível 30",
+   "description": "Alcançar o nível 30.",
+   "points": 2,
+   "kind": "level",
+   "value": 30
+  },
+  {
+   "id": "level:40",
+   "name": "Marco do nível 40",
+   "description": "Alcançar o nível 40.",
+   "points": 2,
+   "kind": "level",
+   "value": 40
+  },
+  {
+   "id": "level:50",
+   "name": "Marco do nível 50",
+   "description": "Alcançar o nível 50.",
+   "points": 3,
+   "kind": "level",
+   "value": 50
+  },
+  {
+   "id": "level:60",
+   "name": "Marco do nível 60",
+   "description": "Alcançar o nível 60.",
+   "points": 3,
+   "kind": "level",
+   "value": 60
+  },
+  {
+   "id": "level:70",
+   "name": "Marco do nível 70",
+   "description": "Alcançar o nível 70.",
+   "points": 3,
+   "kind": "level",
+   "value": 70
+  },
+  {
+   "id": "level:80",
+   "name": "Marco do nível 80",
+   "description": "Alcançar o nível 80.",
+   "points": 3,
+   "kind": "level",
+   "value": 80
+  },
+  {
+   "id": "level:90",
+   "name": "Marco do nível 90",
+   "description": "Alcançar o nível 90.",
+   "points": 4,
+   "kind": "level",
+   "value": 90
+  },
+  {
+   "id": "level:100",
+   "name": "Marco do nível 100",
+   "description": "Alcançar o nível 100.",
+   "points": 5,
+   "kind": "level",
+   "value": 100
+  },
+  {
+   "id": "kills:100",
+   "name": "100 abates",
+   "description": "Derrotar 100 inimigos.",
+   "points": 1,
+   "kind": "kills",
+   "value": 100
+  },
+  {
+   "id": "kills:1000",
+   "name": "1.000 abates",
+   "description": "Derrotar 1.000 inimigos.",
+   "points": 2,
+   "kind": "kills",
+   "value": 1000
+  },
+  {
+   "id": "kills:5000",
+   "name": "5.000 abates",
+   "description": "Derrotar 5.000 inimigos.",
+   "points": 3,
+   "kind": "kills",
+   "value": 5000
+  },
+  {
+   "id": "kills:20000",
+   "name": "20.000 abates",
+   "description": "Derrotar 20.000 inimigos.",
+   "points": 4,
+   "kind": "kills",
+   "value": 20000
+  },
+  {
+   "id": "kills:100000",
+   "name": "100.000 abates",
+   "description": "Derrotar 100.000 inimigos.",
+   "points": 5,
+   "kind": "kills",
+   "value": 100000
+  },
+  {
+   "id": "bosses:10",
+   "name": "Caçador de chefes 10",
+   "description": "Derrotar 10 chefes.",
+   "points": 2,
+   "kind": "bossKills",
+   "value": 10
+  },
+  {
+   "id": "bosses:50",
+   "name": "Caçador de chefes 50",
+   "description": "Derrotar 50 chefes.",
+   "points": 3,
+   "kind": "bossKills",
+   "value": 50
+  },
+  {
+   "id": "bosses:200",
+   "name": "Caçador de chefes 200",
+   "description": "Derrotar 200 chefes.",
+   "points": 4,
+   "kind": "bossKills",
+   "value": 200
+  },
+  {
+   "id": "proficiency:5",
+   "name": "Proficiência 5",
+   "description": "Proficiência de classe nível 5.",
+   "points": 1,
+   "kind": "proficiency",
+   "value": 5
+  },
+  {
+   "id": "proficiency:10",
+   "name": "Proficiência 10",
+   "description": "Proficiência de classe nível 10.",
+   "points": 2,
+   "kind": "proficiency",
+   "value": 10
+  },
+  {
+   "id": "proficiency:20",
+   "name": "Proficiência 20",
+   "description": "Proficiência de classe nível 20.",
+   "points": 3,
+   "kind": "proficiency",
+   "value": 20
+  },
+  {
+   "id": "proficiency:30",
+   "name": "Proficiência 30",
+   "description": "Proficiência de classe nível 30.",
+   "points": 4,
+   "kind": "proficiency",
+   "value": 30
+  },
+  {
+   "id": "weapon:10",
+   "name": "Maestria de arma 10",
+   "description": "Cada arma que chegar à maestria 10 rende 1 ponto(s), uma única vez.",
+   "points": 1,
+   "kind": "weaponMastery",
+   "value": 10
+  },
+  {
+   "id": "weapon:25",
+   "name": "Maestria de arma 25",
+   "description": "Cada arma que chegar à maestria 25 rende 2 ponto(s), uma única vez.",
+   "points": 2,
+   "kind": "weaponMastery",
+   "value": 25
+  },
+  {
+   "id": "weapon:50",
+   "name": "Maestria de arma 50",
+   "description": "Cada arma que chegar à maestria 50 rende 3 ponto(s), uma única vez.",
+   "points": 3,
+   "kind": "weaponMastery",
+   "value": 50
+  },
+  {
+   "id": "skill:5",
+   "name": "Maestria de habilidade 5",
+   "description": "Cada habilidade que chegar à maestria 5 rende 1 ponto(s), uma única vez.",
+   "points": 1,
+   "kind": "skillMastery",
+   "value": 5
+  },
+  {
+   "id": "skill:15",
+   "name": "Maestria de habilidade 15",
+   "description": "Cada habilidade que chegar à maestria 15 rende 2 ponto(s), uma única vez.",
+   "points": 2,
+   "kind": "skillMastery",
+   "value": 15
+  },
+  {
+   "id": "special:keystone",
+   "name": "Pilar da Alma",
+   "description": "Investir em um talento principal.",
+   "points": 2,
+   "kind": "keystone"
+  },
+  {
+   "id": "special:spec",
+   "name": "Caminho Reconhecido",
+   "description": "Ter uma especialização predominante reconhecida.",
+   "points": 2,
+   "kind": "spec"
+  },
+  {
+   "id": "special:hybrid",
+   "name": "Duas Naturezas",
+   "description": "Ter duas especializações com progresso de pelo menos 60% da principal.",
+   "points": 2,
+   "kind": "hybrid"
+  },
+  {
+   "id": "special:capstone",
+   "name": "Ápice",
+   "description": "Aprender o ápice de qualquer habilidade.",
+   "points": 1,
+   "kind": "capstone"
+  },
+  {
+   "id": "special:allskills",
+   "name": "Arsenal Completo",
+   "description": "Aprender todas as habilidades da classe.",
+   "points": 2,
+   "kind": "allSkills"
+  },
+  {
+   "id": "special:gold10k",
+   "name": "Cofre Cheio",
+   "description": "Ter 10.000 de ouro.",
+   "points": 1,
+   "kind": "gold",
+   "value": 10000
+  },
+  {
+   "id": "special:gold100k",
+   "name": "Tesouro da Alma",
+   "description": "Ter 100.000 de ouro.",
+   "points": 2,
+   "kind": "gold",
+   "value": 100000
+  },
+  {
+   "id": "special:legendary",
+   "name": "Relíquia",
+   "description": "Possuir um item lendário ou mais raro.",
+   "points": 2,
+   "kind": "legendary"
+  },
+  {
+   "id": "special:flawless",
+   "name": "Sem Cair",
+   "description": "Derrotar um chefe sem cair durante a luta.",
+   "points": 2,
+   "kind": "flawless"
+  },
+  {
+   "id": "special:looter",
+   "name": "Mochila Organizada",
+   "description": "O loot automático vender 100 itens.",
+   "points": 1,
+   "kind": "autoLoot",
+   "value": 100
+  }
+ ]
+}

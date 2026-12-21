@@ -4,6 +4,7 @@
 import { Rng } from '../core/rng';
 import { Emitter } from '../core/emitter';
 import { bounded } from '../progression/stats';
+import { zeroBonuses, type Bonuses } from '../progression/bonuses';
 import { elementalMultiplier, healAmount, rollDamage } from './formulas';
 import type { BasicAttackDef, CombatSettings, EffectiveSkill, Element, PriorityRule, Row, SkillEffect, Stats } from '../types';
 
@@ -20,6 +21,8 @@ interface ActionTiming {
   hit: boolean;
   anim: 'attack' | 'cast' | 'defend';
   heavy?: boolean;
+  /** Identifica o uso da habilidade (a maestria conta um uso válido por vez). */
+  useId?: number;
 }
 
 export type Action = ActionTiming & (
@@ -65,6 +68,12 @@ export interface Combatant {
   attackCount: number;
   xp: number;
   gold: number;
+  /** Bônus especiais (talentos, árvore da classe, maestria, Alma). Só heróis têm. */
+  bonus?: Bonuses;
+  /** Golpes seguidos no mesmo alvo (Frenesi). */
+  frenzy?: { target: number; stacks: number };
+  /** Último elemento que atingiu esta unidade, para as reações elementais. */
+  elementMark?: { element: Element; until: number };
 }
 
 export interface Projectile {
@@ -86,6 +95,9 @@ interface HitPayload {
   skill?: EffectiveSkill;
   element?: Element;
   range?: number;
+  useId?: number;
+  /** Contra-ataque ou golpe extra: não gera novos contra-ataques nem espinhos. */
+  counter?: boolean;
 }
 
 interface Trap {
@@ -103,6 +115,7 @@ export type CombatEvent =
   | { type: 'projectileHit'; pid: number; x: number; y: number; sprite: string }
   | { type: 'damage'; id: number; src: number; amount: number; crit: boolean; dodged: boolean; blocked: boolean; dot?: boolean }
   | { type: 'heal'; id: number; amount: number }
+  | { type: 'skillUse'; id: number; skill: string }
   | { type: 'buff'; id: number; kind: BuffKind }
   | { type: 'death'; id: number; side: Side; killer?: number }
   | { type: 'aoe'; x: number; radius: number; kind: 'fire' | 'holy' | 'frost' | 'slash' };
@@ -119,6 +132,25 @@ export interface CombatOptions {
 export const GROUND_SPACING = 3;
 const ROW_RANK: Record<Row, number> = { front: 0, mid: 1, back: 2 };
 const DEBUFFS: readonly BuffKind[] = ['burn', 'bleed', 'slow', 'freeze', 'stun', 'mark', 'taunt'];
+const ALLY_BUFFS: readonly BuffKind[] = ['atkUp', 'guard', 'shield', 'regen', 'evade'];
+const NO_BONUS: Bonuses = Object.freeze(zeroBonuses());
+const bonusOf = (u: Combatant): Bonuses => u.bonus ?? NO_BONUS;
+/** Teto de escudo acumulado: impede invulnerabilidade permanente. */
+const SHIELD_CAP = 0.6;
+/**
+ * Retorno decrescente do bônus de dano somado (talentos, árvore, maestria e
+ * Alma): até +80% conta inteiro, o que passa disso vale metade, com teto de
+ * +200%. Impede que vários bônus aditivos virem um multiplicador sem fim.
+ */
+export function damagePool(add: number): number {
+  return add <= DAMAGE_POOL_KNEE ? add : Math.min(DAMAGE_POOL_CAP, DAMAGE_POOL_KNEE + (add - DAMAGE_POOL_KNEE) * 0.5);
+}
+export const DAMAGE_POOL_KNEE = 0.8;
+export const DAMAGE_POOL_CAP = 2;
+/** Teto da soma dos bônus situacionais (chefe, elite, morto-vivo, primeiro golpe e execução). */
+export const SITUATIONAL_CAP = 0.5;
+/** Teto de toda redução de dano somada (talentos, árvore e Alma). */
+const REDUCTION_CAP = 0.75;
 
 function present(u: Combatant): boolean {
   return u.state !== 'dead' && !u.removed;
@@ -131,6 +163,8 @@ export class CombatSim {
   projectiles: Projectile[] = [];
   time = 0;
   private nextId = 1;
+  private nextUse = 1;
+  private readonly credited = new Map<number, number>();
   private readonly byId = new Map<number, Combatant>();
   private readonly traps: Trap[] = [];
   private readonly sortedHeroes: Combatant[] = [];
@@ -203,10 +237,13 @@ export class CombatSim {
   }
 
   private tickUnit(u: Combatant, dt: number) {
-    const haste = 1 + u.stats.haste;
+    const bonus = bonusOf(u);
+    const haste = 1 + u.stats.haste + (u.frenzy ? u.frenzy.stacks * bonus.frenzy : 0);
     u.basicCd = Math.max(0, u.basicCd - dt * haste);
     for (const k in u.cds) if (u.cds[k] > 0) u.cds[k] = Math.max(0, u.cds[k] - dt);
-    const recovery = u.side === 'hero' && !this.hasEnemies() ? 2 : 1;
+    const calm = u.side === 'hero' && !this.hasEnemies();
+    if (calm) u.frenzy = undefined;
+    const recovery = calm ? 2 + bonus.waveRecovery : 1;
     u.hp = Math.min(u.stats.maxHp, u.hp + u.stats.hpRegen * dt * recovery);
     u.mp = Math.min(u.stats.maxMp, u.mp + u.stats.mpRegen * dt * recovery);
     let kept = 0;
@@ -223,7 +260,7 @@ export class CombatSim {
         }
         if (!present(u)) return;
       }
-      if (b.kind === 'regen') this.heal(u, b.value * appliedFor, true);
+      if (b.kind === 'regen') this.heal(u, b.value * appliedFor, { quiet: true });
       if (b.t > 0 && !(b.kind === 'shield' && b.value <= 0)) u.buffs[kept++] = b;
     }
     u.buffs.length = kept;
@@ -495,7 +532,7 @@ export class CombatSim {
     u.mp = Math.max(0, u.mp - sk.mpCost);
     u.cds[sk.id] = Math.max(0.25, sk.cooldown * (1 - u.stats.cdr));
     const hitAt = sk.windup ?? (sk.anim === 'defend' ? 0.1 : sk.anim === 'cast' ? 0.45 : 0.25);
-    u.action = { kind: 'skill', skill: sk, targets: targets.map((target) => target.id), hitAt, endAt: hitAt + 0.35, hit: false, anim: sk.anim, heavy: sk.heavy };
+    u.action = { kind: 'skill', skill: sk, targets: targets.map((target) => target.id), hitAt, endAt: hitAt + 0.35, hit: false, anim: sk.anim, heavy: sk.heavy, useId: this.nextUse++ };
     this.face(u, targets[0]);
     this.setState(u, sk.anim);
     u.stateT = 0;
@@ -526,13 +563,22 @@ export class CombatSim {
     const trap = sk.effects?.find((effect) => effect.kind === 'trap');
     const payload: HitPayload = {
       power: sk.power, scaling: sk.scaling, aoe: sk.aoe ?? 0, skill: sk, element: sk.element,
-      range: sk.anim === 'attack' && !sk.projectile && sk.range < 55 ? sk.range : undefined,
+      range: sk.anim === 'attack' && !sk.projectile && sk.range < 55 ? sk.range : undefined, useId: a.useId,
     };
+    let valid = false;
+    let resolved = false;
     for (const id of a.targets) {
       const target = this.get(id);
       if (!target || !present(target) || this.dist(u, target) > sk.range) continue;
+      resolved = true;
       if (sk.kind !== 'damage') {
-        if (sk.kind === 'heal') this.heal(target, u.stats[sk.scaling] * sk.power);
+        if (sk.kind === 'heal') {
+          const healed = this.heal(target, u.stats[sk.scaling] * sk.power * this.healMult(u, target), {
+            shield: sk.healShield, overheal: bonusOf(u).overhealShield, shieldPower: bonusOf(u).shieldPower,
+          });
+          if (healed >= 1) valid = true;
+        } else if (this.hasEnemies()) valid = true;
+        if (sk.behaviors.includes('cleanse')) target.buffs = target.buffs.filter((b) => !DEBUFFS.includes(b.kind));
         this.applyEffects(u, target, sk);
         continue;
       }
@@ -550,6 +596,41 @@ export class CombatSim {
       } else if (sk.projectile) this.spawnProjectile(u, target, sk.projectile, payload);
       else this.hit(u, target, payload);
     }
+    if (!resolved) return;
+    // efeitos no conjurador vindos dos aprimoramentos e da árvore da classe
+    if (sk.shieldSelf > 0) this.grantShield(u, u.stats[sk.scaling] * sk.shieldSelf * (1 + bonusOf(u).shieldPower), 5);
+    if (sk.healSelf > 0) this.heal(u, u.stats.maxHp * sk.healSelf * this.healMult(u, u));
+    if (valid) this.creditUse(u, sk, a.useId);
+  }
+
+  /** Multiplicador de cura: quem cura (Poder de cura) e quem recebe (Cura recebida). */
+  private healMult(src: Combatant, target: Combatant) {
+    return Math.max(0, 1 + bonusOf(src).healPower) * (1 + bonusOf(target).healTaken);
+  }
+
+  /** Registra um uso válido da habilidade (uma vez por uso), para a maestria. */
+  private creditUse(u: Combatant, sk: EffectiveSkill, useId?: number) {
+    if (u.side !== 'hero' || !useId || (this.credited.get(u.id) ?? 0) >= useId) return;
+    this.credited.set(u.id, useId);
+    this.events.emit({ type: 'skillUse', id: u.id, skill: sk.id });
+  }
+
+  /** Escudo acumulável com teto de 60% da vida máxima. */
+  grantShield(t: Combatant, value: number, duration: number) {
+    if (!present(t) || !(value > 0)) return;
+    const cap = t.stats.maxHp * SHIELD_CAP;
+    const cur = this.hasBuff(t, 'shield');
+    if (cur) {
+      cur.value = Math.min(cap, cur.value + value);
+      cur.t = Math.max(cur.t, duration);
+      this.events.emit({ type: 'buff', id: t.id, kind: 'shield' });
+    } else this.addBuff(t, { kind: 'shield', t: duration, value: Math.min(cap, value) });
+  }
+
+  /** Início de cada onda (chamado pela caçada): Escudo de Onda. */
+  waveStart(u: Combatant) {
+    const share = bonusOf(u).waveShield;
+    if (share > 0) this.grantShield(u, u.stats.maxHp * share, 8);
   }
 
   private addBuff(u: Combatant, buff: Buff) {
@@ -568,16 +649,31 @@ export class CombatSim {
   private applyEffects(u: Combatant, target: Combatant, sk: EffectiveSkill) {
     if (!present(target)) return;
     for (const effect of sk.effects ?? []) this.applyEffect(u, target, sk, effect);
+    const bonus = bonusOf(u);
     if (sk.dot > 0 && sk.behaviors.includes('regen')) {
-      this.addBuff(target, { kind: 'regen', t: 4, value: u.stats[sk.scaling] * sk.dot / 2 });
+      this.addBuff(target, { kind: 'regen', t: 4 * (1 + sk.effectDuration), value: u.stats[sk.scaling] * sk.dot / 2 * this.healMult(u, target) });
     }
     const burn = sk.behaviors.includes('burn');
     if (sk.dot > 0 && (burn || sk.behaviors.includes('bleed'))) {
       const base = sk.effects?.find((effect) => effect.kind === (burn ? 'burn' : 'bleed'));
       const baseValue = base && 'value' in base ? base.value : 0;
-      const value = (baseValue + sk.dot / 2) * u.stats[sk.scaling] * elementalMultiplier(target.stats, sk.element);
-      this.addBuff(target, { kind: burn ? 'burn' : 'bleed', t: 4, value, src: u.id });
+      const value = (baseValue + sk.dot / 2) * u.stats[sk.scaling] * elementalMultiplier(target.stats, sk.element) * (1 + bonus.dotDamage);
+      this.addBuff(target, { kind: burn ? 'burn' : 'bleed', t: 4 * (1 + sk.effectDuration), value, src: u.id });
     }
+  }
+
+  /** Duração e força de um efeito depois dos aprimoramentos e bônus de quem aplica. */
+  private scaled(u: Combatant, sk: EffectiveSkill, kind: BuffKind, duration: number, value: number) {
+    const bonus = bonusOf(u);
+    let t = duration * (1 + sk.effectDuration);
+    let v = value * (1 + sk.effectPower);
+    if (ALLY_BUFFS.includes(kind)) t *= 1 + bonus.buffDuration;
+    else if (kind !== 'burn' && kind !== 'bleed') t *= 1 + bonus.ccDuration;
+    if (kind === 'burn' || kind === 'bleed') v *= 1 + bonus.dotDamage;
+    if (kind === 'slow') v = Math.min(0.8, v);
+    if (kind === 'guard' || kind === 'evade') v = Math.min(0.85, v);
+    if (kind === 'mark' || kind === 'atkUp') v = Math.min(1, v);
+    return { t, v };
   }
 
   private applyEffect(u: Combatant, target: Combatant, sk: EffectiveSkill, effect: SkillEffect) {
@@ -593,32 +689,43 @@ export class CombatSim {
       case 'pierce':
       case 'undeadBonus':
         return;
-      case 'attackUp':
-        this.addBuff(target, { kind: 'atkUp', t: effect.duration, value: effect.value });
+      case 'attackUp': {
+        const { t, v } = this.scaled(u, sk, 'atkUp', effect.duration, effect.value);
+        this.addBuff(target, { kind: 'atkUp', t, value: v });
         return;
-      case 'guard':
-        this.addBuff(target, { kind: 'guard', t: sk.duration ?? effect.duration, value: effect.value, extra: effect.reflect ?? sk.reflect });
+      }
+      case 'guard': {
+        const { t, v } = this.scaled(u, sk, 'guard', sk.duration ?? effect.duration, effect.value);
+        this.addBuff(target, { kind: 'guard', t, value: v, extra: effect.reflect ?? sk.reflect });
         return;
-      case 'shield':
-        this.addBuff(target, { kind: 'shield', t: effect.duration, value: u.stats[sk.scaling] * sk.power * effect.value });
+      }
+      case 'shield': {
+        const { t, v } = this.scaled(u, sk, 'shield', effect.duration, u.stats[sk.scaling] * sk.power * effect.value);
+        this.grantShield(target, v * (1 + bonusOf(u).shieldPower), t);
         return;
+      }
       case 'burn':
       case 'bleed':
       case 'regen': {
-        const resist = effect.kind === 'regen' ? 1 : elementalMultiplier(target.stats, sk.element);
-        this.addBuff(target, { kind: effect.kind, t: effect.duration, value: u.stats[sk.scaling] * effect.value * resist, src: u.id });
+        const resist = effect.kind === 'regen' ? this.healMult(u, target) : elementalMultiplier(target.stats, sk.element);
+        const { t, v } = this.scaled(u, sk, effect.kind, effect.duration, u.stats[sk.scaling] * effect.value * resist);
+        this.addBuff(target, { kind: effect.kind, t, value: v, src: u.id });
         return;
       }
       case 'stun':
       case 'freeze':
-      case 'taunt':
-        this.addBuff(target, { kind: effect.kind, t: effect.duration * (target.isBoss ? 0.35 : 1), value: effect.value, src: u.id });
+      case 'taunt': {
+        const { t } = this.scaled(u, sk, effect.kind, effect.duration, effect.value);
+        this.addBuff(target, { kind: effect.kind, t: t * (target.isBoss ? 0.35 : 1), value: effect.value, src: u.id });
         return;
+      }
       case 'evade':
       case 'mark':
-      case 'slow':
-        this.addBuff(target, { kind: effect.kind, t: effect.duration, value: effect.value, src: u.id });
+      case 'slow': {
+        const { t, v } = this.scaled(u, sk, effect.kind, effect.duration, effect.value);
+        this.addBuff(target, { kind: effect.kind, t, value: v, src: u.id });
         return;
+      }
     }
   }
 
@@ -679,6 +786,20 @@ export class CombatSim {
       if (v === primary) hitPrimary = true;
       if (sk) this.applyEffects(src, v, sk);
     }
+    if (hitPrimary && sk) {
+      this.creditUse(src, sk, pl.useId);
+      // golpe extra no alvo principal (sem efeitos, sem área)
+      if (sk.extraHit > 0 && present(primary)) this.damage(src, primary, { ...pl, power: pl.power * sk.extraHit, aoe: 0, counter: true });
+      // saltos para inimigos próximos que a área não atingiu
+      if (sk.chain > 0) {
+        const hit = new Set(victims.map((v) => v.id));
+        const jumps = this.enemiesOf(src)
+          .filter((e) => !hit.has(e.id) && Math.abs(e.x - primary.x) <= 60)
+          .sort((a, b) => Math.abs(a.x - primary.x) - Math.abs(b.x - primary.x))
+          .slice(0, sk.chain);
+        for (const j of jumps) this.damage(src, j, { ...pl, power: pl.power * 0.6, aoe: 0, counter: true });
+      }
+    }
     const pierce = sk?.effects?.find((effect) => effect.kind === 'pierce');
     if (hitPrimary && sk?.projectile && pierce?.carry) {
       const direction = Math.sign(primary.x - src.x);
@@ -698,6 +819,42 @@ export class CombatSim {
     }
   }
 
+  /** Multiplicador dos bônus de quem ataca e da redução de quem recebe. Sem bônus, vale 1. */
+  private bonusMultiplier(src: Combatant, t: Combatant, pl: HitPayload): number {
+    const sk = pl.skill;
+    const sb = src.bonus;
+    const tb = t.bonus;
+    let add = 0;
+    // bônus situacionais (chefe, elite, morto-vivo, primeiro golpe, execução) têm teto próprio
+    let situational = 0;
+    if (sb) {
+      add += pl.scaling === 'matk' ? sb.magicDamage : sb.physDamage;
+      add += pl.aoe > 0 || sk?.target === 'enemies' ? sb.aoeDamage : sb.singleDamage;
+      add += sk ? sb.skillDamage : sb.basicDamage;
+      if (t.isBoss) situational += sb.bossDamage;
+      if (t.isElite) situational += sb.eliteDamage;
+      if (t.tags.includes('undead')) situational += sb.undeadDamage;
+      if (pl.element) add += sb.elementalDamage;
+      if (t.hp >= t.stats.maxHp) situational += sb.firstStrike;
+      if (t.hp < t.stats.maxHp * 0.35) situational += sb.executeDamage;
+      // reação elemental: um elemento diferente do último que atingiu o alvo nos últimos 4 s
+      const mark = t.elementMark;
+      if (pl.element && sb.elementalReaction > 0 && mark && mark.element !== pl.element && mark.until > this.time) add += 0.2 + sb.elementalReaction;
+    }
+    if (sk) {
+      if (t.hp < t.stats.maxHp * 0.35) situational += sk.execute;
+      if (t.isBoss) situational += sk.bossBonus;
+    }
+    add += Math.min(SITUATIONAL_CAP, situational);
+    if (pl.element) t.elementMark = { element: pl.element, until: this.time + 4 };
+    let mult = 1 + damagePool(add);
+    if (tb) {
+      const reduction = tb.damageReduction + (src.isBoss ? tb.bossDamageTaken : 0) + (t.hp < t.stats.maxHp * 0.3 ? tb.lowHpGuard : 0);
+      mult *= 1 - Math.min(REDUCTION_CAP, reduction);
+    }
+    return mult;
+  }
+
   damage(src: Combatant, t: Combatant, pl: HitPayload): boolean {
     if (!present(t)) return false;
     const sk = pl.skill;
@@ -715,6 +872,8 @@ export class CombatSim {
       damageTaken,
       pierce: pierce?.value ?? 0,
       guard: guard?.value ?? 0,
+      bonus: this.bonusMultiplier(src, t, pl),
+      critBonus: sk?.critBonus ?? 0,
     });
     if (dodged) {
       this.events.emit({ type: 'damage', id: t.id, src: src.id, amount, crit, dodged, blocked });
@@ -724,7 +883,40 @@ export class CombatSim {
     if (reflected > 0) this.applyRaw(src, reflected, t.id, { crit: false, dodged: false, blocked: false });
     const dealt = this.applyRaw(t, amount, src.id, { crit, dodged, blocked });
     if (present(t) && !t.action && !t.isBoss && t.state !== 'defend' && dealt > t.stats.maxHp * 0.08) this.setState(t, 'hurt');
+    this.afterHit(src, t, pl, dealt, blocked);
     return true;
+  }
+
+  /** Roubo de vida, Frenesi, espinhos, bloqueio e devoluções por abate. */
+  private afterHit(src: Combatant, t: Combatant, pl: HitPayload, dealt: number, blocked: boolean) {
+    const sk = pl.skill;
+    const sb = src.bonus;
+    if (sb && dealt > 0 && present(src)) {
+      const steal = sb.lifeSteal + (sk?.lifesteal ?? 0);
+      if (steal > 0) this.heal(src, dealt * steal, { quiet: true });
+      if (sb.sharedLifeSteal > 0) {
+        const allies = this.alive(src.side).sort((a, b) => a.hp / a.stats.maxHp - b.hp / b.stats.maxHp);
+        if (allies[0]) this.heal(allies[0], dealt * sb.sharedLifeSteal, { quiet: true });
+      }
+      if (sb.frenzy > 0 && !sk && !pl.counter) {
+        src.frenzy = src.frenzy?.target === t.id ? { target: t.id, stacks: Math.min(5, src.frenzy.stacks + 1) } : { target: t.id, stacks: 1 };
+      }
+    } else if (!sb && sk?.lifesteal && dealt > 0) this.heal(src, dealt * sk.lifesteal, { quiet: true });
+    const tb = t.bonus;
+    if (tb && present(t) && present(src) && !pl.counter) {
+      if (tb.thorns > 0 && pl.range !== undefined && dealt > 0) this.applyRaw(src, dealt * tb.thorns, t.id, { crit: false, dodged: false, blocked: false });
+      if (blocked) {
+        if (tb.blockHeal > 0) this.heal(t, t.stats.maxHp * tb.blockHeal, { quiet: true });
+        if (tb.counterChance > 0 && present(src) && this.rng.chance(tb.counterChance)) {
+          this.damage(t, src, { power: t.basic.power, scaling: t.basic.kind === 'magic' ? 'matk' : 'atk', aoe: 0, element: t.basic.element, counter: true });
+        }
+      }
+    }
+    // devolução de mana e recarga ao derrotar com a habilidade
+    if (sk && !present(t) && present(src)) {
+      if (sk.manaRefund > 0) src.mp = Math.min(src.stats.maxMp, src.mp + sk.mpCost * sk.manaRefund);
+      if (sk.cdOnKill > 0 && src.cds[sk.id] > 0) src.cds[sk.id] = Math.max(0, src.cds[sk.id] - sk.cdOnKill);
+    }
   }
 
   private applyRaw(t: Combatant, damage: number, srcId: number, hit?: { crit: boolean; dodged: boolean; blocked: boolean }): number {
@@ -736,21 +928,46 @@ export class CombatSim {
       shield.value -= absorbed;
       dmg -= absorbed;
     }
+    // Égide de Mana: parte do dano é paga com mana (1 de mana por 1 de dano)
+    const manaShield = t.bonus?.manaShield ?? 0;
+    if (manaShield > 0 && dmg > 0 && t.mp > 0) {
+      const paid = Math.min(t.mp, dmg * manaShield);
+      t.mp -= paid;
+      dmg -= paid;
+    }
     t.hp = Math.max(0, t.hp - dmg);
     if (hit) this.events.emit({ type: 'damage', id: t.id, src: srcId, amount: Math.round(dmg), ...hit });
     if (t.hp <= 0) {
       t.action = null;
       this.setState(t, 'dead');
       this.events.emit({ type: 'death', id: t.id, side: t.side, killer: srcId });
+      this.onKill(this.get(srcId), t);
     }
     return dmg;
   }
 
-  heal(t: Combatant, amount: number, quiet = false) {
-    if (!present(t)) return;
+  /** Mana, vida e recarga ao derrotar um inimigo (vale também para abates por dano contínuo). */
+  private onKill(killer: Combatant | undefined, victim: Combatant) {
+    const kb = killer?.bonus;
+    if (!killer || !kb || !present(killer) || killer.side === victim.side) return;
+    if (kb.manaOnKill > 0) killer.mp = Math.min(killer.stats.maxMp, killer.mp + killer.stats.maxMp * kb.manaOnKill);
+    if (kb.hpOnKill > 0) this.heal(killer, killer.stats.maxHp * kb.hpOnKill, { quiet: true });
+    if (kb.cdOnKill > 0) for (const k in killer.cds) killer.cds[k] = Math.max(0, killer.cds[k] - kb.cdOnKill);
+  }
+
+  /**
+   * Cura e devolve quanto curou. `shield`: fração da cura que vira escudo;
+   * `overheal`: fração do excedente que vira escudo.
+   */
+  heal(t: Combatant, amount: number, opts: { quiet?: boolean; shield?: number; overheal?: number; shieldPower?: number } = {}): number {
+    if (!present(t)) return 0;
     const healed = healAmount(t.stats, t.hp, amount);
     t.hp += healed;
-    if (!quiet && healed >= 1) this.events.emit({ type: 'heal', id: t.id, amount: Math.round(healed) });
+    if (!opts.quiet && healed >= 1) this.events.emit({ type: 'heal', id: t.id, amount: Math.round(healed) });
+    const power = 1 + (opts.shieldPower ?? 0);
+    const extra = (opts.shield ? healed * opts.shield : 0) + (opts.overheal ? Math.max(0, amount - healed) * opts.overheal : 0);
+    if (extra > 0) this.grantShield(t, extra * power, 5);
+    return healed;
   }
 
   /** Revive um herói (usado pelo controlador de caçada). */
@@ -760,6 +977,7 @@ export class CombatSim {
     u.removed = false;
     u.deadT = 0;
     u.buffs = [];
+    u.frenzy = undefined;
     this.traps.length = 0;
     this.projectiles.length = 0;
     u.action = null;

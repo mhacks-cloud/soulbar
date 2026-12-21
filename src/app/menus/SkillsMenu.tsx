@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { CLASSES, SKILLS } from '@/game/data';
 import { heroWeapon } from '@/game/combat/factory';
-import { equippedSkillMods } from '@/game/equipment';
-import { masteryLevel } from '@/game/progression/leveling';
-import { canUpgrade, effectiveSkill } from '@/game/progression/skills';
+import { heroSkillView } from '@/game/combat/factory';
+import { skillPointsTotal, spentTreePoints, spentUpgradePoints } from '@/game/progression/classTree';
+import { respecCost } from '@/game/progression/talents';
+import { ClassTreeTab, MasteryTab } from './ClassTreeTab';
+import { SkillUpgrades } from './SkillUpgrades';
 import type { GameSession } from '@/game/session';
 import type { CombatSettings, PriorityCondition, PriorityRule, SkillDef, SkillEffect } from '@/game/types';
 import { configuredSkills, MAX_BAR_SKILLS } from '../Hud';
@@ -120,10 +122,13 @@ export function SkillsMenu({ session }: { session: GameSession }) {
   const c = st.character;
   const cls = CLASSES[st.classId!];
   const [sel, setSel] = useState(cls.skills[0]);
-  const [tab, setTab] = useState<'skills' | 'prio'>('skills');
+  const [tab, setTab] = useState<'skills' | 'tree' | 'mastery' | 'prio'>('skills');
+  const [confirm, setConfirm] = useState(false);
   const def = SKILLS[sel];
   const prog = c.skills[sel];
-  const eff = effectiveSkill(def, prog, equippedSkillMods(c.equipment, sel));
+  const eff = heroSkillView(st, sel, prog ?? { rank: 1, upgrades: {}, masteryXp: 0 });
+  const spent = spentUpgradePoints(c.skills) + spentTreePoints(c.classTree);
+  const cost = respecCost(spent, c.level);
   const learned = cls.skills.filter((id) => c.skills[id]).map((id) => SKILLS[id]);
   const active = configuredSkills(session);
   const barIndex = active.indexOf(sel);
@@ -141,11 +146,21 @@ export function SkillsMenu({ session }: { session: GameSession }) {
     <div className="sb-skills">
       <div className="sb-tabs">
         <button className={`sb-chip ${tab === 'skills' ? 'on' : ''}`} onClick={() => setTab('skills')}>Habilidades</button>
+        <button className={`sb-chip ${tab === 'tree' ? 'on' : ''}`} onClick={() => setTab('tree')}>Classe</button>
+        <button className={`sb-chip ${tab === 'mastery' ? 'on' : ''}`} onClick={() => setTab('mastery')}>Maestrias</button>
         <button className={`sb-chip ${tab === 'prio' ? 'on' : ''}`} onClick={() => setTab('prio')}>Combate automático</button>
         <span className="sb-spacer" />
-        <span className="sb-muted">Pontos de habilidade {c.skillPoints}</span>
+        <span className="sb-muted" title={`Pontos de habilidade: ${c.skillPoints} livres, ${spent} usados de ${skillPointsTotal(c.level)} (aprimoramentos e árvore da classe)`}>Pontos <b>{c.skillPoints}</b></span>
+        {confirm ? (
+          <>
+            <button className="sb-chip danger" onClick={() => { session.respecSkills(); setConfirm(false); }}>Devolver {spent} por {cost} ouro</button>
+            <button className="sb-chip" onClick={() => setConfirm(false)}>Cancelar</button>
+          </>
+        ) : (
+          <button className="sb-chip" disabled={session.mode !== 'rest' || spent === 0 || c.gold < cost} title={session.mode === 'rest' ? `Redistribuir tudo por ${cost} de ouro` : 'Só na Área de Descanso'} onClick={() => setConfirm(true)}>Redistribuir</button>
+        )}
       </div>
-      {tab === 'prio' ? <PriorityEditor session={session} learned={learned} /> : (
+      {tab === 'tree' ? <ClassTreeTab session={session} /> : tab === 'mastery' ? <MasteryTab session={session} /> : tab === 'prio' ? <PriorityEditor session={session} learned={learned} /> : (
         <div className="sb-cols">
           <div className="sb-col sb-skill-list">
             {cls.skills.map((id) => {
@@ -168,7 +183,6 @@ export function SkillsMenu({ session }: { session: GameSession }) {
             {def.effects?.length ? <p className="sb-copy">{def.effects.map((effect) => EFFECT[effect.kind]).join(' · ')}</p> : null}
             <p className="sb-muted sb-copy">Nível {def.unlockLevel}{def.weapons?.length ? ` · Armas ${def.weapons.map((weapon) => WEAPON_NAME[weapon] ?? weapon).join(', ')}` : ''}{matchesWeapon ? '' : ' · Arma equipada incompatível'}</p>
             {prog && <div className="sb-row sb-wrap">
-              <span className="sb-muted">Maestria Nv {masteryLevel(prog.masteryXp).level}</span>
               <label className="sb-toggle" title="Permitir esta habilidade na barra e no combate automático">
                 <input type="checkbox" checked={barIndex >= 0} onChange={(e) => session.setActiveSkills(e.target.checked ? [...active, sel] : active.filter((id) => id !== sel))} /> Ativa em combate
               </label>
@@ -179,20 +193,7 @@ export function SkillsMenu({ session }: { session: GameSession }) {
                 <button className="sb-chip" title="Mover habilidade para a direita" aria-label="Mover habilidade para a direita" disabled={barIndex === active.length - 1} onClick={() => moveOnBar(1)}>→</button>
               </>}
             </div>}
-            {def.upgrades.length > 0 && (
-              <div className="sb-uptree">
-                {def.upgrades.map((u) => {
-                  const rank = prog?.upgrades[u.id] ?? 0;
-                  const check = prog ? canUpgrade(def, prog, u.id, c.skillPoints) : { ok: false, reason: 'Habilidade bloqueada' };
-                  return (
-                    <button key={u.id} className={`sb-upnode ${rank > 0 ? 'on' : ''} ${check.ok ? 'can' : ''}`} disabled={!check.ok} onClick={() => session.upgradeSkill(sel, u.id)} title={check.reason ?? u.description}>
-                      <strong>{u.name} {rank}/{u.maxRank}</strong>
-                      <span className="sb-small">{u.description}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+            <SkillUpgrades session={session} skillId={sel} />
           </div>
         </div>
       )}

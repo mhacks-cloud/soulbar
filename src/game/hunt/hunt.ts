@@ -9,7 +9,7 @@ import type { StageDef } from '../types';
 export type HuntEvent =
   | { type: 'wave'; stage: string; index: number }
   | { type: 'bossSpawned'; stage: string; name: string }
-  | { type: 'kill'; monsterId: string; xp: number; gold: number; elite: boolean; boss: boolean; x: number }
+  | { type: 'kill'; monsterId: string; xp: number; gold: number; elite: boolean; boss: boolean; x: number; flawless?: boolean }
   | { type: 'stageCleared'; stage: string; next: string | null; nextAvailable: boolean }
   | { type: 'stageChanged'; stage: string }
   | { type: 'heroDied'; stage: string }
@@ -37,6 +37,7 @@ export class Hunt {
   private waveDelay = 0;
   private reviveIn = 0;
   private consecutiveDeaths = 0;
+  private fellDuringBoss = false;
   private completed = false;
   private unsub: (() => void) | null = null;
   readonly simEvents = new Emitter<CombatEvent>();
@@ -80,7 +81,7 @@ export class Hunt {
       if (!u) return;
       if (u.side === 'enemy') {
         this.kills++;
-        this.events.emit({ type: 'kill', monsterId: u.monsterId!, xp: u.xp, gold: u.gold, elite: u.isElite, boss: u.isBoss, x: u.x });
+        this.events.emit({ type: 'kill', monsterId: u.monsterId!, xp: u.xp, gold: u.gold, elite: u.isElite, boss: u.isBoss, x: u.x, ...(u.isBoss ? { flawless: !this.fellDuringBoss } : {}) });
         if (u.isBoss) {
           this.bossAlive = false;
           this.bossDefeated = true;
@@ -92,7 +93,8 @@ export class Hunt {
         }
       } else {
         this.consecutiveDeaths++;
-        this.reviveIn = 3;
+        if (this.bossAlive) this.fellDuringBoss = true;
+        this.reviveIn = 3 * (1 - (this.hero.bonus?.reviveSpeed ?? 0));
         this.events.emit({ type: 'heroDied', stage: this.stage.id });
       }
     }
@@ -110,6 +112,7 @@ export class Hunt {
         first = false;
         x += 26;
       }
+    this.sim.waveStart(this.hero);
     this.events.emit({ type: 'wave', stage: st.id, index: this.wave });
     this.wave++;
   }
@@ -163,6 +166,8 @@ export class Hunt {
     if (this.kills >= this.stage.killsToBoss && !this.bossAlive) {
       const boss = addMonster(this.sim, this.stage.boss, 610, this.stage.difficulty, { boss: true });
       this.bossAlive = true;
+      this.fellDuringBoss = false;
+      this.sim.waveStart(this.hero);
       this.events.emit({ type: 'bossSpawned', stage: this.stage.id, name: boss.name });
     } else this.spawnWave();
     this.waveDelay = 1.4;

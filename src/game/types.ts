@@ -85,6 +85,64 @@ export interface SkillUpgradeDef {
   mods: { field: string; op: 'add' | 'mul'; value: number }[];
   /** Mudança de comportamento (não apenas numérica). */
   behavior?: string;
+  /** Efeitos extras aplicados ao alvo (só nos aprimoramentos finais). */
+  addEffects?: SkillEffect[];
+  /** Caminho (a, b ou c) e degrau (1 a 3) na árvore da habilidade. */
+  path?: 'a' | 'b' | 'c';
+  tier?: 1 | 2 | 3;
+  /** Nível de maestria da habilidade exigido. */
+  mastery?: number;
+  /** Ápices que não podem coexistir com este. */
+  exclusive?: string[];
+}
+
+export interface SkillPathDef {
+  id: 'a' | 'b' | 'c';
+  name: string;
+  description: string;
+}
+
+/** Modificador de uma habilidade vindo da árvore da classe. */
+export interface SkillFieldMod {
+  skill: string;
+  field: string;
+  op: 'add' | 'mul';
+  value: number;
+  behavior?: string;
+}
+
+export interface ClassTreeNode {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  classId: ClassId;
+  spec: string;
+  tier: number;
+  maxRank: number;
+  cost: number;
+  requires: { node?: string; proficiency?: number };
+  /** Só vale com uma destas armas equipada. */
+  weapons?: string[];
+  mods: StatMod[];
+  bonuses?: import('./progression/bonuses').BonusMod[];
+  skillMods?: SkillFieldMod[];
+  converts?: StatConvert[];
+}
+
+export interface SpecDef {
+  id: string;
+  name: string;
+  focus: string;
+  description: string;
+  weapons: string[];
+  skills: string[];
+  /** Selo: bônus da especialização predominante. */
+  seal: { text: string; mods: StatMod[]; bonuses?: import('./progression/bonuses').BonusMod[] };
+  /** Espaço reservado para companheiros animais (sem sistema nesta versão). */
+  companion?: { reserved: true; note: string };
+  /** Escola elemental, para reconhecer o Elementalista. */
+  element?: Element;
 }
 
 export type SkillEffect =
@@ -133,8 +191,33 @@ export interface EffectiveSkill extends ActionSkillDef {
   secondary: number;
   reflect: number;
   vsUndead: number;
+  /** Dano extra contra alvos abaixo de 35% de vida. */
+  execute: number;
+  /** Fração do dano causado que volta como vida. */
+  lifesteal: number;
+  /** Fração do custo devolvida ao derrotar com a habilidade. */
+  manaRefund: number;
+  /** Saltos extras para inimigos próximos (60% da potência). */
+  chain: number;
+  /** Escudo no conjurador, em múltiplos do atributo de escala. */
+  shieldSelf: number;
+  /** Fração da vida máxima curada no conjurador ao usar. */
+  healSelf: number;
+  /** Fração da cura que vira escudo no alvo. */
+  healShield: number;
+  bossBonus: number;
+  critBonus: number;
+  /** Segundo golpe no alvo principal, como fração da potência. */
+  extraHit: number;
+  /** Segundos de recarga devolvidos ao derrotar com a habilidade. */
+  cdOnKill: number;
+  /** Multiplicadores de duração e de força dos efeitos aplicados. */
+  effectDuration: number;
+  effectPower: number;
   behaviors: string[];
   rank: number;
+  /** Nível de maestria da habilidade. */
+  mastery: number;
 }
 
 export interface MonsterDef {
@@ -180,17 +263,44 @@ export interface WorldDef {
   stages: string[];
 }
 
+export type TalentCategory = 'core' | 'physical' | 'magical' | 'defense' | 'support' | 'experience' | 'economy' | 'utility' | 'idle';
+export type TalentSize = 'minor' | 'notable' | 'keystone';
+
+/** Converte parte do valor final de um atributo em outro (sem remover o original). */
+export interface StatConvert {
+  from: StatKey;
+  to: StatKey;
+  ratio: number;
+}
+
+export interface TalentRequirements {
+  /** Pontos já investidos na mesma categoria. */
+  categoryPoints?: number;
+  level?: number;
+  /** Talentos que precisam ter ao menos um ponto. */
+  nodes?: string[];
+}
+
 export interface TalentNode {
   id: string;
   name: string;
-  category: 'core' | 'combat' | 'defense' | 'experience' | 'economy' | 'utility';
-  size: 'minor' | 'notable' | 'keystone';
+  description: string;
+  icon: string;
+  category: TalentCategory;
+  size: TalentSize;
   x: number;
   y: number;
   maxRank: number;
-  cost?: number;
+  /** Custo em pontos de talento por nível. */
+  cost: number;
   links: string[];
+  requires?: TalentRequirements;
+  /** Talentos principais que não podem coexistir com este. */
+  exclusive?: string[];
+  /** Efeitos por nível. */
   mods: StatMod[];
+  bonuses?: import('./progression/bonuses').BonusMod[];
+  converts?: StatConvert[];
   start?: boolean;
 }
 
@@ -292,12 +402,16 @@ export interface CombatSettings {
   targeting: 'nearest' | 'weakest' | 'boss';
 }
 
-export type BuildPurpose = 'solo' | 'farm' | 'boss' | 'defense' | 'support' | 'area';
+export type BuildPurpose = 'solo' | 'farm' | 'gold' | 'xp' | 'boss' | 'defense' | 'support' | 'area';
 
 export interface Build {
   id: string;
   name: string;
   talents: Record<string, number>;
+  /** Árvore da classe (a partir da v0.0.3). */
+  classTree?: Record<string, number>;
+  /** Especialização predominante quando a build foi salva (só referência). */
+  spec?: string;
   skills: Record<string, { rank: number; upgrades: Record<string, number> }>;
   priorities: PriorityRule[];
   attributes: Attributes;
