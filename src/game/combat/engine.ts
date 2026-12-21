@@ -307,12 +307,16 @@ export class CombatSim {
    * própria vaga também. Chamado entre passos,
    * sem mexer em prevX, para a interpolação mostrar o deslocamento suave.
    */
-  shiftWorld(dx: number) {
+  /**
+   * O cenário avançou `dx` px. `walked` é quanto o grupo andou no mesmo passo:
+   * herói à frente da vaga recua só a diferença (o retorno suave), sem patinar.
+   */
+  shiftWorld(dx: number, walked = 0) {
     if (!(dx > 0)) return;
+    const back = Math.max(0, dx - walked);
     for (const u of this.units) {
       if (u.side === 'enemy') { u.x -= dx; u.homeX -= dx; }
-      // herói à frente da sua vaga: o cenário o leva de volta enquanto ele caminha
-      else if (u.x > u.homeX) u.x = Math.max(u.homeX, u.x - dx);
+      else if (u.x > u.homeX) u.x = Math.max(u.homeX, u.x - back);
     }
     for (const t of this.traps) t.x -= dx;
   }
@@ -476,7 +480,9 @@ export class CombatSim {
       // e o próprio avanço do cenário o traz de volta (Hunt.scroll)
       desired = Math.max(u.x, u.homeX);
     } else if (!enemy) {
-      desired = u.homeX;
+      // herói sem inimigo não dá meia-volta: quem está à frente da vaga espera
+      // ali (a caminhada o traz de volta); quem está atrás alcança a formação
+      desired = u.side === 'hero' ? Math.max(u.x, u.homeX) : u.homeX;
     } else if (u.side === 'hero') {
       const d = this.dist(u, enemy);
       const range = u.basic.range;
@@ -485,7 +491,8 @@ export class CombatSim {
       // recuar quando um inimigo encosta em quem é de longo alcance
       if (u.row !== 'front' && d < Math.min(30, range * 0.3)) desired = u.x - 40;
       // limite de avanço: só vale enquanto nenhum inimigo está engajado
-      if (d > 140) desired = Math.min(desired, this.heroMaxX + (u.row === 'front' ? 0 : u.row === 'mid' ? -35 : -70));
+      // (só impede avançar além do limite; quem já passou espera ali, sem dar meia-volta)
+      if (d > 140) desired = Math.min(desired, Math.max(u.x, this.heroMaxX + (u.row === 'front' ? 0 : u.row === 'mid' ? -35 : -70)));
     } else {
       // corpo a corpo encosta; atiradores mantêm parte do alcance
       const keep = u.basic.projectile ? 0.7 : 0.4;

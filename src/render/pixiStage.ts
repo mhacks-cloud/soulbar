@@ -86,6 +86,7 @@ export class PixiStage {
       const v = new CombatView(this.atlas, s.hunt, this.journey, this.nextIntro);
       this.nextIntro = 'stage';
       v.showNumbers = s.state.settings.showDamageNumbers;
+      if (v.layers) v.layers.resolution = this.app.renderer.resolution;
       v.setPaused(this.paused);
       this.view = v;
       // a caçada pode trocar de estágio (avanço automático): recria a cena
@@ -129,6 +130,7 @@ export class PixiStage {
     if (!this.ready) return;
     this.app.renderer.resolution = renderResolution(scale, window.devicePixelRatio);
     this.app.renderer.resize(STAGE_W, STAGE_H);
+    if (this.view instanceof CombatView && this.view.layers) this.view.layers.resolution = this.app.renderer.resolution;
     this.applyCssSize();
   }
 

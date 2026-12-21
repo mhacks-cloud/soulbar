@@ -308,7 +308,9 @@ export class CombatView {
       }
       v.actor.update(dt);
       v.recoil = Math.max(0, v.recoil - dt * 14);
-      const x = Math.round(u.prevX + (u.x - u.prevX) * alpha - u.facing * v.recoil);
+      // passo de pixel físico (como as camadas): o retorno à vaga sai contínuo
+      const res = this.layers?.resolution ?? 1;
+      const x = Math.round((u.prevX + (u.x - u.prevX) * alpha - u.facing * v.recoil) * res) / res;
       // poeira dos passos enquanto o grupo caminha
       if (this.journey && u.side === 'hero' && u.state === 'move' && !this.view.reduced) {
         v.dustT -= dt;

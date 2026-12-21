@@ -119,14 +119,22 @@ Tabelas da rodada publicada no commit `3fb5461`, mantidas como referência. A ta
 
 ## Combate vivo: efeito do novo ritmo
 
-A atualização de combate vivo mudou o **ritmo** da caçada, não as fórmulas. O grupo caminha entre as ondas, os inimigos entram pela borda direita um a um (intervalo definido em `stages.json`), o chefe é anunciado antes de surgir e as ondas passaram a ter variantes resistentes e crescimento por dificuldade. Mesmo método e mesmas sementes da rodada anterior (`npm run balance`, 144 execuções). Variação de XP por hora em relação à tabela acima:
+A atualização de combate vivo mudou o **ritmo** da caçada, não as fórmulas:
+- o grupo caminha entre as ondas, sem parar;
+- a câmera recentraliza o herói quando ninguém está lutando;
+- os inimigos entram pela borda direita, um a um (intervalo definido em `stages.json`);
+- o chefe é anunciado antes de surgir;
+- as ondas ganharam variantes resistentes e crescimento por dificuldade;
+- a próxima onda surge depois de `lead + pause` = 1,2 + 1,4 s de caminhada.
 
-| Cenário | Faixa de variação | Observação |
+Mesmo método e mesmas sementes da rodada anterior (`npm run balance`, 144 execuções). Variação de XP por hora em relação à tabela acima:
+
+| Cenário | Faixa (mediana) | Observação |
 |---|---|---|
-| Nível 15, estágio 1.4 | +0% a +14% | todos ganham um pouco: inimigos chegam espaçados e a caminhada é mais curta que a espera antiga |
-| Nível 30, estágio 1.9 | −13% a +26% | as ondas novas do 1.9 chegam em grupos; dano em área à distância (Mago elemental +26%, Healer ofensivo +25%) ganha, Guerreiro ofensivo perde 13% e cai 5,3 vezes por hora (antes 3,3) |
-| Nível 30, estágio 2.0 | −8% a +3% | praticamente igual |
-| Nível 30, pressão | −7% a +3% | praticamente igual; quedas das bases iguais ou menores |
+| Nível 15, estágio 1.4 | +3% a +21% (+14%) | ritmo um pouco mais rápido para todos; nenhuma queda |
+| Nível 30, estágio 1.9 | −19% a +26% (+12%) | as ondas novas do 1.9 chegam em grupos e favorecem dano em área à distância (Healer ofensivo +26%, Magos +16% a +18%); guerreiros investidos −17% a −19%, mas o Guerreiro ofensivo deixou de cair (3,3 → 0 por hora); Arqueiro de área cai 5,3 vezes por hora (antes 1,3) |
+| Nível 30, estágio 2.0 | −13% a +2% (−6%) | sem novas quedas |
+| Nível 30, pressão | −13% a 0% (−4%) | sem novas quedas |
 
 Nenhum teto foi ultrapassado (limites iguais aos da rodada anterior) e os oito arquétipos continuam jogando sozinhos. O desvio no 1.9 fica registrado para o ajuste dos estágios 1.1–1.9 na Fase 4, que é quando eles ganham monstros, chefes e cenários próprios; hoje eles seguem bloqueados no jogo.
 

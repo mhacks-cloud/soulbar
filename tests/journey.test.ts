@@ -4,7 +4,7 @@ import { JOURNEY, MONSTERS, STAGES } from '../src/game/data';
 import { formationSlots, MAX_PARTY, ROW_HOME } from '../src/game/combat/formation';
 import { CombatSim } from '../src/game/combat/engine';
 import { addHero, addMonster } from '../src/game/combat/factory';
-import { Hunt, SPAWN_X, type HuntEvent } from '../src/game/hunt/hunt';
+import { CATCH_UP, Hunt, SPAWN_X, TRAVEL_ACCEL, TRAVEL_DECEL, type HuntEvent } from '../src/game/hunt/hunt';
 import { GameSession } from '../src/game/session';
 import { chooseClass, newGame } from '../src/game/state/state';
 import type { ClassId, StageDef } from '../src/game/types';
@@ -73,6 +73,56 @@ describe('marcha e encontros', () => {
       }
     }
     expect(seen.size).toBeGreaterThan(6);
+  });
+});
+
+describe('transição entre ondas', () => {
+  for (const cls of ['warrior', 'mage', 'archer', 'healer'] as ClassId[]) {
+    it(`${cls}: sem inimigos, não dá meia-volta e volta à vaga com suavidade`, () => {
+      const { h } = hunt(cls, '1.0', 16, 11);
+      let lastV = 0, prevX = NaN, cleared = 0, maxBack = 0, maxJump = 0, turned = 0, turnedFar = 0;
+      for (let i = 0; i < 4000; i++) {
+        const hadEnemies = h.sim.hasEnemies();
+        h.step(DT);
+        const hero = h.sim.units.find((u) => u.side === 'hero')!;
+        const dv = Math.abs(h.scrollV - lastV);
+        maxJump = Math.max(maxJump, dv);
+        lastV = h.scrollV;
+        const foes = h.sim.units.filter((u) => u.side === 'enemy' && u.state !== 'dead' && !u.removed);
+        const nearest = Math.min(...foes.map((u) => Math.abs(u.x - hero.x)));
+        if (foes.length && nearest > 140 && hero.state === 'move' && hero.facing < 0) turnedFar++;
+        if (!h.sim.hasEnemies() && hero.state !== 'dead') {
+          if (hadEnemies) cleared++;
+          if (hero.facing < 0) turned++;
+          if (!Number.isNaN(prevX)) maxBack = Math.max(maxBack, prevX - hero.x);
+          prevX = hero.x;
+        } else prevX = NaN;
+      }
+      expect(cleared).toBeGreaterThan(3);
+      // nunca vira de costas para a jornada sem inimigo à vista
+      expect(turned).toBe(0);
+      // com inimigo ainda longe, também não anda de costas
+      expect(turnedFar).toBe(0);
+      // o recuo na tela é só o retorno suave (nunca a velocidade inteira do chão)
+      expect(maxBack).toBeLessThanOrEqual(CATCH_UP.max * DT + 1e-6);
+      // a velocidade da caminhada muda aos poucos
+      expect(maxJump).toBeLessThanOrEqual(Math.max(TRAVEL_ACCEL, TRAVEL_DECEL) * DT + 1e-6);
+    });
+  }
+
+  it('o herói à frente da vaga se aproxima dela de forma contínua, sem parar e sem saltar', () => {
+    const { h } = hunt('warrior', '1.0', 16, 3);
+    // espera a primeira vez que a onda acaba com o herói bem à frente
+    let hero = h.sim.units.find((u) => u.side === 'hero')!;
+    for (let i = 0; i < 4000 && !(!h.sim.hasEnemies() && hero.x - hero.homeX > 40); i++) {
+      h.step(DT);
+      hero = h.sim.units.find((u) => u.side === 'hero')!;
+    }
+    const gaps: number[] = [];
+    for (let i = 0; i < 60 && !h.sim.hasEnemies(); i++) { h.step(DT); gaps.push(hero.x - hero.homeX); }
+    expect(gaps.length).toBeGreaterThan(20);
+    for (let i = 1; i < gaps.length; i++) expect(gaps[i]).toBeLessThanOrEqual(gaps[i - 1] + 1e-9);
+    expect(gaps[gaps.length - 1]).toBeLessThan(gaps[0]);
   });
 });
 

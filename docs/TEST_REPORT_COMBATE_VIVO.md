@@ -11,7 +11,7 @@ O vídeo enviado serviu só como referência funcional. Não havia ffmpeg na má
 | Verificação | Resultado |
 |---|---|
 | `npx tsc --noEmit` | sem erros |
-| Vitest | **158/158** (13 arquivos; 13 testes novos em `tests/journey.test.ts`) |
+| Vitest | **163/163** (13 arquivos; 18 testes em `tests/journey.test.ts`) |
 | `cargo test` | 9/9 |
 | 49 hashes visuais da v0.0.1 (`sha256sum -c docs/ASSET_INTEGRITY_V0.0.1.sha256`) | **49/49 OK** |
 | `npm run journey` duas vezes | saída idêntica (gerador determinístico) |
@@ -72,12 +72,31 @@ Trechos:
 
 Os trechos 4 e 5 foram forçados no laboratório (`hunt.enter`); no jogo, os estágios 1.1+ continuam bloqueados até a Fase 4.
 
+## Correção da transição entre ondas
+
+Na primeira versão do PR, ao terminar uma onda o herói dava meia-volta e andava para trás durante a pausa. Depois ficava andando no lugar enquanto era arrastado na mesma velocidade do chão, e parecia patinar. O limite de avanço também o fazia voltar de costas quando a onda seguinte aparecia.
+
+Correção:
+- Sem inimigo perto, o herói nunca se vira. Quem passou da vaga espera ali.
+- A rolagem tem duas partes, com aceleração e frenagem em cerca de 0,3 s:
+  - a caminhada: o chão corre sob os pés na velocidade do passo;
+  - a câmera: recentraliza o herói na vaga quando ninguém está lutando, freando ao chegar. O herói e o chão se movem juntos na tela.
+- Entre ondas comuns não há mais pausa parada; a próxima onda surge depois de 2,6 s de caminhada.
+- Camadas e personagens passam a se mover em passos de pixel físico (meio pixel do jogo em 125% de DPI).
+
+Verificação:
+- **Testes:** 5 testes novos em `tests/journey.test.ts`, um por classe mais um da aproximação contínua da vaga. Eles verificam que o herói não se vira sem inimigo nem com o inimigo a mais de 140 px, que o recuo na tela nunca passa da velocidade da câmera e que a velocidade da rolagem só muda dentro da aceleração. Com o motor antigo, 4 deles falham.
+- **Janela nativa:** gravação de 45 s (`soulbar-transicao-ondas.mp4`, entregue fora do repositório). O herói termina a onda em x≈365, volta de frente até ≈270 enquanto o cenário rola e avança alguns passos para a onda seguinte.
+- **Cliques:** 168/168 com a cena congelada e 170/171 com tudo em movimento (1 ponto na linha dos personagens).
+- **CPU:** nesta medição o descanso, que não mudou, deu 26,7% (antes 14,5%), sinal de outra carga na máquina. A caçada ficou 2 a 7 pontos acima do descanso, contra 6 a 8 antes; a mudança não piorou o desempenho.
+- **Balanceamento:** ver [BALANCE_REPORT_PHASE3.md](BALANCE_REPORT_PHASE3.md#combate-vivo-efeito-do-novo-ritmo).
+
 ## Executáveis
 
 | Arquivo | SHA-256 |
 |---|---|
-| `src-tauri/target/release/soulbar.exe` (identificador `com.soulbar.desktop`) | `c7186c8e93eb4ffb1057159a1a869e3e8d48ac961cc52945a2775e399195af9b` |
-| `src-tauri/target/release/bundle/nsis/SOULBAR_0.0.3_x64-setup.exe` | `a53bc40992b0cd49bb62187183740f1191fa774e523101c390028fb009b557e7` |
+| `src-tauri/target/release/soulbar.exe` (identificador `com.soulbar.desktop`) | `ad318d616b69fd3b53ade23a8c7dfb16c5405da64431e84a5550b84be8a2b346` |
+| `src-tauri/target/release/bundle/nsis/SOULBAR_0.0.3_x64-setup.exe` | `85b5b83326cca4163a15726b0d9dbe22888b8b73e53de35c38caca1a8632f7ef` |
 
 ## Não testado
 

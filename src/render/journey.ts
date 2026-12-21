@@ -34,6 +34,17 @@ export class JourneyLayers {
   readonly hits: HitEntry[] = [];
   private items: Scrolled[] = [];
   private tiling: TilingSprite | null = null;
+  /**
+   * Pixels físicos por pixel do jogo (resolução do renderizador). As camadas
+   * rolam em passos de pixel físico, não de pixel do jogo: com escala 1 em 125%
+   * de DPI são 2 passos por pixel, o que deixa a rolagem lenta bem mais fluida
+   * sem borrar a pixel art.
+   */
+  resolution = 1;
+  private snap(v: number) {
+    const r = Math.max(1, this.resolution);
+    return Math.round(v * r) / r;
+  }
   private anims: Actor[] = [];
   private tileW = 1;
   /** x em que o trecho copiado do chão original começa na plataforma fixa. */
@@ -115,10 +126,10 @@ export class JourneyLayers {
     const P = this.period, margin = (P - this.width) / 2;
     for (const it of this.items) {
       // reaparece pela direita, fora da faixa, depois de sair pela esquerda
-      it.sprite.x = Math.round(mod(it.baseX - d * it.factor + margin, P) - margin);
+      it.sprite.x = this.snap(mod(it.baseX - d * it.factor + margin, P) - margin);
     }
     // em d = 0 o padrão coincide com o trecho do chão original de onde veio
-    if (this.tiling) this.tiling.tilePosition.x = Math.round(mod(this.tilePhase - d - TERRAIN_CLIP.x0, this.tileW));
+    if (this.tiling) this.tiling.tilePosition.x = this.snap(mod(this.tilePhase - d - TERRAIN_CLIP.x0, this.tileW));
     this.view.drift(d - prev);
   }
 
