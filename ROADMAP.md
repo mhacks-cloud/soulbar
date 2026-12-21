@@ -31,13 +31,20 @@
 - [x] Aprovação do proprietário após revisão da v0.0.2
 - [ ] Fonte bitmap própria e ícones individuais adicionais, sujeitos à aprovação artística
 
-## Fase 3 — Talentos, especializações, maestrias e aprimoramentos
+## Fase 3 — v0.0.3 · Talentos, especializações, maestrias e aprimoramentos (em revisão)
 
-- Árvore geral completa (200–300 talentos; hoje há uma amostra de 18)
-- Especializações reconhecidas pelo investimento do jogador, com builds híbridas
-- Efeitos das maestrias de habilidade, arma e classe
-- Árvore individual de aprimoramento para todas as habilidades
-- Núcleo de Alma com bônus permanentes
+- [x] Árvore geral com 240 talentos (168 menores, 48 intermediários, 24 principais) em 8 categorias, com efeitos reais
+- [x] Árvore visual em PixiJS num painel expansível: zoom, arraste, busca, filtros, dicas, caminho e estados
+- [x] Regras de distribuição, planejamento do caminho e redistribuição paga na Área de Descanso
+- [x] Árvores de classe com 6 especializações por classe, reconhecidas pelo investimento, com builds híbridas
+- [x] Três caminhos de aprimoramento para cada uma das 39 habilidades, com comparação original/atual/após
+- [x] Maestrias de arma e de habilidade com efeito, por uso válido
+- [x] Núcleo de Alma com facetas, selos, marcos e conquistas
+- [x] Builds com talentos, árvore, aprimoramentos e especialização
+- [x] Simulação de balanceamento de 8 arquétipos e tetos contra quebra de balanceamento
+- [x] Migração de saves v0.0.1/v0.0.2 para v3 com devolução de pontos e cópia anterior
+- [ ] Aprovação do proprietário após revisão da v0.0.3
+- [ ] Companheiros animais do Caçador (o espaço está reservado; previstos para uma fase futura)
 
 ## Fase 4 — Mundo do Caos até 1.9
 

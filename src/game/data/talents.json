@@ -535,7 +535,7 @@
    "requires": {
     "categoryPoints": 10
    },
-   "description": "Cada golpe seguido no mesmo alvo acelera o próximo. Não combina com Muralha Inabalável. +5% velocidade de ataque; −12% defesa física; +4% velocidade de ataque por golpe seguido no mesmo alvo (até 5).",
+   "description": "Cada golpe seguido no mesmo alvo acelera o próximo. Não combina com Muralha Inabalável. +5% velocidade de ataque; −12% defesa física; +2% velocidade de ataque por golpe seguido no mesmo alvo (até 5).",
    "links": [],
    "mods": [
     {
@@ -552,7 +552,7 @@
    "bonuses": [
     {
      "key": "frenzy",
-     "value": 0.04
+     "value": 0.02
     }
    ],
    "exclusive": [
@@ -765,17 +765,17 @@
    "requires": {
     "categoryPoints": 10
    },
-   "description": "Termina o que começou. Não combina com Tempestade Interior. +40% dano contra alvos abaixo de 35% de vida; +12% dano contra chefes; −10% dano em área.",
+   "description": "Termina o que começou. Não combina com Tempestade Interior. +30% dano contra alvos abaixo de 35% de vida; +8% dano contra chefes; −10% dano em área.",
    "links": [],
    "mods": [],
    "bonuses": [
     {
      "key": "executeDamage",
-     "value": 0.4
+     "value": 0.3
     },
     {
      "key": "bossDamage",
-     "value": 0.12
+     "value": 0.08
     },
     {
      "key": "aoeDamage",

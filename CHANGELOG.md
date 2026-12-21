@@ -1,5 +1,20 @@
 # Histórico de versões
 
+## v0.0.3 — Fase 3 (em revisão)
+
+- **Árvore geral com 240 talentos** em 8 categorias (ofensiva física 30, ofensiva mágica 30, defesa 35, suporte 25, experiência 30, economia 30, utilidade 30 e idle 30): 168 menores, 48 intermediários e 24 principais, ligados a um núcleo central. Todos têm efeito real no combate ou na economia. Lista completa em [docs/TALENTS.md](docs/TALENTS.md).
+- **Árvore visual em PixiJS** num painel próprio, criada ao abrir e destruída ao fechar (não roda com o menu fechado): zoom, arraste, busca por nome ou atributo, filtros por categoria, dicas com requisitos e custo do caminho, destaque do caminho até o nó, Shift+clique para investir o caminho todo e modo expandido que cobre a janela sem mover o chão.
+- **Regras de distribuição**: sem pontos negativos, sem nós desconectados, sem remover nós que sustentam outros, pares exclusivos. Investir em qualquer lugar; redistribuir só na Área de Descanso, pagando ouro e com confirmação. Pontos: 1 de talento por nível (+1 a cada 10 níveis) e 2 de habilidade por nível.
+- **24 talentos principais** que mudam o jogo: conversões (defesa ou mana em ataque), reações elementais, mana e recargas ao derrotar, roubo de vida compartilhado, escudos de cura excedente, Égide de Mana, chefes e elites, ritmo de caçada e progresso offline.
+- **Árvores de classe** com 6 especializações por classe (24 no total, 120 nós), sem subclasse: a especialização predominante e as builds híbridas são reconhecidas pelo investimento, concedem um selo e nunca trocam a classe. O Caçador já tem o espaço reservado para companheiros animais (sem efeito nesta versão). Veja [docs/SPECIALIZATIONS.md](docs/SPECIALIZATIONS.md).
+- **Aprimoramentos das 39 habilidades**: três caminhos de três degraus cada (351 aprimoramentos), com ápices exclusivos e exigência de maestria. O menu mostra a habilidade original, a atual e a prévia do próximo nível. Veja [docs/SKILL_UPGRADES.md](docs/SKILL_UPGRADES.md).
+- **Maestrias com efeito**: arma (dano, precisão e marcos nos níveis 10, 25 e 50, por arma) e habilidade (recarga, mana e potência), que sobem só com uso válido. Aba própria no menu de habilidades.
+- **Núcleo de Alma**: cinco facetas permanentes com selos, alimentadas por marcos únicos e 39 conquistas, sem renascimento e sem duplicar recompensas. Veja [docs/MASTERY_AND_SOUL.md](docs/MASTERY_AND_SOUL.md).
+- **Builds** guardam também talentos, árvore da classe, aprimoramentos e especialização. Na Área de Descanso a troca completa paga a redistribuição dos pontos removidos; em combate só mudam equipamento e prioridades.
+- **Balanceamento** medido em simulação reproduzível de 8 arquétipos (`npm run balance`), com retorno decrescente do bônus de dano e tetos para cada efeito. Relatório: [docs/BALANCE_REPORT_PHASE3.md](docs/BALANCE_REPORT_PHASE3.md).
+- **Saves v3**: saves v0.0.1 e v0.0.2 são migrados preservando personagem, nível, ouro, itens e maestrias; talentos da amostra antiga são devolvidos como pontos. Uma cópia `pre-migration` é gravada antes da primeira gravação na nova versão.
+- Novos ícones de talentos e habilidades num atlas separado (`public/assets/icons-p3.png`, gerado por `tools/icons/`). O atlas, os sprites e o gerador de sprites da v0.0.2 não mudaram (49 hashes conferidos).
+
 ## v0.0.2 — Fase 2 (aprovada em 20/12/2026)
 
 - Combate lateral com 39 habilidades, projéteis, escudos, efeitos elementais e controle de grupo. Elites têm características mecânicas próprias e o chefe ganhou ataques com preparação e recarga.

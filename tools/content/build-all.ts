@@ -3,3 +3,4 @@ import './build-talents';
 import './build-class-trees';
 import './build-skill-upgrades';
 import './build-progression';
+import './build-docs';

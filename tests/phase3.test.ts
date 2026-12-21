@@ -2,7 +2,7 @@
 // 39 habilidades, maestrias, especializações, Núcleo de Alma, presets e saves.
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CombatSim, type Combatant } from '../src/game/combat/engine';
+import { CombatSim, damagePool, DAMAGE_POOL_CAP, SITUATIONAL_CAP, type Combatant } from '../src/game/combat/engine';
 import { addHero, addMonster } from '../src/game/combat/factory';
 import { CLASS_TREE, CLASSES, MASTERY, SKILLS, SOUL, SPECS, TALENTS } from '../src/game/data';
 import { BONUS_DEFS, BONUS_KEYS, sumBonuses, zeroBonuses, type BonusKey } from '../src/game/progression/bonuses';
@@ -574,5 +574,27 @@ describe('combate de ponta a ponta com uma build investida', () => {
     expect(session.state.stats.kills).toBeGreaterThan(10);
     const hero = session.hunt!.hero as Combatant;
     expect(hero.bonus).toBeDefined();
+  });
+});
+
+describe('retorno decrescente do dano (balanceamento da Fase 3)', () => {
+  it('até +80% conta inteiro, depois metade, com teto de +200%', () => {
+    expect(damagePool(0.5)).toBe(0.5);
+    expect(damagePool(0.8)).toBe(0.8);
+    expect(damagePool(1.2)).toBeCloseTo(1.0);
+    expect(damagePool(50)).toBe(DAMAGE_POOL_CAP);
+    for (let a = 0; a < 6; a += 0.1) expect(damagePool(a + 0.1)).toBeGreaterThanOrEqual(damagePool(a));
+  });
+
+  it('bônus situacionais somados não passam do teto próprio', () => {
+    const sim = new CombatSim({ seed: 3 });
+    const s = character('warrior', 30);
+    const hero = addHero(sim, s);
+    const boss = addMonster(sim, 'knight', 140, 1, { boss: true });
+    hero.bonus = { ...zeroBonuses(), bossDamage: 1, executeDamage: 1, eliteDamage: 1 };
+    boss.hp = boss.stats.maxHp * 0.2;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const mult = (sim as any).bonusMultiplier(hero, boss, { scaling: 'atk', aoe: 0 });
+    expect(mult).toBeCloseTo(1 + damagePool(SITUATIONAL_CAP), 5);
   });
 });

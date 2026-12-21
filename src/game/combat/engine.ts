@@ -137,6 +137,18 @@ const NO_BONUS: Bonuses = Object.freeze(zeroBonuses());
 const bonusOf = (u: Combatant): Bonuses => u.bonus ?? NO_BONUS;
 /** Teto de escudo acumulado: impede invulnerabilidade permanente. */
 const SHIELD_CAP = 0.6;
+/**
+ * Retorno decrescente do bônus de dano somado (talentos, árvore, maestria e
+ * Alma): até +80% conta inteiro, o que passa disso vale metade, com teto de
+ * +200%. Impede que vários bônus aditivos virem um multiplicador sem fim.
+ */
+export function damagePool(add: number): number {
+  return add <= DAMAGE_POOL_KNEE ? add : Math.min(DAMAGE_POOL_CAP, DAMAGE_POOL_KNEE + (add - DAMAGE_POOL_KNEE) * 0.5);
+}
+export const DAMAGE_POOL_KNEE = 0.8;
+export const DAMAGE_POOL_CAP = 2;
+/** Teto da soma dos bônus situacionais (chefe, elite, morto-vivo, primeiro golpe e execução). */
+export const SITUATIONAL_CAP = 0.5;
 /** Teto de toda redução de dano somada (talentos, árvore e Alma). */
 const REDUCTION_CAP = 0.75;
 
@@ -813,26 +825,29 @@ export class CombatSim {
     const sb = src.bonus;
     const tb = t.bonus;
     let add = 0;
+    // bônus situacionais (chefe, elite, morto-vivo, primeiro golpe, execução) têm teto próprio
+    let situational = 0;
     if (sb) {
       add += pl.scaling === 'matk' ? sb.magicDamage : sb.physDamage;
       add += pl.aoe > 0 || sk?.target === 'enemies' ? sb.aoeDamage : sb.singleDamage;
       add += sk ? sb.skillDamage : sb.basicDamage;
-      if (t.isBoss) add += sb.bossDamage;
-      if (t.isElite) add += sb.eliteDamage;
-      if (t.tags.includes('undead')) add += sb.undeadDamage;
+      if (t.isBoss) situational += sb.bossDamage;
+      if (t.isElite) situational += sb.eliteDamage;
+      if (t.tags.includes('undead')) situational += sb.undeadDamage;
       if (pl.element) add += sb.elementalDamage;
-      if (t.hp >= t.stats.maxHp) add += sb.firstStrike;
-      if (t.hp < t.stats.maxHp * 0.35) add += sb.executeDamage;
+      if (t.hp >= t.stats.maxHp) situational += sb.firstStrike;
+      if (t.hp < t.stats.maxHp * 0.35) situational += sb.executeDamage;
       // reação elemental: um elemento diferente do último que atingiu o alvo nos últimos 4 s
       const mark = t.elementMark;
       if (pl.element && sb.elementalReaction > 0 && mark && mark.element !== pl.element && mark.until > this.time) add += 0.2 + sb.elementalReaction;
     }
     if (sk) {
-      if (t.hp < t.stats.maxHp * 0.35) add += sk.execute;
-      if (t.isBoss) add += sk.bossBonus;
+      if (t.hp < t.stats.maxHp * 0.35) situational += sk.execute;
+      if (t.isBoss) situational += sk.bossBonus;
     }
+    add += Math.min(SITUATIONAL_CAP, situational);
     if (pl.element) t.elementMark = { element: pl.element, until: this.time + 4 };
-    let mult = 1 + add;
+    let mult = 1 + damagePool(add);
     if (tb) {
       const reduction = tb.damageReduction + (src.isBoss ? tb.bossDamageTaken : 0) + (t.hp < t.stats.maxHp * 0.3 ? tb.lowHpGuard : 0);
       mult *= 1 - Math.min(REDUCTION_CAP, reduction);

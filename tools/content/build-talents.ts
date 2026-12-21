@@ -53,9 +53,9 @@ const CATS: CategorySpec[] = [
       { name: 'Juramento de Aço', icon: 'sword', text: 'A armadura vira arma: parte da defesa física soma ao ataque, ao custo de vida máxima.',
         effect: and({ converts: [{ from: 'def', to: 'atk', ratio: 0.25 }] }, st('maxHp', -0.08, 'mul')) },
       { name: 'Frenesi Rubro', icon: 'wind', text: 'Cada golpe seguido no mesmo alvo acelera o próximo. Não combina com Muralha Inabalável.',
-        effect: and(bo('frenzy', 0.04), st('haste', 0.05), st('def', -0.12, 'mul')) },
+        effect: and(bo('frenzy', 0.02), st('haste', 0.05), st('def', -0.12, 'mul')) },
       { name: 'Carrasco do Caos', icon: 'skull', text: 'Termina o que começou. Não combina com Tempestade Interior.',
-        effect: and(bo('executeDamage', 0.4), bo('bossDamage', 0.12), bo('aoeDamage', -0.1)) },
+        effect: and(bo('executeDamage', 0.3), bo('bossDamage', 0.08), bo('aoeDamage', -0.1)) },
     ],
   },
   {

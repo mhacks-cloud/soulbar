@@ -11,11 +11,13 @@ import { PartyMenu } from './PartyMenu';
 import { WorldsMenu } from './WorldsMenu';
 import { SettingsMenu } from './SettingsMenu';
 
-export function MenuPanel({ id, ctx, onClose, onSwitch }: { id: MenuId; ctx: AppContext; onClose: () => void; onSwitch: (id: MenuId) => void }) {
+export function MenuPanel({ id, ctx, onClose, onSwitch, expanded = false, onExpand }: {
+  id: MenuId; ctx: AppContext; onClose: () => void; onSwitch: (id: MenuId) => void; expanded?: boolean; onExpand?: (on: boolean) => void;
+}) {
   const session = useSession(ctx);
   const btn = MENU_BUTTONS.find((b) => b.id === id)!;
   return (
-    <div className="sb-panel sb-menu" data-solid onPointerDown={(e) => e.stopPropagation()}>
+    <div className={`sb-panel sb-menu sb-menu-${id} ${expanded ? 'sb-menu-expanded' : ''}`} data-solid onPointerDown={(e) => e.stopPropagation()}>
       <div className="sb-panel-head">
         <Icon name={btn.icon} />
         <span className="sb-panel-title">{btn.label}</span>
@@ -27,7 +29,7 @@ export function MenuPanel({ id, ctx, onClose, onSwitch }: { id: MenuId; ctx: App
       <div className="sb-panel-body">
         {id === 'character' && <CharacterMenu session={session} />}
         {id === 'inventory' && <InventoryMenu session={session} />}
-        {id === 'talents' && <TalentsMenu session={session} />}
+        {id === 'talents' && <TalentsMenu session={session} expanded={expanded} onExpand={(on) => onExpand?.(on)} />}
         {id === 'skills' && <SkillsMenu session={session} />}
         {id === 'builds' && <BuildsMenu session={session} />}
         {id === 'party' && <PartyMenu session={session} />}

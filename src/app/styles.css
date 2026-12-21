@@ -235,7 +235,7 @@ body.browser-preview .sb-window {
 .sb-section em { color: var(--gold); font-style: normal; }
 .sb-cols { display: flex; gap: 8px; }
 .sb-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.sb-col-wide { flex: 1; }
+.sb-col-wide { flex: 1; min-width: 0; }
 .sb-col-portrait { align-items: center; width: 80px; }
 .sb-row { display: flex; align-items: center; gap: 4px; }
 .sb-wrap { flex-wrap: wrap; }
@@ -330,7 +330,7 @@ button { font-family: inherit; }
 
 /* habilidades */
 .sb-tabs { display: flex; gap: 3px; align-items: center; margin-bottom: 4px; }
-.sb-skill-list { width: 157px; max-height: 176px; overflow: auto; }
+.sb-skill-list { width: 112px; max-height: 196px; overflow: auto; flex: none; }
 .sb-skill { display: flex; flex: none; justify-content: space-between; gap: 3px; padding: 2px 4px; text-align: left; }
 .sb-skill .sb-small { white-space: nowrap; }
 .sb-skill.sel { border-color: var(--crimson2); background: #2a1219; }
@@ -369,3 +369,119 @@ button { font-family: inherit; }
 /* editor */
 body.editor-mode { background: #1b1f27 !important; overflow: auto; }
 body.editor-mode #root { overflow: auto; }
+
+/* ---------------------------------------------------------------- Fase 3: árvore de talentos */
+.sb-headroom { z-index: 2; }
+.sb-menu-talents .sb-panel-body { max-height: none; overflow: visible; padding: 3px 5px 4px; position: relative; }
+.sb-menu-expanded {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 570px;
+  height: 440px;
+}
+.sb-tree { position: relative; display: flex; flex-direction: column; gap: 2px; }
+.sb-tree-bar, .sb-tree-foot { display: flex; align-items: center; gap: 3px; min-height: 15px; white-space: nowrap; }
+.sb-tree-pts { font-size: 9px; color: var(--silver); white-space: nowrap; }
+.sb-tree-pts b { color: var(--white); font-size: 11px; }
+.sb-tree-search { width: 96px; padding: 1px 3px; font-size: 9px; }
+.sb-tree-filters { display: flex; gap: 2px; }
+.sb-cat { display: flex; align-items: center; gap: 2px; font-size: 8px; padding: 0 3px; }
+.sb-cat i { width: 5px; height: 5px; display: inline-block; }
+.sb-tree-host {
+  position: relative;
+  background: radial-gradient(circle at 50% 50%, #241a20 0%, #120c10 70%);
+  border: 1px solid var(--ink3);
+  overflow: hidden;
+  cursor: grab;
+}
+.sb-tip {
+  position: absolute;
+  z-index: 5;
+  width: 172px;
+  padding: 4px 5px;
+  background: rgba(10, 6, 9, 0.97);
+  border: 1px solid var(--crimson);
+  box-shadow: 0 0 0 1px #000;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sb-tip-head { display: flex; gap: 4px; align-items: center; }
+.sb-tip-desc { color: var(--white); font-size: 9px; line-height: 1.3; }
+.sb-p3 { display: inline-block; background-image: url('/assets/icons-p3.png'); background-repeat: no-repeat; image-rendering: pixelated; flex: none; }
+.sb-node-icon { position: relative; display: inline-grid; place-items: center; flex: none; }
+.sb-node-icon > .sb-p3 { grid-area: 1 / 1; }
+.sb-glyph-off { filter: grayscale(1) brightness(0.6); }
+
+/* ---------------------------------------------------------------- Fase 3: habilidades, classe e maestrias */
+.sb-pbar { display: inline-block; position: relative; height: 4px; min-width: 40px; flex: 1; background: #000; border: 1px solid var(--ink3); }
+.sb-pbar > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--crimson2); }
+.sb-upgrades { display: flex; flex-direction: column; gap: 3px; margin-top: 3px; }
+.sb-up-mastery { display: flex; align-items: center; gap: 4px; font-size: 9px; white-space: nowrap; }
+.sb-up-mastery b { color: var(--white); }
+.sb-up-body { display: flex; gap: 4px; }
+.sb-up-paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; flex: 1; }
+.sb-up-path { display: flex; flex-direction: column; gap: 2px; }
+.sb-up-path-name { font-size: 9px; color: var(--crimson2); font-weight: 600; text-align: center; }
+.sb-upnode { flex-direction: row; justify-content: space-between; align-items: center; font-size: 8px; padding: 2px 3px; min-height: 15px; }
+.sb-upnode.t3 { border-style: double; border-width: 3px; padding: 1px 2px; }
+.sb-upnode.max { border-color: var(--gold); background: #2a1a10; }
+.sb-upnode.blocked { opacity: 0.55; }
+.sb-up-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-up-rank { color: var(--silver); margin-left: 2px; }
+.sb-up-side { width: 128px; flex: none; display: flex; flex-direction: column; gap: 2px; }
+.sb-up-table { border-collapse: collapse; font-size: 8px; width: 100%; }
+.sb-up-table th { color: var(--gray); font-weight: 400; text-align: right; }
+.sb-up-table td { padding: 0 2px; text-align: right; white-space: nowrap; }
+.sb-up-table td:first-child { text-align: left; color: var(--silver); }
+.sb-up-table td.up { color: #86cc48; }
+.sb-up-table td.down { color: var(--crimson2); }
+.sb-up-info { font-size: 9px; }
+.sb-ctree { display: flex; flex-direction: column; gap: 3px; }
+.sb-ctree-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+.sb-ctree-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sb-ctree-head { display: flex; flex-direction: column; align-items: stretch; gap: 1px; padding: 1px 2px; background: var(--ink2); border: 1px solid var(--ink3); }
+.sb-ctree-head b { font-size: 9px; color: var(--white); }
+.sb-cnode { display: flex; align-items: center; gap: 2px; padding: 0 2px 0 0; background: none; border: 1px solid transparent; color: var(--white); font-family: inherit; cursor: pointer; text-align: left; min-height: 20px; }
+.sb-cnode:hover { border-color: var(--crimson2); }
+.sb-cnode.inactive { opacity: 0.5; }
+.sb-cnode-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.05; }
+.sb-cnode-name { font-size: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-ctree-info { min-height: 24px; font-size: 9px; border-top: 1px solid var(--ink3); padding-top: 2px; }
+.sb-mastery { display: flex; gap: 8px; }
+.sb-mastery > .sb-col { flex: 1; }
+.sb-mrow { display: flex; align-items: center; gap: 4px; font-size: 9px; padding: 1px 2px; }
+.sb-mrow.sel { background: #2a1219; }
+.sb-mname { width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-mlv { width: 28px; color: var(--silver); }
+.sb-mmiles { display: flex; gap: 2px; }
+.sb-mmiles span { font-size: 7px; padding: 0 2px; border: 1px solid var(--ink3); color: var(--gray); }
+.sb-mmiles span.on { border-color: var(--gold); color: var(--gold); }
+.sb-mskills { max-height: 150px; overflow: auto; }
+.sb-spec, .sb-soul { display: flex; flex-direction: column; gap: 3px; }
+.sb-spec-main, .sb-soul-head { display: flex; gap: 6px; align-items: center; }
+.sb-spec-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 8px; }
+.sb-spec-focus { width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sb-facets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; }
+.sb-facet { display: flex; flex-direction: column; gap: 2px; padding: 2px 3px; background: var(--ink2); border: 1px solid var(--ink3); font-size: 8px; }
+.sb-facet .sb-small { font-size: 8px; line-height: 1.2; }
+.sb-facet-top { display: flex; flex-direction: column; }
+.sb-facet-ranks { display: flex; gap: 1px; }
+.sb-facet-ranks i { width: 7px; height: 4px; background: #000; border: 1px solid var(--ink3); }
+.sb-facet-ranks i.seal { border-color: var(--gold); }
+.sb-facet-ranks i.on { background: var(--crimson2); }
+.sb-seal-on { color: var(--gold); }
+.sb-ach { display: flex; flex-wrap: wrap; gap: 2px; }
+.sb-ach-item { font-size: 8px; padding: 0 3px; border: 1px solid var(--ink3); color: var(--gray); }
+.sb-ach-item.on { border-color: var(--crimson2); color: var(--white); }
+.sb-ach-item b { color: var(--gold); font-weight: 400; }
+.sb-facet > button { margin-top: auto; }
+/* Windows: as abas e os cabeçalhos não quebram linha (a fonte nativa é um pouco mais larga) */
+.sb-tabs > * { flex: none; white-space: nowrap; }
+.sb-ctree-head .sb-small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-ctree-grid { gap: 2px 3px; }
+.sb-ctree-col { gap: 1px; }
+.sb-cnode { min-height: 18px; }
+.sb-ctree-info { min-height: 20px; }

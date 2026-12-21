@@ -322,6 +322,10 @@
       {
        "key": "manaCost",
        "value": 0.08
+      },
+      {
+       "key": "skillDamage",
+       "value": 0.08
       }
      ]
     }
@@ -934,7 +938,7 @@
   {
    "id": "w_berserker_5",
    "name": "Ira Sem Fim",
-   "description": "+10% ataque físico; +8% velocidade de ataque; −10% defesa física.",
+   "description": "+8% ataque físico; +5% velocidade de ataque; −10% defesa física.",
    "icon": "skull",
    "classId": "warrior",
    "spec": "berserker",
@@ -949,12 +953,12 @@
     {
      "stat": "atk",
      "op": "mul",
-     "value": 0.1
+     "value": 0.08
     },
     {
      "stat": "haste",
      "op": "add",
-     "value": 0.08
+     "value": 0.05
     },
     {
      "stat": "def",
@@ -1339,7 +1343,7 @@
   {
    "id": "w_colossus_5",
    "name": "Golpe Titânico",
-   "description": "−5% velocidade de ataque; +15% dano contra chefes; Golpe de Ruptura: +20% potência.",
+   "description": "−5% velocidade de ataque; +10% dano contra chefes; Golpe de Ruptura: +15% potência.",
    "icon": "crown",
    "classId": "warrior",
    "spec": "colossus",
@@ -1360,7 +1364,7 @@
    "bonuses": [
     {
      "key": "bossDamage",
-     "value": 0.15
+     "value": 0.1
     }
    ],
    "skillMods": [
@@ -1368,7 +1372,7 @@
      "skill": "w_heavy",
      "field": "power",
      "op": "mul",
-     "value": 0.2
+     "value": 0.15
     }
    ]
   },
@@ -2055,7 +2059,7 @@
   {
    "id": "m_arcanist_2",
    "name": "Eficiência",
-   "description": "Por nível: +3% de custo de mana a menos.",
+   "description": "Por nível: +3% de custo de mana a menos; +3% dano mágico.",
    "icon": "drop",
    "classId": "mage",
    "spec": "arcanist",
@@ -2069,6 +2073,10 @@
    "bonuses": [
     {
      "key": "manaCost",
+     "value": 0.03
+    },
+    {
+     "key": "magicDamage",
      "value": 0.03
     }
    ]
@@ -2136,7 +2144,7 @@
   {
    "id": "m_arcanist_5",
    "name": "Domínio Arcano",
-   "description": "Ganha 4% da mana máxima como ataque mágico; +2% da mana máxima ao derrotar um inimigo.",
+   "description": "Ganha 5% da mana máxima como ataque mágico; +2% da mana máxima ao derrotar um inimigo; +12% dano de habilidades.",
    "icon": "orb",
    "classId": "mage",
    "spec": "arcanist",
@@ -2152,13 +2160,17 @@
     {
      "key": "manaOnKill",
      "value": 0.02
+    },
+    {
+     "key": "skillDamage",
+     "value": 0.12
     }
    ],
    "converts": [
     {
      "from": "maxMp",
      "to": "matk",
-     "ratio": 0.04
+     "ratio": 0.05
     }
    ]
   },

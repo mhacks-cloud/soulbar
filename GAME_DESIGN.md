@@ -28,19 +28,23 @@ Um RPG idle que mora na área de trabalho: uma faixa de pixel art de cerca de 15
 
 ## Progressões (independentes)
 
-1. **Nível** (até 100): +3 pontos de atributo, +1 de talento e +1 de habilidade por nível. XP para o próximo nível = `40·L^1,6 + 20`.
+1. **Nível** (até 100): +3 pontos de atributo, +1 de talento (+1 extra a cada 10 níveis) e +2 de habilidade por nível. XP para o próximo nível = `40·L^1,6 + 20`.
 2. **Atributos**: FOR, DES, INT, VIT e SAB, com escalonamento próprio de cada classe.
-3. **Árvore de talentos geral** (compartilhada): a amostra tem 18 nós em 6 categorias (núcleo, combate, defesa, experiência, economia, utilidade). Visual com zoom e arraste. A versão completa planeja de 200 a 300 nós.
-4. **Árvore de habilidades da classe** + **árvore de aprimoramentos por habilidade**: cada aprimoramento muda números (dano, área, mana, recarga) ou o **comportamento**. Exemplos: Bola de Fogo ganha queimadura e depois explosões secundárias; Muralha reflete dano.
-5. **Maestria de habilidade**, **maestria de arma** e **proficiência de classe** sobem com o uso.
-6. **Núcleo de Alma** (*Soul Core*): progressão permanente por marcos (primeiro chefe derrotado, regiões descobertas, conquistas). Na Fase 1 só os pontos são acumulados; os bônus permanentes ficam para a Fase 3.
+3. **Árvore de talentos geral** (compartilhada, v0.0.3): 240 talentos em 8 categorias — ofensiva física (30), ofensiva mágica (30), defesa (35), suporte e cura (25), experiência (30), economia (30), utilidade (30) e idle (30) — com 168 menores (3 níveis, custo 1), 48 intermediários (2 níveis, custo 2, exigem 3 pontos na categoria) e 24 principais (1 nível, custo 4, exigem 10 pontos). Tudo parte do núcleo e cada nó precisa estar ligado a outro investido. Alguns principais são exclusivos entre si. Lista: [docs/TALENTS.md](docs/TALENTS.md).
+4. **Árvore de habilidades da classe**: seis ramificações por classe, uma por especialização, com cinco degraus (os três últimos exigem proficiência de classe 2, 4 e 7). Alguns nós só valem com a arma do estilo; o resto vale sempre, o que permite builds híbridas. Veja [docs/SPECIALIZATIONS.md](docs/SPECIALIZATIONS.md).
+5. **Aprimoramentos por habilidade**: cada uma das 39 habilidades tem três caminhos de três degraus. Mudam números (dano, área, mana, recarga) ou o **comportamento** (queimadura, explosões, saltos, execução, roubo de vida, escudos, golpes extras). O ápice de um caminho bloqueia os ápices dos outros. Veja [docs/SKILL_UPGRADES.md](docs/SKILL_UPGRADES.md).
+6. **Maestria de habilidade**, **maestria de arma** e **proficiência de classe** sobem com o uso válido e têm efeito: a de arma dá dano, precisão e marcos nos níveis 10, 25 e 50; a de habilidade reduz recarga e mana e aumenta a potência; a proficiência libera os degraus avançados da árvore da classe.
+7. **Especializações** (6 por classe, 24 no total): não são escolhidas. O jogo reconhece a predominante pelo investimento (árvore, maestria das armas e das habilidades do estilo) e concede o selo dela. Duas ou mais fortes ao mesmo tempo formam uma build híbrida. A classe nunca muda.
+8. **Núcleo de Alma** (*Soul Core*): progressão permanente por marcos únicos (primeiro chefe de cada estágio, regiões descobertas) e 39 conquistas. Os pontos evoluem cinco facetas (combate, sobrevivência, exploração, maestria e eficiência), com selos nos níveis 5 e 10. Não existe renascimento nem recompensa duplicada. Veja [docs/MASTERY_AND_SOUL.md](docs/MASTERY_AND_SOUL.md).
+
+**Redistribuição**: investir pode ser feito em qualquer lugar; devolver pontos (de talentos, árvore ou aprimoramentos) só na Área de Descanso, pagando `ceil(pontos × (5 + 1,5 × nível))` de ouro, com confirmação. O custo é baixo o bastante para experimentar e nunca apaga progresso.
 
 ## Combate
 
 - Lateral, em tempo real, automático. Heróis à esquerda, inimigos à direita.
 - **Fileiras**: frente, meio e trás, sem sobreposição; quem ataca à distância mantém distância.
 - **Prioridades configuráveis**: lista ordenada de regras do tipo "use *habilidade* quando *condição*" (sempre, vida própria abaixo de X, aliado abaixo de X, pelo menos N inimigos, alvo é chefe, chefe preparando golpe, alvo abaixo de X). Cada classe tem um padrão sensato.
-- **Builds salvas**: combinam equipamento, prioridades, habilidades ativas, configurações de combate e modo de caçada. A captura dos talentos registra a distribuição usada como referência.
+- **Builds salvas** (presets): combinam equipamento, prioridades, habilidades ativas, configurações de combate, modo de caçada, talentos, árvore da classe, aprimoramentos e especialização, com finalidade (solo, coleta, ouro, experiência, chefes, área, defesa, suporte). Na Área de Descanso a troca completa paga a redistribuição dos pontos removidos; durante a caçada só equipamento e prioridades mudam, sem troca completa em combate.
 - **Status**: queimadura, sangramento, lentidão, atordoamento, escudo, guarda (com reflexo), esquiva, regeneração, aumento de ataque.
 
 ## Equipamentos (estrutura pronta, conteúdo mínimo)

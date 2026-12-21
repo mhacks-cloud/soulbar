@@ -2,7 +2,7 @@
   "name": "soulbar",
   "private": true,
   "license": "UNLICENSED",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "type": "module",
   "description": "SOULBAR - Desktop Idle RPG integrado à área de trabalho",
   "scripts": {
@@ -12,6 +12,8 @@
     "build": "tauri build",
     "assets": "tsx tools/sprites/build-atlas.ts",
     "talents": "tsx tools/content/build-all.ts",
+    "balance": "tsx tools/balance/simulate.ts",
+    "icons": "tsx tools/icons/build-icons.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:rust": "cargo test --manifest-path src-tauri/Cargo.toml",
