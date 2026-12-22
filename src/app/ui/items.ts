@@ -2,7 +2,9 @@
 // As categorias vêm dos slots que o jogo já tem; nada é inventado.
 import { ITEM_BASES, RARITIES, SLOTS } from '@/game/data';
 import { slotsFor } from '@/game/equipment';
-import type { ItemInstance, SlotId, StatKey } from '@/game/types';
+import type { GameState } from '@/game/state/state';
+import type { EquipmentPreset, ItemInstance, SlotId, StatKey } from '@/game/types';
+import { itemFrame, itemTierFor } from './itemTier';
 
 export type ItemCategory = 'weapon' | 'offhand' | 'armor' | 'accessory';
 export type BagFilter = 'all' | ItemCategory | 'material';
@@ -34,8 +36,21 @@ export const categoryOf = (item: ItemInstance): ItemCategory => CATEGORY_OF_SLOT
 export const slotName = (slot: SlotId) => SLOTS.find((s) => s.id === slot)?.name ?? slot;
 export const baseOf = (item: ItemInstance) => bases.get(item.base);
 export const requiredLevel = (item: ItemInstance) => Math.max(item.level, baseOf(item)?.minLevel ?? 1);
-/** Ícone do item no atlas da interface (um por base). */
-export const itemIcon = (item: ItemInstance) => (bases.has(item.base) ? `item_${item.base}` : 'cat_all');
+/** Ícone de uma base num nível e raridade (biblioteca de itens: quatro estágios por base). */
+export const baseIcon = (base: string, level = 1, rarity = 'common') => (bases.has(base) ? itemFrame(base, itemTierFor(level, rarity)) : 'cat_all');
+/** Ícone do item no atlas da interface, pelo estágio visual (nível e raridade). */
+export const itemIcon = (item: Pick<ItemInstance, 'base' | 'level' | 'rarity'>) => baseIcon(item.base, item.level, item.rarity);
+/** Base pelo nome (entradas antigas do relatório de loot não guardavam a base). */
+export const baseByName = (name: string) => ITEM_BASES.find((b) => b.name === name)?.id;
+
+/** Itens de um preset de equipamento que ainda existem (mochila ou equipados), na ordem dos slots. */
+export function presetItems(character: Pick<GameState['character'], 'inventory' | 'equipment'>, preset: EquipmentPreset | undefined): ItemInstance[] {
+  if (!preset) return [];
+  const owned = new Map<string, ItemInstance>();
+  for (const item of character.inventory) owned.set(item.uid, item);
+  for (const item of Object.values(character.equipment) as (ItemInstance | undefined)[]) if (item) owned.set(item.uid, item);
+  return SLOTS.map((s) => preset[s.id]).filter((uid): uid is string => !!uid).map((uid) => owned.get(uid)).filter((i): i is ItemInstance => !!i);
+}
 export const slotSilhouette = (slot: SlotId) => `sil_${slot === 'ring1' || slot === 'ring2' ? 'ring' : slot}`;
 
 export function normalize(text: string): string {

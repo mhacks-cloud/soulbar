@@ -18,7 +18,7 @@ import { SpriteAnim, UiIcon } from '../sprites';
 import { formatDelta, formatStat, itemIcon, rarityOf, slotName, slotSilhouette, STAT_LABEL } from '../ui/items';
 import { beginDrag, registerDrop, tip, useDrag } from '../ui/overlay';
 import { SoulTab, SpecTab } from '../menus/SoulTab';
-import { ItemTooltip, usePanel } from './itemView';
+import { ItemTooltip, PresetIcons, usePanel } from './itemView';
 
 const LEFT: SlotId[] = ['head', 'neck', 'chest', 'hands', 'legs', 'feet'];
 const RIGHT: SlotId[] = ['mainHand', 'offHand', 'ring1', 'ring2', 'artifact'];
@@ -159,7 +159,7 @@ function Presets({ session }: { session: GameSession }) {
         {!builds.length && <option value="">Nenhum</option>}
         {builds.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
       </select>
-      <button className="sb-btn2" disabled={!chosen} onClick={() => chosen && session.applyEquipmentPreset(chosen.id)} {...tip(() => 'Equipa só os itens do preset (sem trocar talentos ou habilidades)')}>Aplicar</button>
+      <button className="sb-btn2" disabled={!chosen} onClick={() => chosen && session.applyEquipmentPreset(chosen.id)} {...tip(() => <div><div>Equipa só os itens do preset (sem trocar talentos ou habilidades)</div>{chosen && <PresetIcons session={session} preset={chosen.equipment} />}</div>)}>Aplicar</button>
       <button className="sb-btn2" onClick={() => setNaming(true)} {...tip(() => 'Salva o equipamento atual como build (também guarda habilidades e prioridades)')}>Salvar</button>
       <button className="sb-btn2" onClick={() => session.equipBest()} {...tip(() => 'Equipar os melhores itens compatíveis em todos os slots')}>Melhores</button>
     </div>

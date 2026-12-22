@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { GameSession, Toast } from '@/game/session';
+import { UiIcon } from './sprites';
+import { itemIcon, rarityOf } from './ui/items';
 
 export function Toasts({ session }: { session: GameSession }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -21,7 +23,8 @@ export function Toasts({ session }: { session: GameSession }) {
   return (
     <div className="sb-toasts" role="status">
       {toasts.map((t) => (
-        <div key={t.id} className={`sb-toast sb-toast-${t.kind}`}>
+        <div key={t.id} className={`sb-toast sb-toast-${t.kind}`} style={t.item ? { borderColor: rarityOf(t.item)?.color } : undefined}>
+          {t.item && <UiIcon name={itemIcon(t.item)} className="sb-toast-icon" />}
           {t.text}
         </div>
       ))}

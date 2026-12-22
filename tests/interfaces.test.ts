@@ -17,6 +17,7 @@ import { chooseClass, migrate, newGame, type GameState } from '../src/game/state
 import type { ClassId, ItemInstance, StatKey } from '../src/game/types';
 import { arrangeRow, bringToFront, clampRect, overlaps, placePanel, placeTooltip, WINDOW_H, WINDOW_W } from '../src/app/ui/panels';
 import { PANELS } from '../src/app/ui/panelDefs';
+import { ITEM_TIERS, itemFrame } from '../src/app/ui/itemTier';
 import { BAG_FILTERS, categoryOf, filterItems, itemIcon, matchesSearch, slotSilhouette, sortItems } from '../src/app/ui/items';
 import { openPanel, type OpenPanel } from '../src/app/panels/PanelHost';
 import { PanelContext } from '../src/app/panels/itemView';
@@ -159,7 +160,7 @@ describe('mochila', () => {
 
   it('todo item, slot e material tem ícone próprio no atlas da interface', () => {
     const ui = JSON.parse(readFileSync('public/assets/ui.json', 'utf8')) as { frames: Record<string, unknown>; map: { nodes: Record<string, [number, number]> } };
-    for (const base of ITEM_BASES) expect(ui.frames[`item_${base.id}`], base.id).toBeTruthy();
+    for (const base of ITEM_BASES) for (const t of ITEM_TIERS) expect(ui.frames[itemFrame(base.id, t)], `${base.id}/${t}`).toBeTruthy();
     for (const item of items) expect(ui.frames[itemIcon(item)]).toBeTruthy();
     for (const slot of SLOTS) expect(ui.frames[slotSilhouette(slot.id)], slot.id).toBeTruthy();
     for (const id of new Set(Object.values(STAGES).flatMap((st) => st.materials))) expect(ui.frames[`mat_${id}`], id).toBeTruthy();

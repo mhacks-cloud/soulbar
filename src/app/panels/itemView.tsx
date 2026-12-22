@@ -3,9 +3,9 @@ import { createContext, useContext } from 'react';
 import { AFFIXES, CLASSES, SKILLS } from '@/game/data';
 import { equipRestriction } from '@/game/equipment';
 import type { GameSession } from '@/game/session';
-import type { ItemInstance, StatKey, StatMod } from '@/game/types';
+import type { EquipmentPreset, ItemInstance, StatKey, StatMod } from '@/game/types';
 import { UiIcon } from '../sprites';
-import { baseOf, categoryOf, formatDelta, itemIcon, rarityOf, requiredLevel, slotName, STAT_LABEL } from '../ui/items';
+import { baseOf, categoryOf, formatDelta, itemIcon, presetItems, rarityOf, requiredLevel, slotName, STAT_LABEL } from '../ui/items';
 import type { MenuId } from '../ui/panelDefs';
 
 /** Ações do gerenciador de painéis disponíveis para o conteúdo de um painel. */
@@ -109,7 +109,10 @@ export function ItemTooltip({ session, item, equipped }: { session: GameSession;
       {block && !item.favorite && <div className="sb-muted">{block}</div>}
       {comparison && (
         <>
-          <div className="sb-tt-sec">{comparison.reason ? 'Não pode ser equipado' : comparison.previous ? `Comparado a ${comparison.previous.name}` : `Ao equipar em ${slotName(comparison.slot)}`}</div>
+          <div className="sb-tt-sec sb-tt-cmp">
+            {comparison.previous && !comparison.reason && <span className="sb-tt-icon sm" style={{ borderColor: rarityOf(comparison.previous)?.color }}><UiIcon name={itemIcon(comparison.previous)} /></span>}
+            {comparison.reason ? 'Não pode ser equipado' : comparison.previous ? `Comparado a ${comparison.previous.name}` : `Ao equipar em ${slotName(comparison.slot)}`}
+          </div>
           {comparison.reason ? <div className="sb-down">{comparison.reason}</div> : <StatChanges changes={comparison.changes} />}
         </>
       )}
@@ -144,5 +147,18 @@ export function ItemCell({ item, selected, equipped, count, dim, title, ...rest 
       {equipped && <UiIcon name="mark_equip" className="sb-cell-eq" />}
       {count !== undefined && <span className="sb-cell-count">{count}</span>}
     </button>
+  );
+}
+
+/** Ícones dos itens de um preset de equipamento (dicas de presets e builds). */
+export function PresetIcons({ session, preset }: { session: GameSession; preset: EquipmentPreset | undefined }) {
+  const items = presetItems(session.state.character, preset);
+  const total = Object.values(preset ?? {}).filter(Boolean).length;
+  if (!total) return <div className="sb-muted">Sem equipamento salvo.</div>;
+  return (
+    <div className="sb-preset-icons">
+      {items.map((item) => <span key={item.uid} className="sb-tt-icon sm" style={{ borderColor: rarityOf(item)?.color }}><UiIcon name={itemIcon(item)} /></span>)}
+      {items.length < total && <span className="sb-muted">{total - items.length} já não existe{total - items.length > 1 ? 'm' : ''}</span>}
+    </div>
   );
 }

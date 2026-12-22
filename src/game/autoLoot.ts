@@ -41,7 +41,7 @@ export function recordLoot(report: LootReport, action: LootAction, item: ItemIns
   report[action]++;
   report.rarities[action][item.rarity] = (report.rarities[action][item.rarity] ?? 0) + 1;
   report.gold += gold ?? 0;
-  const entry: LootReportEntry = { action, name: item.name, rarity: item.rarity, level: item.level };
+  const entry: LootReportEntry = { action, name: item.name, rarity: item.rarity, level: item.level, base: item.base };
   if (gold !== undefined) entry.gold = gold;
   report.entries.push(entry);
   if (report.entries.length > LOOT_REPORT_LIMIT) report.entries.splice(0, report.entries.length - LOOT_REPORT_LIMIT);
