@@ -5,7 +5,7 @@ import { DROP_TABLES, ITEM_BASES, JOURNEY, MONSTERS, STAGES, WORLDS } from '@/ga
 import type { HuntMode } from '@/game/hunt/hunt';
 import type { GameSession } from '@/game/session';
 import type { StageDef } from '@/game/types';
-import { getAtlas, getJourney, getUiMeta, UiIcon } from '../sprites';
+import { getAtlas, getBestiary, getJourney, getUiMeta, UiIcon } from '../sprites';
 import { baseIcon } from '../ui/items';
 import { tip } from '../ui/overlay';
 import { materialName } from './InventoryPanel';
@@ -75,8 +75,15 @@ function StagePreview({ st, locked, hero }: { st: StageDef; locked: boolean; her
     if (journey && layers) for (const [name, x] of layers.props ?? []) draw(journey.img, journey.meta.frames[name], x - ox, ground);
     const frame = (anim: string) => atlas.meta.frames[atlas.meta.animations[anim]?.frames[0] ?? ''];
     draw(atlas.img, frame(`hero_${hero}_idle`), 24, ground);
-    stageMonsters(st).slice(0, 3).forEach((m, i) => draw(atlas.img, frame(`mon_${MONSTERS[m.id]?.sprite ?? m.id}_idle`), 96 + i * 28, ground, true));
-    draw(atlas.img, frame(`mon_${MONSTERS[st.boss]?.sprite ?? st.boss}_idle`), 198, ground, true);
+    // monstros da v0.0.1 no atlas protegido; os da Fase 4 no atlas do bestiário
+    const bestiary = getBestiary();
+    const monster = (id: string, x: number) => {
+      const anim = `mon_${MONSTERS[id]?.sprite ?? id}_idle`;
+      if (atlas.meta.animations[anim]) draw(atlas.img, frame(anim), x, ground, true);
+      else if (bestiary) draw(bestiary.img, bestiary.meta.frames[bestiary.meta.animations[anim]?.frames[0] ?? ''], x, ground, true);
+    };
+    stageMonsters(st).slice(0, 3).forEach((m, i) => monster(m.id, 96 + i * 28));
+    monster(st.boss, 198);
   }, [st, hero]);
   return (
     <div className={`sb-preview ${locked ? 'locked' : ''}`}>

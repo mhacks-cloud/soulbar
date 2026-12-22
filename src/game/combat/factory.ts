@@ -91,7 +91,8 @@ export function addMonster(sim: CombatSim, id: string, x: number, difficulty: nu
     res: (m.stats.res ?? 0) * Math.pow(scale, 0.7) * (tough ? 1.2 : 1),
   });
   const stats = applyMods(st, elite?.stats ?? []);
-  const skills = (boss ? m.skills ?? [] : elite?.skills ?? []).map((sk) => effectiveSkill(sk));
+  // chefes usam as próprias habilidades; os outros, as da espécie mais as do elite
+  const skills = (boss ? m.skills ?? [] : [...(m.skills ?? []), ...(elite?.skills ?? [])]).map((sk) => effectiveSkill(sk));
   const cds = Object.fromEntries(skills.map((sk, i) => [sk.id, 2 + i * 2]));
   const rewards = (isElite ? 3 : 1) * (tough ? 1.6 : 1);
   return sim.add({

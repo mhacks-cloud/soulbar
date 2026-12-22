@@ -41,7 +41,27 @@
     { "id": "soul_ring", "name": "Anel da Alma Partida", "slot": "ring1", "description": "Fragmento de alma que restaura mana aos poucos.", "mods": [{ "stat": "mpRegen", "op": "add", "value": 0.5 }] },
     { "id": "silver_ring", "name": "Anel de Prata Fosca", "slot": "ring2", "description": "A prata atenua o impacto das conjurações inimigas.", "mods": [{ "stat": "res", "op": "add", "value": 3 }], "secondaryMods": [{ "stat": "hpRegen", "op": "add", "value": 0.22 }] },
     { "id": "crimson_charm", "name": "Amuleto Carmesim", "slot": "neck", "description": "Talismã rubro que favorece acertos críticos.", "mods": [{ "stat": "crit", "op": "add", "value": 0.02 }] },
-    { "id": "ember_relic", "name": "Relicário de Brasa", "slot": "artifact", "description": "Relíquia que abrevia a recarga e melhora a defesa mágica.", "mods": [{ "stat": "cdr", "op": "add", "value": 0.04 }], "secondaryMods": [{ "stat": "res", "op": "add", "value": 3 }] }
+    { "id": "ember_relic", "name": "Relicário de Brasa", "slot": "artifact", "description": "Relíquia que abrevia a recarga e melhora a defesa mágica.", "mods": [{ "stat": "cdr", "op": "add", "value": 0.04 }], "secondaryMods": [{ "stat": "res", "op": "add", "value": 3 }] },
+    { "id": "woodsman_axe", "name": "Machado do Lenhador", "slot": "mainHand", "description": "Machado de uma mão tirado da floresta corrompida.", "classes": ["warrior"], "weapon": { "id": "one_hand_sword", "attack": { "power": 1.08, "cooldown": 1.3 } }, "mods": [ { "stat": "atk", "op": "add", "value": 5 } ], "secondaryMods": [ { "stat": "crit", "op": "add", "value": 0.015 } ], "minLevel": 4 },
+    { "id": "bone_wand", "name": "Varinha de Osso", "slot": "mainHand", "description": "Varinha leve entalhada num fêmur; dispara mais rápido.", "classes": ["mage"], "weapon": { "id": "arcane", "attack": { "projectile": "fx_holy", "cooldown": 1.05, "power": 0.92 } }, "mods": [ { "stat": "matk", "op": "add", "value": 4 } ], "secondaryMods": [ { "stat": "haste", "op": "add", "value": 0.03 } ], "minLevel": 7 },
+    { "id": "hunter_leather", "name": "Gibão de Couro", "slot": "chest", "description": "Armadura leve que não atrapalha o movimento.", "classes": ["warrior", "archer"], "mods": [ { "stat": "def", "op": "add", "value": 3 } ], "secondaryMods": [ { "stat": "dodge", "op": "add", "value": 0.02 } ], "minLevel": 7 },
+    { "id": "hunter_crossbow", "name": "Besta do Caçador", "slot": "mainHand", "description": "Disparo lento e forte, com virotes pesados.", "classes": ["archer"], "weapon": { "id": "longbow", "attack": { "range": 140, "cooldown": 1.6, "power": 1.3 } }, "mods": [ { "stat": "atk", "op": "add", "value": 6 } ], "secondaryMods": [ { "stat": "penetration", "op": "add", "value": 0.03 } ], "minLevel": 10 },
+    { "id": "blackiron_helm", "name": "Elmo de Ferro Negro", "slot": "head", "description": "Elmo fechado de ferro escurecido.", "classes": ["warrior"], "mods": [ { "stat": "def", "op": "add", "value": 3 } ], "secondaryMods": [ { "stat": "maxHp", "op": "add", "value": 10 } ], "minLevel": 10 },
+    { "id": "votive_lantern", "name": "Lanterna Votiva", "slot": "offHand", "description": "Lanterna de oração que acalma a mente.", "classes": ["healer"], "mods": [ { "stat": "mpRegen", "op": "add", "value": 0.3 } ], "secondaryMods": [ { "stat": "res", "op": "add", "value": 3 } ], "minLevel": 10 },
+    { "id": "bone_talisman", "name": "Talismã de Osso", "slot": "neck", "description": "Amuleto de ossos trançados contra maldições.", "mods": [ { "stat": "res", "op": "add", "value": 4 } ], "secondaryMods": [ { "stat": "resArcane", "op": "add", "value": 0.04 } ], "minLevel": 10 },
+    { "id": "tower_shield", "name": "Escudo de Torre", "slot": "offHand", "description": "Escudo alto e pesado, feito para segurar a linha.", "classes": ["warrior"], "weapon": { "id": "sword_shield" }, "mods": [ { "stat": "def", "op": "add", "value": 5 } ], "secondaryMods": [ { "stat": "block", "op": "add", "value": 0.05 } ], "minLevel": 13 },
+    { "id": "skinning_knife", "name": "Adaga de Esfola", "slot": "offHand", "description": "Adaga curta para a mão livre do arqueiro.", "classes": ["archer"], "mods": [ { "stat": "crit", "op": "add", "value": 0.025 } ], "secondaryMods": [ { "stat": "atk", "op": "add", "value": 2 } ], "minLevel": 13 },
+    { "id": "cultist_robe", "name": "Veste do Culto", "slot": "chest", "description": "Veste bordada que guarda energia mágica.", "classes": ["mage", "healer"], "mods": [ { "stat": "res", "op": "add", "value": 5 } ], "secondaryMods": [ { "stat": "maxMp", "op": "add", "value": 10 } ], "minLevel": 13 },
+    { "id": "crimson_greatsword", "name": "Espadão Carmesim", "slot": "mainHand", "description": "Espada de duas mãos com veios de cristal.", "classes": ["warrior"], "weapon": { "id": "hammer", "attack": { "range": 28, "power": 1.2, "cooldown": 1.5 } }, "mods": [ { "stat": "atk", "op": "add", "value": 8 } ], "minLevel": 16 },
+    { "id": "crimson_orb", "name": "Orbe Carmesim", "slot": "offHand", "description": "Esfera de cristal que concentra o poder do mago.", "classes": ["mage"], "mods": [ { "stat": "matk", "op": "add", "value": 3 } ], "secondaryMods": [ { "stat": "crit", "op": "add", "value": 0.02 } ], "minLevel": 16 },
+    { "id": "ritual_circlet", "name": "Diadema Ritual", "slot": "head", "description": "Aro de prata com uma pedra rubra.", "classes": ["mage", "healer"], "mods": [ { "stat": "matk", "op": "add", "value": 2 } ], "secondaryMods": [ { "stat": "mpRegen", "op": "add", "value": 0.2 } ], "minLevel": 16 },
+    { "id": "horn_recurve", "name": "Arco Recurvo de Chifre", "slot": "mainHand", "description": "Arco curto de chifre e tendão; dispara depressa.", "classes": ["archer"], "weapon": { "id": "shortbow", "attack": { "cooldown": 0.95 } }, "mods": [ { "stat": "atk", "op": "add", "value": 5 } ], "secondaryMods": [ { "stat": "haste", "op": "add", "value": 0.02 } ], "minLevel": 19 },
+    { "id": "holy_censer", "name": "Incensário Sagrado", "slot": "mainHand", "description": "Incensário de corrente cuja fumaça cura.", "classes": ["healer"], "weapon": { "id": "holy_staff", "attack": { "cooldown": 1.3 } }, "mods": [ { "stat": "matk", "op": "add", "value": 5 } ], "secondaryMods": [ { "stat": "hpRegen", "op": "add", "value": 0.3 } ], "minLevel": 19 },
+    { "id": "crypt_plate", "name": "Couraça da Cripta", "slot": "chest", "description": "Armadura pesada de placas, fria como pedra.", "classes": ["warrior"], "mods": [ { "stat": "def", "op": "add", "value": 8 } ], "secondaryMods": [ { "stat": "maxHp", "op": "add", "value": 12 } ], "minLevel": 19 },
+    { "id": "profane_halberd", "name": "Alabarda Profana", "slot": "mainHand", "description": "Haste longa com lâmina e gancho de aço negro.", "classes": ["warrior"], "weapon": { "id": "spear", "attack": { "range": 40, "cooldown": 1.35, "power": 1.1 } }, "mods": [ { "stat": "atk", "op": "add", "value": 6 } ], "secondaryMods": [ { "stat": "penetration", "op": "add", "value": 0.04 } ], "minLevel": 22 },
+    { "id": "profane_gauntlets", "name": "Manoplas Profanas", "slot": "hands", "description": "Manoplas de placas com garras.", "classes": ["warrior", "archer"], "mods": [ { "stat": "atk", "op": "add", "value": 3 } ], "secondaryMods": [ { "stat": "haste", "op": "add", "value": 0.02 } ], "minLevel": 22 },
+    { "id": "abyss_scepter", "name": "Cetro Abissal", "slot": "mainHand", "description": "Cetro com um fragmento do portal na ponta.", "classes": ["mage"], "weapon": { "id": "arcane", "attack": { "projectile": "fx_void" } }, "mods": [ { "stat": "matk", "op": "add", "value": 6 } ], "secondaryMods": [ { "stat": "maxMp", "op": "add", "value": 10 } ], "minLevel": 25 },
+    { "id": "chaos_crystal", "name": "Cristal do Caos", "slot": "artifact", "description": "Pedaço do trono que pulsa nas mãos.", "mods": [ { "stat": "crit", "op": "add", "value": 0.02 } ], "secondaryMods": [ { "stat": "cdr", "op": "add", "value": 0.03 } ], "minLevel": 25 }
   ],
   "affixes": [
     { "id": "stout", "name": "da Fortitude", "mods": [{ "stat": "maxHp", "op": "add", "value": 8 }] },
@@ -61,6 +81,103 @@
       { "base": "grave_gloves", "chance": 0.03 }, { "base": "wanderer_boots", "chance": 0.03 }, { "base": "soul_ring", "chance": 0.015 }, { "base": "crimson_charm", "chance": 0.015 },
       { "base": "watch_spear", "chance": 0.04 }, { "base": "gravestone_hammer", "chance": 0.025 }, { "base": "obsidian_rod", "chance": 0.025 }, { "base": "blackthorn_bow", "chance": 0.025 }, { "base": "silver_staff", "chance": 0.04 },
       { "base": "ossuary_tome", "chance": 0.025 }, { "base": "bone_quiver", "chance": 0.025 }, { "base": "pilgrim_leggings", "chance": 0.025 }, { "base": "silver_ring", "chance": 0.015 }, { "base": "ember_relic", "chance": 0.015 }
+    ],
+    "1.1": [
+      { "base": "rusted_blade", "chance": 0.03 }, { "base": "watch_spear", "chance": 0.03 }, { "base": "gravestone_hammer", "chance": 0.03 }, { "base": "ash_staff", "chance": 0.03 },
+      { "base": "obsidian_rod", "chance": 0.03 }, { "base": "bone_bow", "chance": 0.03 }, { "base": "blackthorn_bow", "chance": 0.03 }, { "base": "silver_staff", "chance": 0.03 },
+      { "base": "cracked_buckler", "chance": 0.03 }, { "base": "ossuary_tome", "chance": 0.03 }, { "base": "bone_quiver", "chance": 0.03 }, { "base": "pilgrim_hood", "chance": 0.03 },
+      { "base": "ashen_mail", "chance": 0.03 }, { "base": "grave_gloves", "chance": 0.03 }, { "base": "pilgrim_leggings", "chance": 0.03 }, { "base": "wanderer_boots", "chance": 0.03 },
+      { "base": "soul_ring", "chance": 0.03 }, { "base": "silver_ring", "chance": 0.03 }, { "base": "crimson_charm", "chance": 0.03 }, { "base": "ember_relic", "chance": 0.03 },
+      { "base": "woodsman_axe", "chance": 0.05 }, { "base": "bone_wand", "chance": 0.012 }, { "base": "hunter_leather", "chance": 0.012 }
+    ],
+    "1.2": [
+      { "base": "rusted_blade", "chance": 0.03 }, { "base": "watch_spear", "chance": 0.03 }, { "base": "gravestone_hammer", "chance": 0.03 }, { "base": "ash_staff", "chance": 0.03 },
+      { "base": "obsidian_rod", "chance": 0.03 }, { "base": "bone_bow", "chance": 0.03 }, { "base": "blackthorn_bow", "chance": 0.03 }, { "base": "silver_staff", "chance": 0.03 },
+      { "base": "cracked_buckler", "chance": 0.03 }, { "base": "ossuary_tome", "chance": 0.03 }, { "base": "bone_quiver", "chance": 0.03 }, { "base": "pilgrim_hood", "chance": 0.03 },
+      { "base": "ashen_mail", "chance": 0.03 }, { "base": "grave_gloves", "chance": 0.03 }, { "base": "pilgrim_leggings", "chance": 0.03 }, { "base": "wanderer_boots", "chance": 0.03 },
+      { "base": "soul_ring", "chance": 0.03 }, { "base": "silver_ring", "chance": 0.03 }, { "base": "crimson_charm", "chance": 0.03 }, { "base": "ember_relic", "chance": 0.03 },
+      { "base": "woodsman_axe", "chance": 0.03 }, { "base": "bone_wand", "chance": 0.05 }, { "base": "hunter_leather", "chance": 0.05 }, { "base": "hunter_crossbow", "chance": 0.012 },
+      { "base": "blackiron_helm", "chance": 0.012 }, { "base": "votive_lantern", "chance": 0.012 }, { "base": "bone_talisman", "chance": 0.012 }
+    ],
+    "1.3": [
+      { "base": "rusted_blade", "chance": 0.018 }, { "base": "watch_spear", "chance": 0.018 }, { "base": "gravestone_hammer", "chance": 0.018 }, { "base": "ash_staff", "chance": 0.018 },
+      { "base": "obsidian_rod", "chance": 0.018 }, { "base": "bone_bow", "chance": 0.018 }, { "base": "blackthorn_bow", "chance": 0.018 }, { "base": "silver_staff", "chance": 0.018 },
+      { "base": "cracked_buckler", "chance": 0.018 }, { "base": "ossuary_tome", "chance": 0.018 }, { "base": "bone_quiver", "chance": 0.018 }, { "base": "pilgrim_hood", "chance": 0.018 },
+      { "base": "ashen_mail", "chance": 0.018 }, { "base": "grave_gloves", "chance": 0.018 }, { "base": "pilgrim_leggings", "chance": 0.018 }, { "base": "wanderer_boots", "chance": 0.018 },
+      { "base": "soul_ring", "chance": 0.018 }, { "base": "silver_ring", "chance": 0.018 }, { "base": "crimson_charm", "chance": 0.018 }, { "base": "ember_relic", "chance": 0.018 },
+      { "base": "woodsman_axe", "chance": 0.03 }, { "base": "bone_wand", "chance": 0.03 }, { "base": "hunter_leather", "chance": 0.03 }, { "base": "hunter_crossbow", "chance": 0.05 },
+      { "base": "blackiron_helm", "chance": 0.05 }, { "base": "votive_lantern", "chance": 0.05 }, { "base": "bone_talisman", "chance": 0.05 }, { "base": "tower_shield", "chance": 0.012 },
+      { "base": "skinning_knife", "chance": 0.012 }, { "base": "cultist_robe", "chance": 0.012 }
+    ],
+    "1.4": [
+      { "base": "rusted_blade", "chance": 0.018 }, { "base": "watch_spear", "chance": 0.018 }, { "base": "gravestone_hammer", "chance": 0.018 }, { "base": "ash_staff", "chance": 0.018 },
+      { "base": "obsidian_rod", "chance": 0.018 }, { "base": "bone_bow", "chance": 0.018 }, { "base": "blackthorn_bow", "chance": 0.018 }, { "base": "silver_staff", "chance": 0.018 },
+      { "base": "cracked_buckler", "chance": 0.018 }, { "base": "ossuary_tome", "chance": 0.018 }, { "base": "bone_quiver", "chance": 0.018 }, { "base": "pilgrim_hood", "chance": 0.018 },
+      { "base": "ashen_mail", "chance": 0.018 }, { "base": "grave_gloves", "chance": 0.018 }, { "base": "pilgrim_leggings", "chance": 0.018 }, { "base": "wanderer_boots", "chance": 0.018 },
+      { "base": "soul_ring", "chance": 0.018 }, { "base": "silver_ring", "chance": 0.018 }, { "base": "crimson_charm", "chance": 0.018 }, { "base": "ember_relic", "chance": 0.018 },
+      { "base": "woodsman_axe", "chance": 0.018 }, { "base": "bone_wand", "chance": 0.03 }, { "base": "hunter_leather", "chance": 0.03 }, { "base": "hunter_crossbow", "chance": 0.03 },
+      { "base": "blackiron_helm", "chance": 0.03 }, { "base": "votive_lantern", "chance": 0.03 }, { "base": "bone_talisman", "chance": 0.03 }, { "base": "tower_shield", "chance": 0.05 },
+      { "base": "skinning_knife", "chance": 0.05 }, { "base": "cultist_robe", "chance": 0.05 }, { "base": "crimson_greatsword", "chance": 0.012 }, { "base": "crimson_orb", "chance": 0.012 },
+      { "base": "ritual_circlet", "chance": 0.012 }
+    ],
+    "1.5": [
+      { "base": "rusted_blade", "chance": 0.018 }, { "base": "watch_spear", "chance": 0.018 }, { "base": "gravestone_hammer", "chance": 0.018 }, { "base": "ash_staff", "chance": 0.018 },
+      { "base": "obsidian_rod", "chance": 0.018 }, { "base": "bone_bow", "chance": 0.018 }, { "base": "blackthorn_bow", "chance": 0.018 }, { "base": "silver_staff", "chance": 0.018 },
+      { "base": "cracked_buckler", "chance": 0.018 }, { "base": "ossuary_tome", "chance": 0.018 }, { "base": "bone_quiver", "chance": 0.018 }, { "base": "pilgrim_hood", "chance": 0.018 },
+      { "base": "ashen_mail", "chance": 0.018 }, { "base": "grave_gloves", "chance": 0.018 }, { "base": "pilgrim_leggings", "chance": 0.018 }, { "base": "wanderer_boots", "chance": 0.018 },
+      { "base": "soul_ring", "chance": 0.018 }, { "base": "silver_ring", "chance": 0.018 }, { "base": "crimson_charm", "chance": 0.018 }, { "base": "ember_relic", "chance": 0.018 },
+      { "base": "woodsman_axe", "chance": 0.018 }, { "base": "bone_wand", "chance": 0.018 }, { "base": "hunter_leather", "chance": 0.018 }, { "base": "hunter_crossbow", "chance": 0.03 },
+      { "base": "blackiron_helm", "chance": 0.03 }, { "base": "votive_lantern", "chance": 0.03 }, { "base": "bone_talisman", "chance": 0.03 }, { "base": "tower_shield", "chance": 0.03 },
+      { "base": "skinning_knife", "chance": 0.03 }, { "base": "cultist_robe", "chance": 0.03 }, { "base": "crimson_greatsword", "chance": 0.05 }, { "base": "crimson_orb", "chance": 0.05 },
+      { "base": "ritual_circlet", "chance": 0.05 }, { "base": "horn_recurve", "chance": 0.012 }, { "base": "holy_censer", "chance": 0.012 }, { "base": "crypt_plate", "chance": 0.012 }
+    ],
+    "1.6": [
+      { "base": "rusted_blade", "chance": 0.012 }, { "base": "watch_spear", "chance": 0.012 }, { "base": "gravestone_hammer", "chance": 0.012 }, { "base": "ash_staff", "chance": 0.012 },
+      { "base": "obsidian_rod", "chance": 0.012 }, { "base": "bone_bow", "chance": 0.012 }, { "base": "blackthorn_bow", "chance": 0.012 }, { "base": "silver_staff", "chance": 0.012 },
+      { "base": "cracked_buckler", "chance": 0.012 }, { "base": "ossuary_tome", "chance": 0.012 }, { "base": "bone_quiver", "chance": 0.012 }, { "base": "pilgrim_hood", "chance": 0.012 },
+      { "base": "ashen_mail", "chance": 0.012 }, { "base": "grave_gloves", "chance": 0.012 }, { "base": "pilgrim_leggings", "chance": 0.012 }, { "base": "wanderer_boots", "chance": 0.012 },
+      { "base": "soul_ring", "chance": 0.012 }, { "base": "silver_ring", "chance": 0.012 }, { "base": "crimson_charm", "chance": 0.012 }, { "base": "ember_relic", "chance": 0.012 },
+      { "base": "woodsman_axe", "chance": 0.018 }, { "base": "bone_wand", "chance": 0.018 }, { "base": "hunter_leather", "chance": 0.018 }, { "base": "hunter_crossbow", "chance": 0.018 },
+      { "base": "blackiron_helm", "chance": 0.018 }, { "base": "votive_lantern", "chance": 0.018 }, { "base": "bone_talisman", "chance": 0.018 }, { "base": "tower_shield", "chance": 0.03 },
+      { "base": "skinning_knife", "chance": 0.03 }, { "base": "cultist_robe", "chance": 0.03 }, { "base": "crimson_greatsword", "chance": 0.03 }, { "base": "crimson_orb", "chance": 0.03 },
+      { "base": "ritual_circlet", "chance": 0.03 }, { "base": "horn_recurve", "chance": 0.05 }, { "base": "holy_censer", "chance": 0.05 }, { "base": "crypt_plate", "chance": 0.05 },
+      { "base": "profane_halberd", "chance": 0.012 }, { "base": "profane_gauntlets", "chance": 0.012 }
+    ],
+    "1.7": [
+      { "base": "rusted_blade", "chance": 0.012 }, { "base": "watch_spear", "chance": 0.012 }, { "base": "gravestone_hammer", "chance": 0.012 }, { "base": "ash_staff", "chance": 0.012 },
+      { "base": "obsidian_rod", "chance": 0.012 }, { "base": "bone_bow", "chance": 0.012 }, { "base": "blackthorn_bow", "chance": 0.012 }, { "base": "silver_staff", "chance": 0.012 },
+      { "base": "cracked_buckler", "chance": 0.012 }, { "base": "ossuary_tome", "chance": 0.012 }, { "base": "bone_quiver", "chance": 0.012 }, { "base": "pilgrim_hood", "chance": 0.012 },
+      { "base": "ashen_mail", "chance": 0.012 }, { "base": "grave_gloves", "chance": 0.012 }, { "base": "pilgrim_leggings", "chance": 0.012 }, { "base": "wanderer_boots", "chance": 0.012 },
+      { "base": "soul_ring", "chance": 0.012 }, { "base": "silver_ring", "chance": 0.012 }, { "base": "crimson_charm", "chance": 0.012 }, { "base": "ember_relic", "chance": 0.012 },
+      { "base": "woodsman_axe", "chance": 0.012 }, { "base": "bone_wand", "chance": 0.018 }, { "base": "hunter_leather", "chance": 0.018 }, { "base": "hunter_crossbow", "chance": 0.018 },
+      { "base": "blackiron_helm", "chance": 0.018 }, { "base": "votive_lantern", "chance": 0.018 }, { "base": "bone_talisman", "chance": 0.018 }, { "base": "tower_shield", "chance": 0.018 },
+      { "base": "skinning_knife", "chance": 0.018 }, { "base": "cultist_robe", "chance": 0.018 }, { "base": "crimson_greatsword", "chance": 0.03 }, { "base": "crimson_orb", "chance": 0.03 },
+      { "base": "ritual_circlet", "chance": 0.03 }, { "base": "horn_recurve", "chance": 0.03 }, { "base": "holy_censer", "chance": 0.03 }, { "base": "crypt_plate", "chance": 0.03 },
+      { "base": "profane_halberd", "chance": 0.05 }, { "base": "profane_gauntlets", "chance": 0.05 }, { "base": "abyss_scepter", "chance": 0.012 }, { "base": "chaos_crystal", "chance": 0.012 }
+    ],
+    "1.8": [
+      { "base": "rusted_blade", "chance": 0.012 }, { "base": "watch_spear", "chance": 0.012 }, { "base": "gravestone_hammer", "chance": 0.012 }, { "base": "ash_staff", "chance": 0.012 },
+      { "base": "obsidian_rod", "chance": 0.012 }, { "base": "bone_bow", "chance": 0.012 }, { "base": "blackthorn_bow", "chance": 0.012 }, { "base": "silver_staff", "chance": 0.012 },
+      { "base": "cracked_buckler", "chance": 0.012 }, { "base": "ossuary_tome", "chance": 0.012 }, { "base": "bone_quiver", "chance": 0.012 }, { "base": "pilgrim_hood", "chance": 0.012 },
+      { "base": "ashen_mail", "chance": 0.012 }, { "base": "grave_gloves", "chance": 0.012 }, { "base": "pilgrim_leggings", "chance": 0.012 }, { "base": "wanderer_boots", "chance": 0.012 },
+      { "base": "soul_ring", "chance": 0.012 }, { "base": "silver_ring", "chance": 0.012 }, { "base": "crimson_charm", "chance": 0.012 }, { "base": "ember_relic", "chance": 0.012 },
+      { "base": "woodsman_axe", "chance": 0.012 }, { "base": "bone_wand", "chance": 0.012 }, { "base": "hunter_leather", "chance": 0.012 }, { "base": "hunter_crossbow", "chance": 0.018 },
+      { "base": "blackiron_helm", "chance": 0.018 }, { "base": "votive_lantern", "chance": 0.018 }, { "base": "bone_talisman", "chance": 0.018 }, { "base": "tower_shield", "chance": 0.018 },
+      { "base": "skinning_knife", "chance": 0.018 }, { "base": "cultist_robe", "chance": 0.018 }, { "base": "crimson_greatsword", "chance": 0.018 }, { "base": "crimson_orb", "chance": 0.018 },
+      { "base": "ritual_circlet", "chance": 0.018 }, { "base": "horn_recurve", "chance": 0.03 }, { "base": "holy_censer", "chance": 0.03 }, { "base": "crypt_plate", "chance": 0.03 },
+      { "base": "profane_halberd", "chance": 0.03 }, { "base": "profane_gauntlets", "chance": 0.03 }, { "base": "abyss_scepter", "chance": 0.05 }, { "base": "chaos_crystal", "chance": 0.012 }
+    ],
+    "1.9": [
+      { "base": "rusted_blade", "chance": 0.012 }, { "base": "watch_spear", "chance": 0.012 }, { "base": "gravestone_hammer", "chance": 0.012 }, { "base": "ash_staff", "chance": 0.012 },
+      { "base": "obsidian_rod", "chance": 0.012 }, { "base": "bone_bow", "chance": 0.012 }, { "base": "blackthorn_bow", "chance": 0.012 }, { "base": "silver_staff", "chance": 0.012 },
+      { "base": "cracked_buckler", "chance": 0.012 }, { "base": "ossuary_tome", "chance": 0.012 }, { "base": "bone_quiver", "chance": 0.012 }, { "base": "pilgrim_hood", "chance": 0.012 },
+      { "base": "ashen_mail", "chance": 0.012 }, { "base": "grave_gloves", "chance": 0.012 }, { "base": "pilgrim_leggings", "chance": 0.012 }, { "base": "wanderer_boots", "chance": 0.012 },
+      { "base": "soul_ring", "chance": 0.012 }, { "base": "silver_ring", "chance": 0.012 }, { "base": "crimson_charm", "chance": 0.012 }, { "base": "ember_relic", "chance": 0.012 },
+      { "base": "woodsman_axe", "chance": 0.012 }, { "base": "bone_wand", "chance": 0.012 }, { "base": "hunter_leather", "chance": 0.012 }, { "base": "hunter_crossbow", "chance": 0.012 },
+      { "base": "blackiron_helm", "chance": 0.012 }, { "base": "votive_lantern", "chance": 0.012 }, { "base": "bone_talisman", "chance": 0.012 }, { "base": "tower_shield", "chance": 0.018 },
+      { "base": "skinning_knife", "chance": 0.018 }, { "base": "cultist_robe", "chance": 0.018 }, { "base": "crimson_greatsword", "chance": 0.018 }, { "base": "crimson_orb", "chance": 0.018 },
+      { "base": "ritual_circlet", "chance": 0.018 }, { "base": "horn_recurve", "chance": 0.018 }, { "base": "holy_censer", "chance": 0.018 }, { "base": "crypt_plate", "chance": 0.018 },
+      { "base": "profane_halberd", "chance": 0.03 }, { "base": "profane_gauntlets", "chance": 0.03 }, { "base": "abyss_scepter", "chance": 0.03 }, { "base": "chaos_crystal", "chance": 0.05 }
     ]
   }
 }

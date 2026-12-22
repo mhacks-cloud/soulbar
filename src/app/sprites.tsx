@@ -20,6 +20,10 @@ let journeyImg: HTMLImageElement | null = null;
 export const getUiMeta = () => uiMeta;
 export const getAtlas = () => (meta && img ? { meta, img } : null);
 export const getJourney = () => (journeyMeta && journeyImg ? { meta: journeyMeta, img: journeyImg } : null);
+/** Atlas do bestiário da Fase 4 (monstros e chefes do 1.1 ao 1.9). */
+let bestiaryMeta: Meta | null = null;
+let bestiaryImg: HTMLImageElement | null = null;
+export const getBestiary = () => (bestiaryMeta && bestiaryImg ? { meta: bestiaryMeta, img: bestiaryImg } : null);
 
 const loadImage = (src: string) => new Promise<HTMLImageElement>((res, rej) => {
   const i = new Image();
@@ -39,6 +43,12 @@ export function loadAtlasMeta(): Promise<void> {
       uiMeta = await (await fetch('./assets/ui.json')).json();
       journeyMeta = await (await fetch('./assets/journey.json')).json();
       [img, journeyImg] = await Promise.all([loadImage('./assets/atlas.png'), loadImage('./assets/journey.png')]);
+      try {
+        bestiaryMeta = await (await fetch('./assets/bestiary.json')).json();
+        bestiaryImg = await loadImage('./assets/bestiary.png');
+      } catch {
+        bestiaryMeta = null; // sem o bestiário, as prévias mostram só os monstros da v0.0.1
+      }
     })();
   }
   return loading;

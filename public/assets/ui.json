@@ -3,7 +3,7 @@
   "image": "ui.png",
   "size": {
    "w": 256,
-   "h": 193
+   "h": 295
   }
  },
  "frames": {
@@ -487,441 +487,1017 @@
    "w": 16,
    "h": 16
   },
-  "sil_mainHand": {
+  "item_woodsman_axe_t1": {
    "x": 85,
    "y": 85,
    "w": 16,
    "h": 16
   },
-  "sil_offHand": {
+  "item_woodsman_axe_t2": {
    "x": 102,
    "y": 85,
    "w": 16,
    "h": 16
   },
-  "sil_head": {
+  "item_woodsman_axe_t3": {
    "x": 119,
    "y": 85,
    "w": 16,
    "h": 16
   },
-  "sil_chest": {
+  "item_woodsman_axe_l": {
    "x": 136,
    "y": 85,
    "w": 16,
    "h": 16
   },
-  "sil_hands": {
+  "item_bone_wand_t1": {
    "x": 153,
    "y": 85,
    "w": 16,
    "h": 16
   },
-  "sil_legs": {
+  "item_bone_wand_t2": {
    "x": 170,
    "y": 85,
    "w": 16,
    "h": 16
   },
-  "sil_feet": {
+  "item_bone_wand_t3": {
    "x": 187,
    "y": 85,
    "w": 16,
    "h": 16
   },
-  "sil_neck": {
+  "item_bone_wand_l": {
    "x": 204,
    "y": 85,
    "w": 16,
    "h": 16
   },
-  "sil_ring": {
+  "item_hunter_leather_t1": {
    "x": 221,
    "y": 85,
    "w": 16,
    "h": 16
   },
-  "sil_artifact": {
+  "item_hunter_leather_t2": {
    "x": 238,
    "y": 85,
    "w": 16,
    "h": 16
   },
-  "mat_cinza_profana": {
+  "item_hunter_leather_t3": {
    "x": 0,
    "y": 102,
    "w": 16,
    "h": 16
   },
-  "mat_osso_rachado": {
+  "item_hunter_leather_l": {
    "x": 17,
    "y": 102,
    "w": 16,
    "h": 16
   },
-  "mat_seiva_negra": {
+  "item_hunter_crossbow_t1": {
    "x": 34,
    "y": 102,
    "w": 16,
    "h": 16
   },
-  "skill_w_cleave": {
+  "item_hunter_crossbow_t2": {
    "x": 51,
    "y": 102,
+   "w": 16,
+   "h": 16
+  },
+  "item_hunter_crossbow_t3": {
+   "x": 68,
+   "y": 102,
+   "w": 16,
+   "h": 16
+  },
+  "item_hunter_crossbow_l": {
+   "x": 85,
+   "y": 102,
+   "w": 16,
+   "h": 16
+  },
+  "item_blackiron_helm_t1": {
+   "x": 102,
+   "y": 102,
+   "w": 16,
+   "h": 16
+  },
+  "item_blackiron_helm_t2": {
+   "x": 119,
+   "y": 102,
+   "w": 16,
+   "h": 16
+  },
+  "item_blackiron_helm_t3": {
+   "x": 136,
+   "y": 102,
+   "w": 16,
+   "h": 16
+  },
+  "item_blackiron_helm_l": {
+   "x": 153,
+   "y": 102,
+   "w": 16,
+   "h": 16
+  },
+  "item_votive_lantern_t1": {
+   "x": 170,
+   "y": 102,
+   "w": 16,
+   "h": 16
+  },
+  "item_votive_lantern_t2": {
+   "x": 187,
+   "y": 102,
+   "w": 16,
+   "h": 16
+  },
+  "item_votive_lantern_t3": {
+   "x": 204,
+   "y": 102,
+   "w": 16,
+   "h": 16
+  },
+  "item_votive_lantern_l": {
+   "x": 221,
+   "y": 102,
+   "w": 16,
+   "h": 16
+  },
+  "item_bone_talisman_t1": {
+   "x": 238,
+   "y": 102,
+   "w": 16,
+   "h": 16
+  },
+  "item_bone_talisman_t2": {
+   "x": 0,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_bone_talisman_t3": {
+   "x": 17,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_bone_talisman_l": {
+   "x": 34,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_tower_shield_t1": {
+   "x": 51,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_tower_shield_t2": {
+   "x": 68,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_tower_shield_t3": {
+   "x": 85,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_tower_shield_l": {
+   "x": 102,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_skinning_knife_t1": {
+   "x": 119,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_skinning_knife_t2": {
+   "x": 136,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_skinning_knife_t3": {
+   "x": 153,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_skinning_knife_l": {
+   "x": 170,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_cultist_robe_t1": {
+   "x": 187,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_cultist_robe_t2": {
+   "x": 204,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_cultist_robe_t3": {
+   "x": 221,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_cultist_robe_l": {
+   "x": 238,
+   "y": 119,
+   "w": 16,
+   "h": 16
+  },
+  "item_crimson_greatsword_t1": {
+   "x": 0,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_crimson_greatsword_t2": {
+   "x": 17,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_crimson_greatsword_t3": {
+   "x": 34,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_crimson_greatsword_l": {
+   "x": 51,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_crimson_orb_t1": {
+   "x": 68,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_crimson_orb_t2": {
+   "x": 85,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_crimson_orb_t3": {
+   "x": 102,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_crimson_orb_l": {
+   "x": 119,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_ritual_circlet_t1": {
+   "x": 136,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_ritual_circlet_t2": {
+   "x": 153,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_ritual_circlet_t3": {
+   "x": 170,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_ritual_circlet_l": {
+   "x": 187,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_horn_recurve_t1": {
+   "x": 204,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_horn_recurve_t2": {
+   "x": 221,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_horn_recurve_t3": {
+   "x": 238,
+   "y": 136,
+   "w": 16,
+   "h": 16
+  },
+  "item_horn_recurve_l": {
+   "x": 0,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_holy_censer_t1": {
+   "x": 17,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_holy_censer_t2": {
+   "x": 34,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_holy_censer_t3": {
+   "x": 51,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_holy_censer_l": {
+   "x": 68,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_crypt_plate_t1": {
+   "x": 85,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_crypt_plate_t2": {
+   "x": 102,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_crypt_plate_t3": {
+   "x": 119,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_crypt_plate_l": {
+   "x": 136,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_profane_halberd_t1": {
+   "x": 153,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_profane_halberd_t2": {
+   "x": 170,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_profane_halberd_t3": {
+   "x": 187,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_profane_halberd_l": {
+   "x": 204,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_profane_gauntlets_t1": {
+   "x": 221,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_profane_gauntlets_t2": {
+   "x": 238,
+   "y": 153,
+   "w": 16,
+   "h": 16
+  },
+  "item_profane_gauntlets_t3": {
+   "x": 0,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "item_profane_gauntlets_l": {
+   "x": 17,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "item_abyss_scepter_t1": {
+   "x": 34,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "item_abyss_scepter_t2": {
+   "x": 51,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "item_abyss_scepter_t3": {
+   "x": 68,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "item_abyss_scepter_l": {
+   "x": 85,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "item_chaos_crystal_t1": {
+   "x": 102,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "item_chaos_crystal_t2": {
+   "x": 119,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "item_chaos_crystal_t3": {
+   "x": 136,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "item_chaos_crystal_l": {
+   "x": 153,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "sil_mainHand": {
+   "x": 170,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "sil_offHand": {
+   "x": 187,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "sil_head": {
+   "x": 204,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "sil_chest": {
+   "x": 221,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "sil_hands": {
+   "x": 238,
+   "y": 170,
+   "w": 16,
+   "h": 16
+  },
+  "sil_legs": {
+   "x": 0,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "sil_feet": {
+   "x": 17,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "sil_neck": {
+   "x": 34,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "sil_ring": {
+   "x": 51,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "sil_artifact": {
+   "x": 68,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "mat_cinza_profana": {
+   "x": 85,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "mat_osso_rachado": {
+   "x": 102,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "mat_seiva_negra": {
+   "x": 119,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "mat_casca_retorcida": {
+   "x": 136,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "mat_pano_funebre": {
+   "x": 153,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "mat_pena_agourenta": {
+   "x": 170,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "mat_po_de_tumba": {
+   "x": 187,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "mat_trapo_pestilento": {
+   "x": 204,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "mat_palha_maldita": {
+   "x": 221,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "mat_cristal_carmesim": {
+   "x": 238,
+   "y": 187,
+   "w": 16,
+   "h": 16
+  },
+  "mat_sangue_coagulado": {
+   "x": 0,
+   "y": 204,
+   "w": 16,
+   "h": 16
+  },
+  "mat_cera_funeraria": {
+   "x": 17,
+   "y": 204,
+   "w": 16,
+   "h": 16
+  },
+  "mat_elo_partido": {
+   "x": 34,
+   "y": 204,
+   "w": 16,
+   "h": 16
+  },
+  "mat_aco_profano": {
+   "x": 51,
+   "y": 204,
+   "w": 16,
+   "h": 16
+  },
+  "mat_insignia_profana": {
+   "x": 68,
+   "y": 204,
+   "w": 16,
+   "h": 16
+  },
+  "mat_fragmento_abissal": {
+   "x": 85,
+   "y": 204,
+   "w": 16,
+   "h": 16
+  },
+  "mat_essencia_vazia": {
+   "x": 102,
+   "y": 204,
+   "w": 16,
+   "h": 16
+  },
+  "mat_brasa_do_trono": {
+   "x": 119,
+   "y": 204,
+   "w": 16,
+   "h": 16
+  },
+  "mat_estilhaco_coroa": {
+   "x": 136,
+   "y": 204,
+   "w": 16,
+   "h": 16
+  },
+  "skill_w_cleave": {
+   "x": 153,
+   "y": 204,
    "w": 18,
    "h": 18
   },
   "skill_w_guard": {
-   "x": 70,
-   "y": 102,
+   "x": 172,
+   "y": 204,
    "w": 18,
    "h": 18
   },
   "skill_w_warcry": {
-   "x": 89,
-   "y": 102,
+   "x": 191,
+   "y": 204,
    "w": 18,
    "h": 18
   },
   "skill_w_charge": {
-   "x": 108,
-   "y": 102,
+   "x": 210,
+   "y": 204,
    "w": 18,
    "h": 18
   },
   "skill_w_heavy": {
-   "x": 127,
-   "y": 102,
+   "x": 229,
+   "y": 204,
    "w": 18,
    "h": 18
   },
   "skill_w_reprisal": {
-   "x": 146,
-   "y": 102,
+   "x": 0,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_w_taunt": {
-   "x": 165,
-   "y": 102,
+   "x": 19,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_w_stance": {
-   "x": 184,
-   "y": 102,
+   "x": 38,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_w_spear": {
-   "x": 203,
-   "y": 102,
+   "x": 57,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_w_crush": {
-   "x": 222,
-   "y": 102,
+   "x": 76,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_m_fireball": {
-   "x": 0,
-   "y": 121,
+   "x": 95,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_m_frostnova": {
-   "x": 19,
-   "y": 121,
+   "x": 114,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_m_arcanebolt": {
-   "x": 38,
-   "y": 121,
+   "x": 133,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_m_meteor": {
-   "x": 57,
-   "y": 121,
+   "x": 152,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_m_ice": {
-   "x": 76,
-   "y": 121,
+   "x": 171,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_m_earth": {
-   "x": 95,
-   "y": 121,
+   "x": 190,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_m_stoneguard": {
-   "x": 114,
-   "y": 121,
+   "x": 209,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_m_wind": {
-   "x": 133,
-   "y": 121,
+   "x": 228,
+   "y": 223,
    "w": 18,
    "h": 18
   },
   "skill_m_storm": {
-   "x": 152,
-   "y": 121,
+   "x": 0,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_m_manashield": {
-   "x": 171,
-   "y": 121,
+   "x": 19,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_a_multishot": {
-   "x": 190,
-   "y": 121,
+   "x": 38,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_a_piercing": {
-   "x": 209,
-   "y": 121,
+   "x": 57,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_a_evade": {
-   "x": 228,
-   "y": 121,
+   "x": 76,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_a_rain": {
-   "x": 0,
-   "y": 140,
+   "x": 95,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_a_precision": {
-   "x": 19,
-   "y": 140,
+   "x": 114,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_a_trap": {
-   "x": 38,
-   "y": 140,
+   "x": 133,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_a_mark": {
-   "x": 57,
-   "y": 140,
+   "x": 152,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_a_firearrow": {
-   "x": 76,
-   "y": 140,
+   "x": 171,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_a_icearrow": {
-   "x": 95,
-   "y": 140,
+   "x": 190,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_h_heal": {
-   "x": 114,
-   "y": 140,
+   "x": 209,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_h_smite": {
-   "x": 133,
-   "y": 140,
+   "x": 228,
+   "y": 242,
    "w": 18,
    "h": 18
   },
   "skill_h_barrier": {
-   "x": 152,
-   "y": 140,
+   "x": 0,
+   "y": 261,
    "w": 18,
    "h": 18
   },
   "skill_h_judgment": {
-   "x": 171,
-   "y": 140,
+   "x": 19,
+   "y": 261,
    "w": 18,
    "h": 18
   },
   "skill_h_groupheal": {
-   "x": 190,
-   "y": 140,
+   "x": 38,
+   "y": 261,
    "w": 18,
    "h": 18
   },
   "skill_h_renew": {
-   "x": 209,
-   "y": 140,
+   "x": 57,
+   "y": 261,
    "w": 18,
    "h": 18
   },
   "skill_h_purify": {
-   "x": 228,
-   "y": 140,
+   "x": 76,
+   "y": 261,
    "w": 18,
    "h": 18
   },
   "skill_h_bless": {
-   "x": 0,
-   "y": 159,
+   "x": 95,
+   "y": 261,
    "w": 18,
    "h": 18
   },
   "skill_h_bolt": {
-   "x": 19,
-   "y": 159,
+   "x": 114,
+   "y": 261,
    "w": 18,
    "h": 18
   },
   "skill_h_aegis": {
-   "x": 38,
-   "y": 159,
+   "x": 133,
+   "y": 261,
    "w": 18,
    "h": 18
   },
   "cat_all": {
-   "x": 57,
-   "y": 159,
+   "x": 152,
+   "y": 261,
    "w": 13,
    "h": 13
   },
   "cat_weapon": {
-   "x": 71,
-   "y": 159,
+   "x": 166,
+   "y": 261,
    "w": 13,
    "h": 13
   },
   "cat_offhand": {
-   "x": 85,
-   "y": 159,
+   "x": 180,
+   "y": 261,
    "w": 13,
    "h": 13
   },
   "cat_armor": {
-   "x": 99,
-   "y": 159,
+   "x": 194,
+   "y": 261,
    "w": 13,
    "h": 13
   },
   "cat_accessory": {
-   "x": 113,
-   "y": 159,
+   "x": 208,
+   "y": 261,
    "w": 13,
    "h": 13
   },
   "cat_material": {
-   "x": 127,
-   "y": 159,
+   "x": 222,
+   "y": 261,
    "w": 13,
    "h": 13
   },
   "mark_lock": {
-   "x": 141,
-   "y": 159,
+   "x": 236,
+   "y": 261,
    "w": 9,
    "h": 9
   },
   "mark_equip": {
-   "x": 151,
-   "y": 159,
+   "x": 246,
+   "y": 261,
    "w": 9,
    "h": 8
   },
   "mark_boss": {
-   "x": 161,
-   "y": 159,
+   "x": 0,
+   "y": 280,
    "w": 9,
    "h": 9
   },
   "mark_elite": {
-   "x": 171,
-   "y": 159,
+   "x": 10,
+   "y": 280,
    "w": 9,
    "h": 7
   },
   "mark_check": {
-   "x": 181,
-   "y": 159,
+   "x": 20,
+   "y": 280,
    "w": 9,
    "h": 8
   },
   "mark_up": {
-   "x": 191,
-   "y": 159,
+   "x": 30,
+   "y": 280,
    "w": 9,
    "h": 7
   },
   "mark_down": {
-   "x": 201,
-   "y": 159,
+   "x": 40,
+   "y": 280,
    "w": 9,
    "h": 7
   },
   "mark_diamond": {
-   "x": 211,
-   "y": 159,
+   "x": 50,
+   "y": 280,
    "w": 7,
    "h": 7
   },
   "mark_gold": {
-   "x": 219,
-   "y": 159,
+   "x": 58,
+   "y": 280,
    "w": 7,
    "h": 7
   },
   "mark_grip": {
-   "x": 227,
-   "y": 159,
+   "x": 66,
+   "y": 280,
    "w": 5,
    "h": 7
   },
   "node_locked": {
-   "x": 233,
-   "y": 159,
+   "x": 72,
+   "y": 280,
    "w": 15,
    "h": 15
   },
   "node_open": {
-   "x": 0,
-   "y": 178,
+   "x": 88,
+   "y": 280,
    "w": 15,
    "h": 15
   },
   "node_cleared": {
-   "x": 16,
-   "y": 178,
+   "x": 104,
+   "y": 280,
    "w": 15,
    "h": 15
   },
   "node_current": {
-   "x": 32,
-   "y": 178,
+   "x": 120,
+   "y": 280,
    "w": 15,
    "h": 15
   },
   "node_portal": {
-   "x": 48,
-   "y": 178,
+   "x": 136,
+   "y": 280,
    "w": 15,
    "h": 15
   }
@@ -982,15 +1558,15 @@
   "tiers": {
    "t1": {
     "name": "Inicial",
-    "rule": "nível 1 a 9"
+    "rule": "nível 1 a 9 acima do mínimo da base"
    },
    "t2": {
     "name": "Intermediário",
-    "rule": "nível 10 a 19"
+    "rule": "nível 10 a 19 acima do mínimo da base"
    },
    "t3": {
     "name": "Avançado",
-    "rule": "nível 20 ou mais"
+    "rule": "nível 20 ou mais acima do mínimo da base"
    },
    "l": {
     "name": "Lendário",
@@ -1217,12 +1793,248 @@
      "t3": "item_ember_relic_t3",
      "l": "item_ember_relic_l"
     }
+   },
+   "woodsman_axe": {
+    "name": "Machado do Lenhador",
+    "slot": "mainHand",
+    "family": "Machado",
+    "frames": {
+     "t1": "item_woodsman_axe_t1",
+     "t2": "item_woodsman_axe_t2",
+     "t3": "item_woodsman_axe_t3",
+     "l": "item_woodsman_axe_l"
+    }
+   },
+   "bone_wand": {
+    "name": "Varinha de Osso",
+    "slot": "mainHand",
+    "family": "Varinha",
+    "frames": {
+     "t1": "item_bone_wand_t1",
+     "t2": "item_bone_wand_t2",
+     "t3": "item_bone_wand_t3",
+     "l": "item_bone_wand_l"
+    }
+   },
+   "hunter_leather": {
+    "name": "Gibão de Couro",
+    "slot": "chest",
+    "family": "Armadura leve",
+    "frames": {
+     "t1": "item_hunter_leather_t1",
+     "t2": "item_hunter_leather_t2",
+     "t3": "item_hunter_leather_t3",
+     "l": "item_hunter_leather_l"
+    }
+   },
+   "hunter_crossbow": {
+    "name": "Besta do Caçador",
+    "slot": "mainHand",
+    "family": "Besta",
+    "frames": {
+     "t1": "item_hunter_crossbow_t1",
+     "t2": "item_hunter_crossbow_t2",
+     "t3": "item_hunter_crossbow_t3",
+     "l": "item_hunter_crossbow_l"
+    }
+   },
+   "blackiron_helm": {
+    "name": "Elmo de Ferro Negro",
+    "slot": "head",
+    "family": "Elmo",
+    "frames": {
+     "t1": "item_blackiron_helm_t1",
+     "t2": "item_blackiron_helm_t2",
+     "t3": "item_blackiron_helm_t3",
+     "l": "item_blackiron_helm_l"
+    }
+   },
+   "votive_lantern": {
+    "name": "Lanterna Votiva",
+    "slot": "offHand",
+    "family": "Lanterna",
+    "frames": {
+     "t1": "item_votive_lantern_t1",
+     "t2": "item_votive_lantern_t2",
+     "t3": "item_votive_lantern_t3",
+     "l": "item_votive_lantern_l"
+    }
+   },
+   "bone_talisman": {
+    "name": "Talismã de Osso",
+    "slot": "neck",
+    "family": "Talismã",
+    "frames": {
+     "t1": "item_bone_talisman_t1",
+     "t2": "item_bone_talisman_t2",
+     "t3": "item_bone_talisman_t3",
+     "l": "item_bone_talisman_l"
+    }
+   },
+   "tower_shield": {
+    "name": "Escudo de Torre",
+    "slot": "offHand",
+    "family": "Escudo de torre",
+    "frames": {
+     "t1": "item_tower_shield_t1",
+     "t2": "item_tower_shield_t2",
+     "t3": "item_tower_shield_t3",
+     "l": "item_tower_shield_l"
+    }
+   },
+   "skinning_knife": {
+    "name": "Adaga de Esfola",
+    "slot": "offHand",
+    "family": "Adaga",
+    "frames": {
+     "t1": "item_skinning_knife_t1",
+     "t2": "item_skinning_knife_t2",
+     "t3": "item_skinning_knife_t3",
+     "l": "item_skinning_knife_l"
+    }
+   },
+   "cultist_robe": {
+    "name": "Veste do Culto",
+    "slot": "chest",
+    "family": "Veste mágica",
+    "frames": {
+     "t1": "item_cultist_robe_t1",
+     "t2": "item_cultist_robe_t2",
+     "t3": "item_cultist_robe_t3",
+     "l": "item_cultist_robe_l"
+    }
+   },
+   "crimson_greatsword": {
+    "name": "Espadão Carmesim",
+    "slot": "mainHand",
+    "family": "Espadão",
+    "frames": {
+     "t1": "item_crimson_greatsword_t1",
+     "t2": "item_crimson_greatsword_t2",
+     "t3": "item_crimson_greatsword_t3",
+     "l": "item_crimson_greatsword_l"
+    }
+   },
+   "crimson_orb": {
+    "name": "Orbe Carmesim",
+    "slot": "offHand",
+    "family": "Orbe",
+    "frames": {
+     "t1": "item_crimson_orb_t1",
+     "t2": "item_crimson_orb_t2",
+     "t3": "item_crimson_orb_t3",
+     "l": "item_crimson_orb_l"
+    }
+   },
+   "ritual_circlet": {
+    "name": "Diadema Ritual",
+    "slot": "head",
+    "family": "Diadema",
+    "frames": {
+     "t1": "item_ritual_circlet_t1",
+     "t2": "item_ritual_circlet_t2",
+     "t3": "item_ritual_circlet_t3",
+     "l": "item_ritual_circlet_l"
+    }
+   },
+   "horn_recurve": {
+    "name": "Arco Recurvo de Chifre",
+    "slot": "mainHand",
+    "family": "Arco recurvo",
+    "frames": {
+     "t1": "item_horn_recurve_t1",
+     "t2": "item_horn_recurve_t2",
+     "t3": "item_horn_recurve_t3",
+     "l": "item_horn_recurve_l"
+    }
+   },
+   "holy_censer": {
+    "name": "Incensário Sagrado",
+    "slot": "mainHand",
+    "family": "Incensário",
+    "frames": {
+     "t1": "item_holy_censer_t1",
+     "t2": "item_holy_censer_t2",
+     "t3": "item_holy_censer_t3",
+     "l": "item_holy_censer_l"
+    }
+   },
+   "crypt_plate": {
+    "name": "Couraça da Cripta",
+    "slot": "chest",
+    "family": "Armadura pesada",
+    "frames": {
+     "t1": "item_crypt_plate_t1",
+     "t2": "item_crypt_plate_t2",
+     "t3": "item_crypt_plate_t3",
+     "l": "item_crypt_plate_l"
+    }
+   },
+   "profane_halberd": {
+    "name": "Alabarda Profana",
+    "slot": "mainHand",
+    "family": "Alabarda",
+    "frames": {
+     "t1": "item_profane_halberd_t1",
+     "t2": "item_profane_halberd_t2",
+     "t3": "item_profane_halberd_t3",
+     "l": "item_profane_halberd_l"
+    }
+   },
+   "profane_gauntlets": {
+    "name": "Manoplas Profanas",
+    "slot": "hands",
+    "family": "Manoplas",
+    "frames": {
+     "t1": "item_profane_gauntlets_t1",
+     "t2": "item_profane_gauntlets_t2",
+     "t3": "item_profane_gauntlets_t3",
+     "l": "item_profane_gauntlets_l"
+    }
+   },
+   "abyss_scepter": {
+    "name": "Cetro Abissal",
+    "slot": "mainHand",
+    "family": "Cetro",
+    "frames": {
+     "t1": "item_abyss_scepter_t1",
+     "t2": "item_abyss_scepter_t2",
+     "t3": "item_abyss_scepter_t3",
+     "l": "item_abyss_scepter_l"
+    }
+   },
+   "chaos_crystal": {
+    "name": "Cristal do Caos",
+    "slot": "artifact",
+    "family": "Cristal",
+    "frames": {
+     "t1": "item_chaos_crystal_t1",
+     "t2": "item_chaos_crystal_t2",
+     "t3": "item_chaos_crystal_t3",
+     "l": "item_chaos_crystal_l"
+    }
    }
   },
   "materials": {
    "cinza_profana": "mat_cinza_profana",
    "osso_rachado": "mat_osso_rachado",
-   "seiva_negra": "mat_seiva_negra"
+   "seiva_negra": "mat_seiva_negra",
+   "casca_retorcida": "mat_casca_retorcida",
+   "pano_funebre": "mat_pano_funebre",
+   "pena_agourenta": "mat_pena_agourenta",
+   "po_de_tumba": "mat_po_de_tumba",
+   "trapo_pestilento": "mat_trapo_pestilento",
+   "palha_maldita": "mat_palha_maldita",
+   "cristal_carmesim": "mat_cristal_carmesim",
+   "sangue_coagulado": "mat_sangue_coagulado",
+   "cera_funeraria": "mat_cera_funeraria",
+   "elo_partido": "mat_elo_partido",
+   "aco_profano": "mat_aco_profano",
+   "insignia_profana": "mat_insignia_profana",
+   "fragmento_abissal": "mat_fragmento_abissal",
+   "essencia_vazia": "mat_essencia_vazia",
+   "brasa_do_trono": "mat_brasa_do_trono",
+   "estilhaco_coroa": "mat_estilhaco_coroa"
   }
  }
 }

@@ -37,7 +37,10 @@ export const slotName = (slot: SlotId) => SLOTS.find((s) => s.id === slot)?.name
 export const baseOf = (item: ItemInstance) => bases.get(item.base);
 export const requiredLevel = (item: ItemInstance) => Math.max(item.level, baseOf(item)?.minLevel ?? 1);
 /** Ícone de uma base num nível e raridade (biblioteca de itens: quatro estágios por base). */
-export const baseIcon = (base: string, level = 1, rarity = 'common') => (bases.has(base) ? itemFrame(base, itemTierFor(level, rarity)) : 'cat_all');
+export const baseIcon = (base: string, level = 1, rarity = 'common') => {
+  const def = bases.get(base);
+  return def ? itemFrame(base, itemTierFor(level, rarity, def.minLevel ?? 1)) : 'cat_all';
+};
 /** Ícone do item no atlas da interface, pelo estágio visual (nível e raridade). */
 export const itemIcon = (item: Pick<ItemInstance, 'base' | 'level' | 'rarity'>) => baseIcon(item.base, item.level, item.rarity);
 /** Base pelo nome (entradas antigas do relatório de loot não guardavam a base). */

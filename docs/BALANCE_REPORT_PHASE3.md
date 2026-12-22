@@ -12,6 +12,8 @@ npm run balance -- --ablate mage_elem    # contribuição de talentos, árvore e
 
 A saída fica em [docs/balance/phase3-table.md](balance/phase3-table.md) e [docs/balance/phase3-results.json](balance/phase3-results.json) (cada execução, com o dano por habilidade).
 
+> Desde a v0.0.4 os estágios 1.4 e 1.9 têm monstros próprios, então a tabela atual mede o conteúdo da Fase 4. A comparação e a simulação por estágio estão em [BALANCE_REPORT_PHASE4.md](BALANCE_REPORT_PHASE4.md).
+
 ## Método
 
 - Cada arquétipo é um personagem montado do zero até o nível alvo, com **o mesmo** equipamento comum do nível em todos os espaços, maestria de arma `nível ÷ 2`, proficiência de classe e maestria das habilidades `nível ÷ 3` (iguais para todos). Muda só a arma do estilo, os atributos, os talentos, a árvore da classe e os aprimoramentos.

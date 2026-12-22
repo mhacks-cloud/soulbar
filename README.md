@@ -1,4 +1,4 @@
-# SOULBAR — v0.0.3 (Fase 3)
+# SOULBAR — v0.0.4 (Fase 4)
 
 RPG idle para desktop que vive numa faixa transparente de pixel art sobre a área de trabalho do Windows, acima da barra de tarefas. O personagem descansa num santuário japonês, caça no Mundo do Caos e evolui enquanto você usa o computador normalmente.
 
@@ -14,9 +14,10 @@ RPG idle para desktop que vive numa faixa transparente de pixel art sobre a áre
 - **Seleção de classe** (permanente) com prévia das animações.
 - **Menus que expandem para cima**: Personagem (atributos, especialização e Núcleo de Alma), Inventário, Talentos, Habilidades (aprimoramentos, árvore da classe, maestrias e combate automático), Builds, Party (prévia), Mundos e Configurações.
 - **Fase 3 — progressão**: árvore geral de **240 talentos** em PixiJS (zoom, arraste, busca, filtros, modo expandido), **árvores de classe** com 6 especializações reconhecidas pelo investimento (builds híbridas), **3 caminhos de aprimoramento** para cada uma das 39 habilidades, **maestrias** de arma e de habilidade com efeito e o **Núcleo de Alma** permanente.
-- **Combate lateral em tempo real** no estágio 1.0 "Entrada do Caos": ondas, chefe, números de dano, avanço automático ou modo coleta, e recuo automático após mortes seguidas.
+- **Combate lateral em tempo real** no Mundo do Caos completo, do 1.0 "Entrada do Caos" ao 1.9 "Trono do Caos": ondas, chefe, números de dano, avanço automático ou modo coleta, e recuo automático após mortes seguidas, com retomada do avanço ao subir de nível.
+- **Fase 4 — Mundo do Caos**: 40 monstros (30 espécies comuns e 10 chefes), cada espécie com habilidade própria e duas elites, chefes que invocam lacaios, 20 famílias novas de equipamento para as quatro classes e 19 materiais. Veja [docs/BESTIARY.md](docs/BESTIARY.md).
 - **Combate vivo**: o herói caminha entre as ondas com parallax discreto em camadas (o chão fica fixo e as brechas continuam transparentes), os inimigos entram pela borda, o chefe é anunciado por uma faixa de aviso e há efeitos de golpe, impacto, área, cura e alma, sem trocar os sprites originais.
-- **Combate configurável** com 39 habilidades de classe, barra manual, reserva de mana, seleção de alvos e regras para monstros comuns e chefes. Elites e o chefe usam os sprites existentes.
+- **Combate configurável** com 39 habilidades de classe, barra manual, reserva de mana, seleção de alvos e regras para monstros comuns e chefes. Elites usam o sprite da própria espécie.
 - **Equipamentos e builds**: itens de sete raridades, afixos, comparações de atributos, favoritos protegidos e presets para alternar equipamento e regras de combate.
 - **Save local em SQLite** com checksum, 10 versões por slot e uma cópia independente do original na migração dos saves v0.0.1.
 - **Editor de cenas** (`?editor`) mostrando o limite 570×190.
@@ -188,6 +189,9 @@ docs/           arquitetura, relatório de testes, capturas
 - [docs/TEST_REPORT.md](docs/TEST_REPORT.md): o que foi validado e o que está pendente
 - [docs/TEST_REPORT_PHASE2.md](docs/TEST_REPORT_PHASE2.md): evidências da v0.0.2
 - [docs/TEST_REPORT_PHASE3.md](docs/TEST_REPORT_PHASE3.md): evidências da v0.0.3
+- [docs/TEST_REPORT_PHASE4.md](docs/TEST_REPORT_PHASE4.md): evidências da v0.0.4 (Mundo do Caos 1.0–1.9)
+- [docs/BALANCE_REPORT_PHASE4.md](docs/BALANCE_REPORT_PHASE4.md): simulação por estágio
+- [docs/BESTIARY.md](docs/BESTIARY.md): monstros, chefes, habilidades e materiais
 - [docs/COMBAT.md](docs/COMBAT.md): fórmulas de combate, incluindo as da Fase 3
 - [docs/TALENTS.md](docs/TALENTS.md) · [docs/SPECIALIZATIONS.md](docs/SPECIALIZATIONS.md) · [docs/SKILL_UPGRADES.md](docs/SKILL_UPGRADES.md) · [docs/MASTERY_AND_SOUL.md](docs/MASTERY_AND_SOUL.md): referência gerada dos dados
 - [docs/BALANCE_REPORT_PHASE3.md](docs/BALANCE_REPORT_PHASE3.md): balanceamento medido

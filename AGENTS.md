@@ -2,7 +2,7 @@
 
 SOULBAR é um RPG idle de desktop para Windows: uma faixa transparente de pixel art, em 3:1, que fica sobre a área de trabalho. Stack: TypeScript, PixiJS 8, React 19, Vite, Tauri 2 (Rust), SQLite e Vitest. Não usar Godot, Unity nem Unreal.
 
-Versão estável atual: **v0.0.2 (Fase 2, aprovada)**. Em revisão: **v0.0.3 (Fase 3)** na branch `claude/fase-3`.
+Versão estável atual: **v0.0.2 (Fase 2, aprovada)**. Em revisão: **v0.0.3 (Fase 3)** na branch `claude/fase-3` e **v0.0.4 (Fase 4, Mundo do Caos 1.0–1.9)** na branch `claude/fase-4`.
 
 ## Antes de mexer
 
@@ -35,6 +35,8 @@ Rode a partir da raiz, no PowerShell:
 | Regenerar ícones da Fase 3 | `npm run icons` |
 | Regenerar o cenário da jornada e os efeitos | `npm run journey` |
 | Regenerar ícones, molduras e o mapa das interfaces | `npm run ui` |
+| Regenerar os monstros e chefes do Mundo do Caos 1.1–1.9 | `npm run bestiary` |
+| Simular cada estágio do Mundo do Caos | `npx tsx tools/balance/simulate.ts --mundo --quick` |
 | Simular balanceamento | `npm run balance` |
 | Executável e instalador | `.\scripts\build.ps1` |
 
@@ -55,6 +57,7 @@ Rode a partir da raiz, no PowerShell:
 | `tools/icons/` | Gerador do atlas de ícones da Fase 3 (`icons-p3.png`), separado do atlas de sprites | `tools/sprites` (paleta e raster, sem alterá-los) |
 | `tools/ui/` | Gerador do atlas das interfaces (`ui.png`/`ui.json`: biblioteca de itens em `item-art.ts` com quatro estágios por base, galeria e catálogo em `gallery.ts`, silhuetas de slots, materiais, habilidades, categorias, marcas e nós do mapa) e das imagens `ui-map.png`, `ui-frame.png`, `ui-tip.png`, `ui-btn*.png` e `ui-stone.png` | `tools/sprites` (paleta e raster, sem alterá-los) |
 | `tools/journey/` | Gerador do atlas da jornada (`journey.png`: camadas de parallax, objetos, terreno, efeitos e fonte dos avisos), separado do atlas de sprites | `tools/sprites` (paleta e raster, sem alterá-los; só lê `atlas.png`) |
+| `tools/bestiary/` | Gerador do atlas do bestiário (`bestiary.png`/`bestiary.json`: monstros, chefes e projéteis da Fase 4), da galeria `docs/bestiary/galeria-bestiario.png` e de `docs/BESTIARY.md`, separado do atlas protegido | `tools/sprites` (paleta e raster, sem alterá-los); `tools/ui/gallery.ts` (fonte da galeria) |
 | `tools/content/` | Geradores dos JSON de talentos, árvores de classe, aprimoramentos, maestrias, Alma e da documentação deles | `game` (tipos e descrição) |
 | `tools/balance/` | Simulação de balanceamento dos 8 arquétipos | `game` |
 | `tests/` | Vitest | — |
@@ -66,6 +69,7 @@ Rode a partir da raiz, no PowerShell:
 - **Progressão (Fase 3):** `talents.json`, `class-trees.json`, `skill-upgrades.json`, `masteries.json` e `soul.json` são **gerados** por `tools/content/` (`npm run talents`), junto com `docs/TALENTS.md`, `docs/SPECIALIZATIONS.md`, `docs/SKILL_UPGRADES.md` e `docs/MASTERY_AND_SOUL.md`. Edite o gerador, não o JSON. Todo bônus novo precisa de teto em `bonuses.ts` e de uso no código (`tests/phase3.test.ts` confere). Mudou números? Rode `npm run balance` e atualize `docs/BALANCE_REPORT_PHASE3.md`.
 - **Painéis (interfaces):** `src/app/panels/PanelHost.tsx` gerencia os painéis (vários abertos, arrastáveis, ordem de sobreposição, sempre dentro da janela de 570×440). Cada painel novo entra em `src/app/ui/panelDefs.ts` e no mapa de conteúdo do `PanelHost`. Fechar desmonta o conteúdo. A lógica pura de posição fica em `src/app/ui/panels.ts`; dicas e arrastar-e-soltar em `src/app/ui/overlay.tsx`. Não use animações CSS infinitas: o Chrome as recalcula a cada quadro (`tests/interfaces.test.ts` confere). `ui.png` e as imagens `ui-*.png` são **geradas** (`npm run ui`).
 - **Ícones de itens:** toda base nova em `items.json` precisa dos quatro estágios em `tools/ui/item-art.ts` (`t1`, `t2`, `t3`, `l`), cada um com silhueta própria, 14×14 no máximo. `npm run ui` regenera o atlas, `docs/ITEM_CATALOG.md` e `docs/items/galeria-itens.png`, e `tests/item-library.test.ts` confere cobertura, dimensões, transparência e IDs. Na interface, use sempre `itemIcon(item)` ou `baseIcon(base, nível, raridade)`, nunca o nome do quadro montado à mão.
+- **Monstros (Fase 4):** espécies e chefes novos entram em `monsters.json` e ganham desenho em `tools/bestiary/` (`species.ts` ou `bosses.ts`), nunca no atlas protegido. O renderizador absorve `bestiary.png` no atlas principal (`Atlas.absorb`), então o prefixo `mon_<sprite>_<animação>` vale para os dois. Toda espécie comum nova tem habilidade própria e duas elites; `tests/world1.test.ts` confere isso, as animações, a cadeia 1.0–1.9 e que o 1.0 e os quatro monstros originais não mudaram. Invocações usam o efeito `summon`: os lacaios não dão recompensa nem contam abates, e o teto por invocador é `CombatSim.maxSummons`.
 - **Árvore de talentos:** é uma `Application` PixiJS própria, criada ao abrir o menu e destruída ao fechar, que só redesenha quando algo muda. Não a transforme em centenas de componentes React.
 - **Sprites:** `public/assets/atlas.png` e `atlas.json` são **gerados**. Edite `tools/sprites/` e rode `npm run assets`; nunca edite o atlas à mão. Faça o commit do gerador e do atlas juntos.
 - **Jornada (combate vivo):** a simulação só conhece `Hunt.distance`; a renderização (`src/render/journey.ts`) desenha o parallax a partir dela. A plataforma original nunca se move; o padrão do terreno é um `TilingSprite` recortado dentro dela. Camadas por estágio em `src/game/data/journey.json`, ondas em `stages.json`. Nada de fundo opaco.

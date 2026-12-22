@@ -64,6 +64,9 @@ export interface Combatant {
   isElite: boolean;
   /** Variante resistente de uma onda (mais vida e defesa). */
   isTough?: boolean;
+  /** Lacaio invocado por outro monstro: sem XP, ouro ou loot. */
+  isSummon?: boolean;
+  summonedBy?: number;
   eliteName?: string;
   deadT: number;
   removed: boolean;
@@ -180,6 +183,10 @@ export class CombatSim {
    */
   march = false;
   marchSight = 110;
+  /** Cria os lacaios de uma habilidade de invocação (a caçada define; sem ele, a invocação não faz nada). */
+  summoner: ((u: Combatant, monster: string, count: number) => void) | null = null;
+  /** Limite de lacaios vivos por invocador. */
+  maxSummons = 3;
 
   constructor(opts: CombatOptions = {}) {
     this.rng = new Rng(opts.seed ?? 1234);
@@ -439,6 +446,16 @@ export class CombatSim {
     return true;
   }
 
+  /** Quantos lacaios o invocador ainda pode ter em campo (o teto vale para todos os seus lacaios). */
+  private summonRoom(u: Combatant) {
+    if (!this.summoner) return 0;
+    return Math.max(0, this.maxSummons - this.units.filter((m) => m.isSummon && m.summonedBy === u.id && present(m)).length);
+  }
+
+  private canSummon(u: Combatant) {
+    return this.summonRoom(u) > 0;
+  }
+
   private think(u: Combatant, dt: number) {
     if (!this.canAct(u)) return;
     const nearby = this.pickTarget(u, Infinity, undefined, true);
@@ -457,8 +474,11 @@ export class CombatSim {
     } else if (nearby) {
       for (const sk of u.skills) {
         if (!this.skillReady(u, sk) || (sk.kind === 'defend' && u.hp > u.stats.maxHp * 0.72)) continue;
+        if (sk.effects?.some((effect) => effect.kind === 'summon') && !this.canSummon(u)) continue;
         const targets = this.skillTargets(u, sk);
         if (!targets.length) continue;
+        // inimigos só curam quem perdeu vida de verdade
+        if (sk.kind === 'heal' && !targets.some((t) => t.hp < t.stats.maxHp * 0.8)) continue;
         this.beginSkill(u, sk, targets);
         return;
       }
@@ -738,6 +758,9 @@ export class CombatSim {
         return;
       case 'retreat':
         target.x = bounded(target.x - target.facing * effect.value, this.minX, this.maxX);
+        return;
+      case 'summon':
+        if (target === u) this.summoner?.(u, effect.monster, Math.min(effect.count, this.summonRoom(u)));
         return;
       case 'dash':
       case 'trap':

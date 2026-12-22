@@ -27,7 +27,8 @@
 //   n N l         verde (folhas)
 //   t T           pedra
 import { P } from '../sprites/palette';
-import { Canvas, type RGBA } from '../sprites/raster';
+import { Canvas, hex, type RGBA } from '../sprites/raster';
+import { P4_FAMILY, P4_ITEM_ART, P4_MATERIAL_ART } from './item-art-p4';
 import type { ItemTier } from '../../src/app/ui/itemTier';
 
 export { ITEM_TIERS, TIER_INFO, itemTierFor, itemFrame, type ItemTier } from '../../src/app/ui/itemTier';
@@ -49,6 +50,8 @@ export const ITEM_PAL: Record<string, RGBA | null> = {
   j: P.ghost0, J: P.ghost1, Q: P.ghost2,
   n: P.grass1, N: P.grass3, l: P.grass0,
   t: P.stone1, T: P.stone3,
+  // violeta do Portal do Abismo (Fase 4), o mesmo do bestiário
+  1: hex('#b48ee0'), 2: hex('#7a52a8'), 3: hex('#45296b'),
 };
 
 /** Família visual de cada base (para a galeria e o catálogo). */
@@ -1322,6 +1325,11 @@ export const MATERIAL_ART: Record<string, string[]> = {
     '...DDDD...',
   ],
 };
+
+// bases e materiais do Mundo do Caos 1.1–1.9 (Fase 4), desenhados por código em item-art-p4.ts
+Object.assign(ITEM_FAMILY, P4_FAMILY);
+Object.assign(ITEM_ART, P4_ITEM_ART);
+Object.assign(MATERIAL_ART, P4_MATERIAL_ART);
 
 /** Desenha um template centralizado numa tela 16x16, com contorno escuro (igual aos demais ícones). */
 export function renderIcon(rows: string[], size = 16): Canvas {

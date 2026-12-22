@@ -61,7 +61,7 @@ const FONT: Record<string, string> = {
 
 const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
 
-function text(c: Canvas, s: string, x: number, y: number, col: RGBA, k = 2) {
+export function text(c: Canvas, s: string, x: number, y: number, col: RGBA, k = 2) {
   let cx = x;
   for (const ch of plain(s)) {
     const g = FONT[ch];
