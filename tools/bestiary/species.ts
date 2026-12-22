@@ -671,6 +671,124 @@ function chaosSpawn(p: Pose) {
 
 // ------------------------------------------------------------ catálogo
 
+// ------------------------------------------------------------ espécies extras (uma por região que só tinha duas)
+
+/** 1.2 Caminho dos Perdidos: salteador de capuz com faca curva. */
+function roadBandit(p: Pose) {
+  const c = new Canvas(64, 64);
+  const hip = { x: 27 + p.lean * 0.3, y: G - 14 + p.bob };
+  const sh = { x: hip.x + 2 + p.lean, y: hip.y - 13 };
+  limb(c, hip.x - 2, hip.y, 14 - p.step * 7, 8, -4 - p.step * 4, 7, P.soil1, 3, P.ink3);
+  limb(c, hip.x + 2, hip.y, -12 + p.step * 7, 8, 5 + p.step * 4, 7, P.soil0, 3, P.ink2);
+  // gibão de couro e cinto
+  c.poly([[sh.x - 6, sh.y], [sh.x + 5, sh.y], [hip.x + 5, hip.y + 2], [hip.x - 5, hip.y + 2]], P.soil1);
+  c.poly([[sh.x - 3, sh.y + 2], [sh.x + 3, sh.y + 2], [hip.x + 2, hip.y - 1], [hip.x - 3, hip.y - 1]], P.soil0);
+  c.line(hip.x - 5, hip.y, hip.x + 5, hip.y, P.ink2, 2); c.set(hip.x + 1, hip.y, P.gold1);
+  // braço de trás com a segunda faca
+  const back = limb(c, sh.x - 3, sh.y + 1, 25 + p.step * 10, 6, 45, 5, P.soil1, 2);
+  blade(c, back.x, back.y, 120, 6, { w: 1, edge: P.silver2, core: P.silver3, guard: P.ink3 });
+  // capuz esfarrapado e lenço no rosto
+  const hx = sh.x + 2, hy = sh.y - 5;
+  c.poly([[hx - 6, hy + 5], [hx - 5, hy - 4], [hx, hy - 7], [hx + 5, hy - 4], [hx + 5, hy + 3], [hx - 2, hy + 6]], P.ink3);
+  c.ellipse(hx + 2, hy, 3, 3.5, P.skin2);
+  c.rect(hx, hy + 1, 5, 3, P.crimson1);
+  eye(c, hx + 2, hy - 1, p.hurt, P.white1); eye(c, hx + 4, hy - 1, p.hurt, P.white1);
+  c.poly([[hx - 6, hy + 5], [hx - 10, hy + 9], [hx - 4, hy + 7]], P.ink3);
+  // braço da frente: corte em arco
+  const a = 150 - (p.atk + 1) * 60;
+  const h = limb(c, sh.x + 4, sh.y + 1, a, 6, a - 20, 5, P.soil0, 2);
+  crescent(c, h.x, h.y, a + 40, 7, P.silver2, P.silver4);
+  if (p.atk > 0.4) swoosh(c, h.x, h.y, 12, 40, 160);
+  return finish(c);
+}
+
+/** 1.5 Ruínas Carmesins: morcego que bebe sangue em voo. */
+function bloodBat(p: Pose) {
+  const c = new Canvas(64, 64);
+  const dive = p.atk > 0 ? 5 : p.atk < 0 ? -3 : 0;
+  const cx = 28 + dive, cy = 30 + Math.round(sin(p.t) * 3) + p.bob + (p.atk > 0 ? 3 : 0);
+  const flap = sin(p.t * 2);
+  const wing = (dir: number, col: typeof P.ink) => {
+    const tipY = cy - 6 - flap * 9;
+    c.poly([[cx, cy - 1], [cx - 6 * dir, tipY + 2], [cx - 15 * dir, tipY], [cx - 13 * dir, cy + 1 - flap * 2], [cx - 9 * dir, cy - 1], [cx - 6 * dir, cy + 3]], col);
+    c.line(cx, cy - 1, cx - 15 * dir, tipY, P.crimson0);
+    c.line(cx - 6 * dir, tipY + 2, cx - 7 * dir, cy + 1, P.crimson0);
+  };
+  wing(-1, P.ink2);
+  c.ellipse(cx, cy + 1, 4, 5, P.crimson0);
+  c.ellipse(cx + 1, cy + 2, 2, 3, P.crimson1);
+  // cabeça com orelhas
+  c.disc(cx + 1, cy - 4, 3, P.crimson0);
+  c.poly([[cx - 1, cy - 6], [cx - 2, cy - 11], [cx + 1, cy - 7]], P.crimson0);
+  c.poly([[cx + 2, cy - 7], [cx + 4, cy - 11], [cx + 4, cy - 5]], P.crimson1);
+  eye(c, cx + 1, cy - 5, p.hurt, P.crimson4); eye(c, cx + 3, cy - 5, p.hurt, P.crimson4);
+  c.set(cx + 2, cy - 2, P.white0); if (p.atk > 0) c.set(cx + 3, cy - 2, P.white0);
+  // patas
+  c.line(cx - 1, cy + 5, cx - 2, cy + 8, P.ink3); c.line(cx + 2, cy + 5, cx + 3, cy + 8, P.ink3);
+  wing(1, P.ink3);
+  if (p.atk > 0.4) { c.set(cx + 7, cy, P.crimson3); c.set(cx + 8, cy + 2, P.crimson2); c.set(cx + 6, cy + 3, P.crimson3); }
+  return finish(c);
+}
+
+/** 1.7 Fortaleza Profana: besteiro de armadura escura. */
+function profaneCrossbowman(p: Pose) {
+  const c = new Canvas(64, 64);
+  const hip = { x: 26 + p.lean * 0.3, y: G - 15 + p.bob };
+  const sh = { x: hip.x + 1 + p.lean, y: hip.y - 14 };
+  limb(c, hip.x - 2, hip.y, 12 - p.step * 6, 8, -4, 7, P.ink2, 4, P.ink3);
+  limb(c, hip.x + 2, hip.y, -12 + p.step * 6, 8, 4, 7, P.ink3, 4, P.silver4);
+  // aljava de virotes nas costas
+  c.rect(sh.x - 8, sh.y, 3, 9, P.deadwood0); c.set(sh.x - 8, sh.y - 1, P.silver2); c.set(sh.x - 6, sh.y - 2, P.silver2);
+  // tabardo e couraça
+  c.poly([[sh.x - 6, sh.y], [sh.x + 6, sh.y], [hip.x + 5, hip.y + 2], [hip.x - 5, hip.y + 2]], P.ink3);
+  c.poly([[sh.x - 3, sh.y + 2], [sh.x + 4, sh.y + 2], [hip.x + 3, hip.y + 5], [hip.x - 2, hip.y + 5]], P.crimson0);
+  c.line(sh.x, sh.y + 3, hip.x, hip.y + 4, P.crimson2);
+  c.line(hip.x - 6, hip.y, hip.x + 6, hip.y, P.ink2, 2);
+  // elmo de abas largas
+  const hx = sh.x + 2, hy = sh.y - 5;
+  c.ellipse(hx, hy, 4, 4, P.ink3);
+  c.line(hx - 6, hy - 1, hx + 6, hy - 1, P.silver4, 2);
+  c.rect(hx - 1, hy + 1, 5, 1, P.ink); c.set(hx + 2, hy + 1, p.hurt ? P.white0 : P.crimson4);
+  // besta apoiada no ombro, apontada à frente
+  const kick = p.atk > 0 ? -2 : 0;
+  const bx = sh.x + 5 + kick, by = sh.y + 4;
+  limb(c, sh.x - 2, sh.y + 1, 80, 5, 95, 4, P.ink3, 3);
+  limb(c, sh.x + 3, sh.y + 2, 70, 4, 95, 4, P.ink3, 3);
+  c.line(bx - 3, by, bx + 10, by, P.deadwood0, 2);
+  c.line(bx + 7, by - 5, bx + 8, by + 5, P.silver3);
+  const pull = p.atk < 0 ? -p.atk * 3 : 0;
+  c.line(bx + 7, by - 5, bx + 3 - pull, by, P.ghost1); c.line(bx + 3 - pull, by, bx + 8, by + 5, P.ghost1);
+  if (p.atk <= 0) { c.line(bx + 3 - pull, by - 1, bx + 12, by - 1, P.silver2); c.set(bx + 13, by - 1, P.silver0); }
+  return finish(c);
+}
+
+/** 1.8 Portal do Abismo: espectro de névoa violeta com garras longas. */
+function voidWraith(p: Pose) {
+  const c = new Canvas(64, 64);
+  const cx = 28 + (p.atk > 0 ? 3 : 0), cy = 28 + Math.round(sin(p.t) * 2) + p.bob;
+  for (let i = 0; i < 10; i++) {
+    const x = cx - 1 - i * 1.4 + sin(p.t + i / 10) * 2, y = cy + 9 + i * 2;
+    c.disc(x, y, 6 * (1 - i / 10) + 0.5, i < 3 ? X.violet2 : X.violet3);
+  }
+  // manto
+  c.poly([[cx - 7, cy - 4], [cx + 6, cy - 5], [cx + 7, cy + 10], [cx + 1, cy + 13], [cx - 8, cy + 10]], X.violet2);
+  c.poly([[cx - 4, cy - 2], [cx + 3, cy - 3], [cx + 3, cy + 8], [cx - 4, cy + 8]], X.violet3);
+  // capuz vazio com dois pontos de luz
+  c.poly([[cx - 6, cy - 3], [cx - 4, cy - 12], [cx + 2, cy - 15], [cx + 7, cy - 10], [cx + 6, cy - 3]], X.violet1);
+  c.ellipse(cx + 2, cy - 8, 3, 3.5, P.ink);
+  eye(c, cx + 1, cy - 9, p.hurt, X.violet0); eye(c, cx + 4, cy - 9, p.hurt, X.violet0);
+  c.line(cx - 4, cy - 12, cx + 2, cy - 15, X.violet0);
+  // braços de garras
+  const reach = p.atk > 0 ? 8 : p.atk < 0 ? -2 : 3;
+  const a = p.atk < 0 ? 150 : 100;
+  const h = limb(c, cx + 4, cy - 2, a, 6, a - 15, 4 + reach * 0.5, X.violet1, 2);
+  for (let k = -1; k <= 1; k++) c.line(h.x, h.y, h.x + 4, h.y + k * 2 - 1, X.violet0);
+  const h2 = limb(c, cx - 4, cy - 1, 40, 5, 70, 4, X.violet2, 2);
+  c.line(h2.x, h2.y, h2.x + 3, h2.y + 2, X.violet1);
+  if (p.atk > 0.4) { sparkle(c, h.x + 6, h.y - 2, 3, p.t, X.violet0); swoosh(c, h.x, h.y, 11, 50, 140, [200, 170, 240, 200]); }
+  return finish(c);
+}
+
 export function buildSpecies(): SheetOut[] {
   return [
     sheet('thornling', 64, thornling, { step: 2, seed: 11 }),
@@ -696,5 +814,9 @@ export function buildSpecies(): SheetOut[] {
     sheet('chaos_demon', 64, chaosDemon, { step: 2, seed: 97, spark: X.fire0 }),
     sheet('herald', 64, herald, { floats: true, idleFps: 7, seed: 101 }),
     sheet('chaos_spawn', 64, chaosSpawn, { step: 1, walkFps: 9, seed: 103 }),
+    sheet('road_bandit', 64, roadBandit, { step: 2, walkFps: 9, seed: 107 }),
+    sheet('blood_bat', 64, bloodBat, { floats: true, idleFps: 10, seed: 109 }),
+    sheet('profane_crossbowman', 64, profaneCrossbowman, { step: 2, seed: 113 }),
+    sheet('void_wraith', 64, voidWraith, { floats: true, idleFps: 6, seed: 127, spark: X.violet0 }),
   ];
 }

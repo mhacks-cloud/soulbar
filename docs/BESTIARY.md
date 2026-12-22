@@ -2,8 +2,8 @@
 
 Gerado por `npm run bestiary` a partir de `monsters.json`, `stages.json` e `materials.json`. Não edite à mão.
 
-- **36 espécies** (26 comuns e 10 chefes), 4 da v0.0.1 e 32 da Fase 4.
-- **Sprites:** os da v0.0.1 ficam no atlas protegido (`atlas.png`); os 32 novos ficam em `public/assets/bestiary.png`, gerado por `tools/bestiary/`.
+- **40 espécies** (30 comuns e 10 chefes), 4 da v0.0.1 e 36 da Fase 4.
+- **Sprites:** os da v0.0.1 ficam no atlas protegido (`atlas.png`); os 36 novos ficam em `public/assets/bestiary.png`, gerado por `tools/bestiary/`.
 - **Elites:** toda espécie comum tem duas variantes de elite (uma por onda a cada quatro, ou quando a onda força), com mais vida, mais ataque, atributos próprios e, em geral, uma habilidade extra.
 - **Resistentes:** as ondas também usam a variante resistente (mais vida e defesa, mais lenta).
 - **Lacaios invocados** não dão XP, ouro, maestria nem loot, e cada invocador mantém no máximo três vivos.
@@ -16,13 +16,13 @@ Folha de conferência com todas as poses: [bestiary/galeria-bestiario.png](besti
 |---|---|---|---|---|
 | 1.0 Entrada do Caos | 1 | Carniçal Faminto, Lobo Corrompido, Espectro Carmesim | Cavaleiro Profano | Cinza Profana, Osso Rachado |
 | 1.1 Floresta Corrompida | 4 | Lobo Corrompido, Rebento Espinhoso, Aranha Pútrida | Colosso de Raízes | Seiva Negra, Casca Retorcida |
-| 1.2 Caminho dos Perdidos | 7 | Peregrino Perdido, Corvo Carniceiro, Carniçal Faminto | Guardião da Lanterna | Pano Fúnebre, Pena Agourenta |
+| 1.2 Caminho dos Perdidos | 7 | Peregrino Perdido, Corvo Carniceiro, Salteador Desalmado, Carniçal Faminto | Guardião da Lanterna | Pano Fúnebre, Pena Agourenta |
 | 1.3 Cemitério das Almas | 10 | Esqueleto Desenterrado, Arqueiro Ossudo, Carpideira, Espectro Carmesim | Necromante Sepulcral | Osso Rachado, Pó de Tumba |
 | 1.4 Vilarejo Abandonado | 13 | Rato da Peste, Aldeão Pestilento, Espantalho Possuído, Lobo Corrompido | Açougueiro do Vilarejo | Trapo Pestilento, Palha Maldita |
-| 1.5 Ruínas Carmesins | 16 | Golem Carmesim, Diabrete Sanguíneo, Espectro Carmesim, Lobo Corrompido | Rainha Escarlate | Cristal Carmesim, Sangue Coagulado |
+| 1.5 Ruínas Carmesins | 16 | Golem Carmesim, Diabrete Sanguíneo, Morcego Sanguíneo, Lobo Corrompido, Espectro Carmesim | Rainha Escarlate | Cristal Carmesim, Sangue Coagulado |
 | 1.6 Cripta dos Condenados | 19 | Condenado Enfaixado, Rastejante da Cripta, Gárgula da Cripta, Carniçal Faminto | Carcereiro dos Condenados | Cera Funerária, Elo Partido |
-| 1.7 Fortaleza Profana | 22 | Soldado Profano, Sacerdote do Culto, Cão Infernal | Senhor da Guerra Profano | Aço Profano, Insígnia Profana |
-| 1.8 Portal do Abismo | 25 | Rastejador Abissal, Olho do Abismo, Espectro Carmesim, Lobo Corrompido | Guardião do Portal | Fragmento Abissal, Essência Vazia |
+| 1.7 Fortaleza Profana | 22 | Soldado Profano, Besteiro Profano, Sacerdote do Culto, Cão Infernal | Senhor da Guerra Profano | Aço Profano, Insígnia Profana |
+| 1.8 Portal do Abismo | 25 | Rastejador Abissal, Olho do Abismo, Espectro do Vazio, Lobo Corrompido, Espectro Carmesim | Guardião do Portal | Fragmento Abissal, Essência Vazia |
 | 1.9 Trono do Caos | 28 | Demônio do Caos, Cria do Caos, Arauto do Caos, Soldado Profano, Cão Infernal, Olho do Abismo, Sacerdote do Culto | Soberano do Caos | Brasa do Trono, Estilhaço da Coroa |
 
 ## 1.0 Entrada do Caos
@@ -109,6 +109,16 @@ _Segue os perdidos pela estrada esperando que caiam._
 - Elite **Agourento**: **Olho Agourento** (10 s): Marca o alvo: ele recebe mais dano.
 - Elite **Voraz**
 
+### Salteador Desalmado `road_bandit`
+
+_Rouba quem se perde na estrada; já não lembra por que precisa de ouro._
+
+- humanoid; ataque corpo a corpo, alcance 18
+- Vida 44, ataque 10, defesa 3, resistência 2 (valores base, multiplicados pela dificuldade do estágio)
+- **Corte Traiçoeiro** (8 s): Corte curvo que causa sangramento.
+- Elite **Chefe de Bando**
+- Elite **Ágil**
+
 - **Carniçal Faminto** (`ghoul`): reaparece de 1.0 Entrada do Caos.
 ### Chefe: Guardião da Lanterna `lantern_warden`
 
@@ -136,7 +146,7 @@ _Ossos que se juntam de novo enquanto houver ódio para sustentá-los._
 _Ainda mira com o arco do túmulo; as flechas abrem feridas que não fecham._
 
 - morto-vivo; ataque projétil, alcance 112
-- Vida 38, ataque 12, defesa 3, resistência 1 (valores base, multiplicados pela dificuldade do estágio)
+- Vida 38, ataque 11, defesa 3, resistência 1 (valores base, multiplicados pela dificuldade do estágio)
 - **Flecha Perfurante** (10 s): Flecha que marca o alvo.
 - Elite **Atirador**
 - Elite **Gélido**: **Flecha Gélida** (9 s): Deixa o alvo lento.
@@ -212,7 +222,7 @@ _Antes cortava carne para o vilarejo; agora corta o vilarejo._
 _Pedra das ruínas atravessada por veios de cristal vermelho._
 
 - constructo; ataque corpo a corpo, alcance 22
-- Vida 92, ataque 10, defesa 10, resistência 4 (valores base, multiplicados pela dificuldade do estágio)
+- Vida 92, ataque 9, defesa 10, resistência 4 (valores base, multiplicados pela dificuldade do estágio)
 - **Pele Cristalina** (12 s): Endurece e devolve parte do dano.
 - Elite **Pulsante**: **Estilhaços** (10 s): Explosão de cristais.
 - Elite **Maciço**
@@ -222,13 +232,23 @@ _Pedra das ruínas atravessada por veios de cristal vermelho._
 _Diabrete que ferve o próprio sangue e o cospe nos invasores._
 
 - demônio, voa; ataque magia (fire), alcance 86
-- Vida 36, ataque 12, defesa 1, resistência 5 (valores base, multiplicados pela dificuldade do estágio)
+- Vida 36, ataque 10, defesa 1, resistência 5 (valores base, multiplicados pela dificuldade do estágio)
 - **Sangue Fervente** (8 s): Projétil que queima.
 - Elite **Ígneo**
 - Elite **Ladino**: **Piscar** (12 s): Esquiva por alguns segundos.
 
-- **Espectro Carmesim** (`wisp`): reaparece de 1.0 Entrada do Caos.
+### Morcego Sanguíneo `blood_bat`
+
+_Nasce nos cristais carmesins e voa em bandos atrás de sangue quente._
+
+- fera, voa; ataque corpo a corpo, alcance 18
+- Vida 34, ataque 10, defesa 1, resistência 4 (valores base, multiplicados pela dificuldade do estágio)
+- **Mordida Vampírica** (8 s): Mordida que abre uma ferida sangrenta.
+- Elite **Ancião**
+- Elite **Sedento**
+
 - **Lobo Corrompido** (`wolf`): reaparece de 1.0 Entrada do Caos.
+- **Espectro Carmesim** (`wisp`): reaparece de 1.0 Entrada do Caos.
 ### Chefe: Rainha Escarlate `blood_queen`
 
 _Senhora das ruínas carmesins; bebe da cor que dá nome ao lugar._
@@ -288,10 +308,20 @@ _Guarda as celas da cripta com correntes que nunca enferrujam._
 _Guarnição eterna da fortaleza; lança, escudo e nenhuma lembrança de quem foi._
 
 - morto-vivo; ataque corpo a corpo, alcance 30
-- Vida 70, ataque 12, defesa 9, resistência 4 (valores base, multiplicados pela dificuldade do estágio)
+- Vida 70, ataque 11, defesa 9, resistência 4 (valores base, multiplicados pela dificuldade do estágio)
 - **Muralha de Escudos** (11 s): Ergue o escudo quando ferido.
 - Elite **Veterano**
 - Elite **Porta-Estandarte**: **Estandarte Profano** (16 s): Aumenta o ataque dos aliados próximos.
+
+### Besteiro Profano `profane_crossbowman`
+
+_Guarda as muralhas da fortaleza; os virotes são forjados com aço profano._
+
+- humanoid; ataque projétil, alcance 115
+- Vida 48, ataque 11, defesa 6, resistência 4 (valores base, multiplicados pela dificuldade do estágio)
+- **Virote Pesado** (10 s): Virote que deixa o alvo lento.
+- Elite **Atirador**
+- Elite **Blindado**
 
 ### Sacerdote do Culto `cultist`
 
@@ -308,7 +338,7 @@ _Reza ao Trono do Caos e fecha as feridas dos defensores da fortaleza._
 _Criado nos canis da fortaleza com brasas no lugar dos olhos._
 
 - demônio, fera; ataque corpo a corpo (fire), alcance 22
-- Vida 52, ataque 13, defesa 4, resistência 6 (valores base, multiplicados pela dificuldade do estágio)
+- Vida 52, ataque 12, defesa 4, resistência 6 (valores base, multiplicados pela dificuldade do estágio)
 - **Sopro Ígneo** (9 s): Labareda em cone que queima.
 - Elite **Brasa Viva**
 - Elite **Alfa**
@@ -330,7 +360,7 @@ _Comandante da Fortaleza Profana; o grito dele ainda dá ordens aos mortos._
 _Massa de tentáculos que atravessa a fenda e arrasta tudo para baixo._
 
 - aberração; ataque corpo a corpo, alcance 24
-- Vida 56, ataque 12, defesa 5, resistência 6 (valores base, multiplicados pela dificuldade do estágio)
+- Vida 56, ataque 11, defesa 5, resistência 6 (valores base, multiplicados pela dificuldade do estágio)
 - **Tentáculos** (9 s): Agarra os heróis próximos e os deixa lentos.
 - Elite **Faminto**
 - Elite **Blindado**
@@ -340,13 +370,23 @@ _Massa de tentáculos que atravessa a fenda e arrasta tudo para baixo._
 _Um olho sem dono que flutua perto do portal e nunca pisca._
 
 - aberração, voa; ataque magia (arcane), alcance 100
-- Vida 40, ataque 13, defesa 2, resistência 8 (valores base, multiplicados pela dificuldade do estágio)
+- Vida 40, ataque 11, defesa 2, resistência 8 (valores base, multiplicados pela dificuldade do estágio)
 - **Olhar Fixo** (9 s): Raio do vazio que marca o alvo.
 - Elite **Injetado**
 - Elite **Vítreo**: **Lente do Vazio** (14 s): Escudo que absorve dano por alguns segundos.
 
-- **Espectro Carmesim** (`wisp`): reaparece de 1.0 Entrada do Caos.
+### Espectro do Vazio `void_wraith`
+
+_O que sobra de quem atravessou o portal sem voltar._
+
+- morto-vivo, voa; ataque corpo a corpo (arcane), alcance 22
+- Vida 44, ataque 11, defesa 2, resistência 9 (valores base, multiplicados pela dificuldade do estágio)
+- **Toque do Vazio** (9 s): Garras que gelam a alma e deixam o alvo lento.
+- Elite **Faminto**
+- Elite **Etéreo**
+
 - **Lobo Corrompido** (`wolf`): reaparece de 1.0 Entrada do Caos.
+- **Espectro Carmesim** (`wisp`): reaparece de 1.0 Entrada do Caos.
 ### Chefe: Guardião do Portal `gatekeeper`
 
 _Aquilo que mantém o Portal do Abismo aberto. Ou fechado, dependendo de quem pergunta._
@@ -364,7 +404,7 @@ _Aquilo que mantém o Portal do Abismo aberto. Ou fechado, dependendo de quem pe
 _Guarda pessoal do Soberano, com chifres de obsidiana e punhos em brasa._
 
 - demônio; ataque corpo a corpo, alcance 26
-- Vida 86, ataque 14, defesa 8, resistência 6 (valores base, multiplicados pela dificuldade do estágio)
+- Vida 86, ataque 13, defesa 8, resistência 6 (valores base, multiplicados pela dificuldade do estágio)
 - **Golpe Devastador** (10 s): Golpe em área que atordoa por um instante.
 - Elite **Obsidiano**
 - Elite **Enfurecido**
@@ -384,7 +424,7 @@ _Pedaço instável do Caos que se divide e cresce sozinho._
 _Anuncia a chegada do Soberano; o hino dele inflama os demônios._
 
 - demônio, voa; ataque magia (arcane), alcance 96
-- Vida 50, ataque 13, defesa 2, resistência 10 (valores base, multiplicados pela dificuldade do estágio)
+- Vida 50, ataque 12, defesa 2, resistência 10 (valores base, multiplicados pela dificuldade do estágio)
 - **Hino do Caos** (14 s): Aumenta o ataque dos aliados próximos.
 - Elite **Coroado**: **Asas Sombrias** (14 s): Escudo que absorve dano por alguns segundos.
 - Elite **Estridente**

@@ -179,7 +179,7 @@ function investAll(session: GameSession, a: Archetype, parts: Parts) {
 
 interface Result {
   archetype: string; name: string; level: number; stage: string; invest: boolean; seed: number;
-  dps: number; bossDps: number; taken: number; healing: number; manaStarved: number; deaths: number;
+  dps: number; bossDps: number; taken: number; healing: number; manaStarved: number; deaths: number; bossDeaths: number;
   bossKills: number; bossSeconds: number | null; xpPerHour: number; goldPerHour: number; killsPerHour: number;
   bySource: Record<string, number>;
   maxShieldFrac: number; minCooldown: number; minMpCost: number; crit: number; cdr: number; dodge: number; block: number;
@@ -203,7 +203,7 @@ function run(a: Archetype, level: number, stage: string, invest: boolean, seed: 
   const lastHp = new Map<number, number>();
   let bossDealt = 0, bossTime = 0;
   let dealt = 0, taken = 0, healing = 0, combat = 0, starved = 0, maxShield = 0;
-  let bossStart: number | null = null;
+  let bossStart: number | null = null, bossDeaths = 0;
   const bossTimes: number[] = [];
   let t = 0;
   let current = 'basic';
@@ -227,7 +227,7 @@ function run(a: Archetype, level: number, stage: string, invest: boolean, seed: 
   hunt.events.on((e) => {
     if (e.type === 'bossSpawned') bossStart = t;
     if (e.type === 'kill' && e.boss && bossStart !== null) { bossTimes.push(t - bossStart); bossStart = null; }
-    if (e.type === 'heroDied') bossStart = null;
+    if (e.type === 'heroDied') { if (bossStart !== null) bossDeaths++; bossStart = null; }
   });
   const steps = MINUTES * 60 * 20;
   let minCd = Infinity, minMp = Infinity;
@@ -254,7 +254,7 @@ function run(a: Archetype, level: number, stage: string, invest: boolean, seed: 
   return {
     archetype: a.id, name: a.name, level, stage, invest, seed,
     dps: dealt / Math.max(1, combat), bossDps: bossDealt / Math.max(1, bossTime), taken: taken / Math.max(1, combat), healing: healing / Math.max(1, combat),
-    manaStarved: starved / Math.max(1, combat), deaths: st.stats.deaths - deaths0,
+    manaStarved: starved / Math.max(1, combat), deaths: st.stats.deaths - deaths0, bossDeaths,
     bossKills: bossTimes.length, bossSeconds: bossTimes.length ? bossTimes.reduce((x, y) => x + y, 0) / bossTimes.length : null,
     xpPerHour: (totalXp(st) - xp0) / hours, goldPerHour: (st.character.gold - gold0) / hours, killsPerHour: (st.stats.kills - kills0) / hours,
     bySource: Object.fromEntries(Object.entries(bySource).map(([k, v]) => [k, Math.round(v / Math.max(1, combat))])),
@@ -288,6 +288,34 @@ if (process.argv.includes('--detail')) {
       }
     }
   }
+  process.exit(0);
+}
+
+if (process.argv.includes('--mundo')) {
+  // Mundo do Caos (Fase 4): cada estágio no nível recomendado e com +3 níveis,
+  // base de cada classe e os oito arquétipos investidos
+  const seeds = [11, 22];
+  const chaos = ['1.0', '1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '1.7', '1.8', '1.9'];
+  const rows: string[] = ['| Estágio | Nível | Build | Quedas/h | no chefe | Chefes/h | Tempo do chefe (s) | Abates/h | XP/h |', '|---|---|---|---|---|---|---|---|---|'];
+  for (const sid of chaos) {
+    STAGES[sid].available = true;
+    for (const plus of [0, 3]) {
+      const level = STAGES[sid].level + plus;
+      const builds: [Archetype, boolean, string][] = [];
+      const seen = new Set<string>();
+      for (const a of ARCHETYPES) { if (!seen.has(a.classId)) { seen.add(a.classId); builds.push([a, false, `${CLASSES[a.classId].name} (base)`]); } }
+      for (const a of ARCHETYPES) builds.push([a, true, a.name]);
+      for (const [a, invest, label] of builds) {
+        const rs = seeds.map((seed) => run(a, level, sid, invest, seed));
+        const avg = (f: (r: Result) => number) => rs.reduce((x, r) => x + f(r), 0) / rs.length;
+        const boss = rs.filter((r) => r.bossSeconds !== null);
+        const line = `| ${sid} | ${level} | ${label} | ${(avg((r) => r.deaths) * 60 / MINUTES).toFixed(1)} | ${(avg((r) => r.bossDeaths) * 60 / MINUTES).toFixed(1)} | ${(avg((r) => r.bossKills) * 60 / MINUTES).toFixed(1)} | ${boss.length ? (boss.reduce((x, r) => x + r.bossSeconds!, 0) / boss.length).toFixed(1) : '-'} | ${avg((r) => r.killsPerHour).toFixed(0)} | ${avg((r) => r.xpPerHour).toFixed(0)} |`;
+        rows.push(line);
+        console.log(line);
+      }
+    }
+  }
+  if (process.argv.includes('--escrever')) writeFileSync('docs/balance/world1-table.md', `# Mundo do Caos 1.0–1.9: simulação por estágio\n\nGerado por \`npx tsx tools/balance/simulate.ts --mundo --escrever\` (${MINUTES} min por rodada, sementes ${seeds.join(' e ')}). Personagens com equipamento comum do nível, como no restante do relatório.\n\n${rows.join('\n')}\n`);
   process.exit(0);
 }
 

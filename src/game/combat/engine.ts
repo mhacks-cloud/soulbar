@@ -446,9 +446,14 @@ export class CombatSim {
     return true;
   }
 
+  /** Quantos lacaios o invocador ainda pode ter em campo (o teto vale para todos os seus lacaios). */
+  private summonRoom(u: Combatant) {
+    if (!this.summoner) return 0;
+    return Math.max(0, this.maxSummons - this.units.filter((m) => m.isSummon && m.summonedBy === u.id && present(m)).length);
+  }
+
   private canSummon(u: Combatant) {
-    if (!this.summoner) return false;
-    return this.units.filter((m) => m.isSummon && m.summonedBy === u.id && present(m)).length < this.maxSummons;
+    return this.summonRoom(u) > 0;
   }
 
   private think(u: Combatant, dt: number) {
@@ -755,7 +760,7 @@ export class CombatSim {
         target.x = bounded(target.x - target.facing * effect.value, this.minX, this.maxX);
         return;
       case 'summon':
-        if (target === u) this.summoner?.(u, effect.monster, effect.count);
+        if (target === u) this.summoner?.(u, effect.monster, Math.min(effect.count, this.summonRoom(u)));
         return;
       case 'dash':
       case 'trap':

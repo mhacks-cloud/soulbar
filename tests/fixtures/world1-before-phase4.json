@@ -1,0 +1,608 @@
+{
+ "note": "Conteúdo aprovado antes da Fase 4 (commit 45a5f8e): o estágio 1.0, os quatro monstros originais e a tabela de drops do 1.0 não podem mudar.",
+ "stage": {
+  "id": "1.0",
+  "world": "chaos",
+  "name": "Entrada do Caos",
+  "scene": "chaos_1_0",
+  "available": true,
+  "level": 1,
+  "difficulty": 1,
+  "waves": [
+   {
+    "monsters": [
+     [
+      "ghoul",
+      2
+     ]
+    ],
+    "stagger": 0.9
+   },
+   {
+    "monsters": [
+     [
+      "ghoul",
+      1
+     ],
+     [
+      "wolf",
+      1
+     ]
+    ],
+    "stagger": 0.7
+   },
+   {
+    "monsters": [
+     [
+      "wolf",
+      2
+     ],
+     [
+      "wisp",
+      1
+     ]
+    ],
+    "stagger": 0.6
+   },
+   {
+    "monsters": [
+     [
+      "ghoul",
+      1,
+      "tough"
+     ],
+     [
+      "ghoul",
+      1
+     ]
+    ],
+    "stagger": 1,
+    "elite": false
+   },
+   {
+    "monsters": [
+     [
+      "wolf",
+      3
+     ]
+    ],
+    "stagger": 0.45,
+    "elite": false
+   },
+   {
+    "monsters": [
+     [
+      "wisp",
+      1
+     ],
+     [
+      "ghoul",
+      1
+     ]
+    ],
+    "elite": true,
+    "stagger": 0.8
+   }
+  ],
+  "killsToBoss": 12,
+  "travel": {
+   "speed": 42,
+   "lead": 1.2,
+   "pause": 1.4,
+   "bossWarning": 2.4
+  },
+  "boss": "knight",
+  "materials": [
+   "cinza_profana",
+   "osso_rachado"
+  ],
+  "next": "1.1"
+ },
+ "monsters": {
+  "ghoul": {
+   "id": "ghoul",
+   "name": "Carniçal Faminto",
+   "sprite": "ghoul",
+   "tags": [
+    "undead"
+   ],
+   "stats": {
+    "maxHp": 60,
+    "atk": 9,
+    "def": 4,
+    "res": 2,
+    "crit": 0.03,
+    "dodge": 0.02,
+    "moveSpeed": 30
+   },
+   "attack": {
+    "range": 20,
+    "cooldown": 1.5,
+    "power": 1,
+    "windup": 0.35,
+    "kind": "melee"
+   },
+   "xp": 14,
+   "gold": 4,
+   "width": 18,
+   "elites": [
+    {
+     "name": "Regenerador",
+     "stats": [
+      {
+       "stat": "hpRegen",
+       "op": "add",
+       "value": 2.1
+      },
+      {
+       "stat": "resHoly",
+       "op": "add",
+       "value": 0.16
+      }
+     ]
+    },
+    {
+     "name": "Encouraçado",
+     "stats": [
+      {
+       "stat": "def",
+       "op": "add",
+       "value": 14
+      },
+      {
+       "stat": "block",
+       "op": "add",
+       "value": 0.1
+      }
+     ],
+     "skills": [
+      {
+       "id": "elite_guard",
+       "name": "Carapaça",
+       "description": "Proteção temporária.",
+       "kind": "defend",
+       "target": "self",
+       "range": 0,
+       "cooldown": 11,
+       "power": 0.45,
+       "mpCost": 0,
+       "scaling": "atk",
+       "anim": "attack",
+       "effects": [
+        {
+         "kind": "guard",
+         "duration": 3,
+         "value": 0.45
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "wolf": {
+   "id": "wolf",
+   "name": "Lobo Corrompido",
+   "sprite": "wolf",
+   "tags": [
+    "beast"
+   ],
+   "stats": {
+    "maxHp": 48,
+    "atk": 11,
+    "def": 3,
+    "res": 2,
+    "crit": 0.08,
+    "dodge": 0.08,
+    "moveSpeed": 50
+   },
+   "attack": {
+    "range": 22,
+    "cooldown": 1.2,
+    "power": 0.9,
+    "windup": 0.25,
+    "kind": "melee"
+   },
+   "xp": 15,
+   "gold": 5,
+   "width": 28,
+   "elites": [
+    {
+     "name": "Veloz",
+     "stats": [
+      {
+       "stat": "moveSpeed",
+       "op": "mul",
+       "value": 0.28
+      },
+      {
+       "stat": "haste",
+       "op": "add",
+       "value": 0.22
+      }
+     ]
+    },
+    {
+     "name": "Rasgador",
+     "stats": [
+      {
+       "stat": "resFrost",
+       "op": "add",
+       "value": 0.25
+      }
+     ],
+     "skills": [
+      {
+       "id": "elite_rend",
+       "name": "Garras do Rasgador",
+       "description": "Aplica sangramento.",
+       "kind": "damage",
+       "target": "enemy",
+       "range": 24,
+       "cooldown": 8,
+       "power": 1.05,
+       "mpCost": 0,
+       "scaling": "atk",
+       "anim": "attack",
+       "effects": [
+        {
+         "kind": "bleed",
+         "duration": 3,
+         "value": 0.15
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "wisp": {
+   "id": "wisp",
+   "name": "Espectro Carmesim",
+   "sprite": "wisp",
+   "tags": [
+    "undead",
+    "spirit"
+   ],
+   "flying": 12,
+   "stats": {
+    "maxHp": 40,
+    "atk": 12,
+    "def": 1,
+    "res": 8,
+    "crit": 0.05,
+    "dodge": 0.12,
+    "moveSpeed": 36
+   },
+   "attack": {
+    "range": 90,
+    "cooldown": 1.9,
+    "power": 1,
+    "windup": 0.4,
+    "projectile": "fx_fireball",
+    "kind": "magic",
+    "element": "arcane"
+   },
+   "xp": 18,
+   "gold": 6,
+   "width": 18,
+   "elites": [
+    {
+     "name": "Ígneo",
+     "stats": [
+      {
+       "stat": "resFire",
+       "op": "add",
+       "value": 0.42
+      },
+      {
+       "stat": "moveSpeed",
+       "op": "mul",
+       "value": 0.1
+      }
+     ],
+     "skills": [
+      {
+       "id": "elite_flare",
+       "name": "Labareda Espectral",
+       "description": "Projétil que queima.",
+       "kind": "damage",
+       "target": "enemy",
+       "range": 102,
+       "cooldown": 9,
+       "power": 1.15,
+       "mpCost": 0,
+       "scaling": "matk",
+       "anim": "attack",
+       "projectile": "fx_fireball",
+       "element": "fire",
+       "effects": [
+        {
+         "kind": "burn",
+         "duration": 3,
+         "value": 0.17
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Velado",
+     "stats": [
+      {
+       "stat": "resArcane",
+       "op": "add",
+       "value": 0.36
+      },
+      {
+       "stat": "maxMp",
+       "op": "add",
+       "value": 1
+      }
+     ],
+     "skills": [
+      {
+       "id": "elite_veil",
+       "name": "Véu Espectral",
+       "description": "Absorve dano por alguns segundos.",
+       "kind": "defend",
+       "target": "self",
+       "range": 0,
+       "cooldown": 11,
+       "power": 1,
+       "mpCost": 0,
+       "scaling": "matk",
+       "anim": "attack",
+       "effects": [
+        {
+         "kind": "shield",
+         "duration": 4,
+         "value": 2.4
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "knight": {
+   "id": "knight",
+   "name": "Cavaleiro Profano",
+   "sprite": "knight",
+   "tags": [
+    "undead",
+    "boss"
+   ],
+   "stats": {
+    "maxHp": 380,
+    "atk": 14,
+    "def": 8,
+    "res": 6,
+    "crit": 0.08,
+    "dodge": 0.02,
+    "moveSpeed": 26,
+    "resFire": 0.15,
+    "resFrost": 0.12,
+    "resArcane": 0.18
+   },
+   "attack": {
+    "range": 34,
+    "cooldown": 2.2,
+    "power": 1.4,
+    "windup": 0.5,
+    "aoe": 30,
+    "kind": "melee"
+   },
+   "xp": 160,
+   "gold": 60,
+   "width": 34,
+   "skills": [
+    {
+     "id": "knight_ruin",
+     "name": "Talho Profano",
+     "description": "Prepara um golpe pesado em área que reduz a velocidade.",
+     "kind": "damage",
+     "target": "enemies",
+     "range": 40,
+     "cooldown": 9,
+     "power": 2,
+     "mpCost": 0,
+     "scaling": "atk",
+     "anim": "attack",
+     "aoe": 38,
+     "windup": 0.95,
+     "heavy": true,
+     "effects": [
+      {
+       "kind": "slow",
+       "duration": 2,
+       "value": 0.25
+      }
+     ]
+    },
+    {
+     "id": "knight_seal",
+     "name": "Selo Profano",
+     "description": "Invoca proteção temporária quando ferido.",
+     "kind": "defend",
+     "target": "self",
+     "range": 0,
+     "cooldown": 18,
+     "power": 1.25,
+     "mpCost": 0,
+     "scaling": "matk",
+     "anim": "attack",
+     "windup": 0.45,
+     "effects": [
+      {
+       "kind": "shield",
+       "duration": 4,
+       "value": 2.1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "stages": {
+  "1.0": {
+   "name": "Entrada do Caos",
+   "level": 1,
+   "difficulty": 1,
+   "scene": "chaos_1_0",
+   "next": "1.1"
+  },
+  "1.1": {
+   "name": "Floresta Corrompida",
+   "level": 4,
+   "difficulty": 1.35,
+   "scene": "chaos_1_0",
+   "next": "1.2"
+  },
+  "1.2": {
+   "name": "Caminho dos Perdidos",
+   "level": 7,
+   "difficulty": 1.7,
+   "scene": "chaos_1_0",
+   "next": "1.3"
+  },
+  "1.3": {
+   "name": "Cemitério das Almas",
+   "level": 10,
+   "difficulty": 2.1,
+   "scene": "chaos_1_0",
+   "next": "1.4"
+  },
+  "1.4": {
+   "name": "Vilarejo Abandonado",
+   "level": 13,
+   "difficulty": 2.6,
+   "scene": "chaos_1_0",
+   "next": "1.5"
+  },
+  "1.5": {
+   "name": "Ruínas Carmesins",
+   "level": 16,
+   "difficulty": 3.1,
+   "scene": "chaos_1_0",
+   "next": "1.6"
+  },
+  "1.6": {
+   "name": "Cripta dos Condenados",
+   "level": 19,
+   "difficulty": 3.7,
+   "scene": "chaos_1_0",
+   "next": "1.7"
+  },
+  "1.7": {
+   "name": "Fortaleza Profana",
+   "level": 22,
+   "difficulty": 4.4,
+   "scene": "chaos_1_0",
+   "next": "1.8"
+  },
+  "1.8": {
+   "name": "Portal do Abismo",
+   "level": 25,
+   "difficulty": 5.2,
+   "scene": "chaos_1_0",
+   "next": "1.9"
+  },
+  "1.9": {
+   "name": "Trono do Caos",
+   "level": 28,
+   "difficulty": 6,
+   "scene": "chaos_1_0",
+   "next": "2.0"
+  },
+  "2.0": {
+   "name": "Limiar do Novo Mundo",
+   "level": 31,
+   "difficulty": 7,
+   "scene": "chaos_1_0",
+   "next": null
+  }
+ },
+ "drops10": [
+  {
+   "base": "rusted_blade",
+   "chance": 0.04
+  },
+  {
+   "base": "ash_staff",
+   "chance": 0.04
+  },
+  {
+   "base": "bone_bow",
+   "chance": 0.04
+  },
+  {
+   "base": "cracked_buckler",
+   "chance": 0.03
+  },
+  {
+   "base": "pilgrim_hood",
+   "chance": 0.04
+  },
+  {
+   "base": "ashen_mail",
+   "chance": 0.03
+  },
+  {
+   "base": "grave_gloves",
+   "chance": 0.03
+  },
+  {
+   "base": "wanderer_boots",
+   "chance": 0.03
+  },
+  {
+   "base": "soul_ring",
+   "chance": 0.015
+  },
+  {
+   "base": "crimson_charm",
+   "chance": 0.015
+  },
+  {
+   "base": "watch_spear",
+   "chance": 0.04
+  },
+  {
+   "base": "gravestone_hammer",
+   "chance": 0.025
+  },
+  {
+   "base": "obsidian_rod",
+   "chance": 0.025
+  },
+  {
+   "base": "blackthorn_bow",
+   "chance": 0.025
+  },
+  {
+   "base": "silver_staff",
+   "chance": 0.04
+  },
+  {
+   "base": "ossuary_tome",
+   "chance": 0.025
+  },
+  {
+   "base": "bone_quiver",
+   "chance": 0.025
+  },
+  {
+   "base": "pilgrim_leggings",
+   "chance": 0.025
+  },
+  {
+   "base": "silver_ring",
+   "chance": 0.015
+  },
+  {
+   "base": "ember_relic",
+   "chance": 0.015
+  }
+ ]
+}

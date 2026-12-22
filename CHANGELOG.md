@@ -1,5 +1,19 @@
 # Histórico de versões
 
+## v0.0.4 — Fase 4: Mundo do Caos completo (em revisão)
+
+- **Estágios 1.1 a 1.9 liberados**, com os nomes, os níveis recomendados (4 a 28), a dificuldade e a cadeia já definidos no projeto. Cada estágio tem ondas próprias, variante resistente, elites, chefe exclusivo, dois materiais e tabela de drops. O 2.0 continua indicado no mapa e fechado ("Em breve"). Vencer o chefe do 1.9 não inicia o Mundo 2.
+- **Bestiário com 40 monstros**: 30 espécies comuns (27 novas e as 3 originais) e 10 chefes (9 novos e o Cavaleiro do 1.0). Toda espécie nova tem habilidade própria (sangramento, queimadura, marcação, lentidão, atordoamento, escudo, cura, investida, área) e duas variantes de elite com atributos ou habilidades extras. Algumas espécies reaparecem em regiões vizinhas (lobos, carniçais, espectros e a tropa profana no Trono), mas cada estágio tem ao menos duas espécies próprias e não repete o anterior. Lista completa em [docs/BESTIARY.md](docs/BESTIARY.md).
+- **Nove chefes com duas ou mais habilidades**: Colosso de Raízes, Guardião da Lanterna, Necromante Sepulcral, Açougueiro do Vilarejo, Rainha Escarlate, Carcereiro dos Condenados, Senhor da Guerra Profano, Guardião do Portal e Soberano do Caos. Quatro deles invocam lacaios.
+- **Invocações**: novo efeito `summon`. Os lacaios surgem ao lado de quem invoca, não dão XP, ouro nem drop, não contam abates e ficam limitados a 3 por invocador.
+- **Sprites originais num atlas separado** (`public/assets/bestiary.png`, 840 quadros e 184 animações, gerado por `tools/bestiary/` e `npm run bestiary`): espécies em 64×64 e chefes em 96×96, cada um com idle, walk, attack, hurt e death, além de 4 projéteis novos. O renderizador incorpora o bestiário ao atlas principal sem alterar o `atlas.png` protegido (os 49 hashes continuam iguais). A folha de conferência fica em `docs/bestiary/galeria-bestiario.png`.
+- **20 famílias novas de equipamento** para as quatro classes, do nível 4 ao 25: Machado do Lenhador, Varinha de Osso, Gibão de Couro, Besta do Caçador, Elmo de Ferro Negro, Lanterna Votiva, Talismã de Osso, Escudo de Torre, Adaga de Esfola, Veste do Culto, Espadão Carmesim, Orbe Carmesim, Diadema Ritual, Arco Recurvo de Chifre, Incensário Sagrado, Couraça da Cripta, Alabarda Profana, Manoplas Profanas, Cetro Abissal e Cristal do Caos. Cada uma tem quatro ícones com silhueta própria (80 novos, 160 no total).
+- **O estágio visual do ícone conta a partir do nível mínimo da base.** Uma base que só cai no nível 25 também passa por Inicial, Intermediário e Avançado. As bases antigas, de nível mínimo 1, ficam como estavam.
+- **19 materiais** em `materials.json`, com nome, descrição e estágio de origem: os 3 originais e 16 novos, com ícones próprios.
+- **Avanço automático não fica preso**: depois do recuo por três quedas, a caçada coleta no estágio anterior e volta a avançar sozinha quando o herói chega a dois níveis acima do recuo (ou ao nível recomendado do estágio bloqueado).
+- **Balanceamento por estágio**: `npx tsx tools/balance/simulate.ts --mundo` mede cada estágio no nível recomendado, com as bases das classes e os 8 arquétipos. Relatório: [docs/BALANCE_REPORT_PHASE4.md](docs/BALANCE_REPORT_PHASE4.md).
+- **Saves**: o formato não mudou e não há migração. Saves anteriores abrem como estavam e veem os estágios novos à medida que vencem os chefes. Quem já tinha vencido o 1.0 encontra o 1.1 liberado.
+
 ## v0.0.3 — Fase 3 (em revisão)
 
 - **Árvore geral com 240 talentos** em 8 categorias (ofensiva física 30, ofensiva mágica 30, defesa 35, suporte 25, experiência 30, economia 30, utilidade 30 e idle 30): 168 menores, 48 intermediários e 24 principais, ligados a um núcleo central. Todos têm efeito real no combate ou na economia. Lista completa em [docs/TALENTS.md](docs/TALENTS.md).

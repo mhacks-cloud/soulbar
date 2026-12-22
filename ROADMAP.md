@@ -49,9 +49,21 @@
 - [ ] Aprovação do proprietário após revisão da v0.0.3
 - [ ] Companheiros animais do Caçador (o espaço está reservado; previstos para uma fase futura)
 
-## Fase 4 — Mundo do Caos até 1.9
+## Fase 4 — v0.0.4 · Mundo do Caos até 1.9 (em revisão)
 
-- Estágios 1.1 a 1.9 com monstros, chefes, materiais, equipamentos e cenários próprios (a variação de camadas da jornada e as ondas desses estágios já existem como dados; falta o conteúdo próprio e reequilibrar as ondas do 1.9, ver [BALANCE_REPORT_PHASE3.md](docs/BALANCE_REPORT_PHASE3.md))
+- [x] Estágios 1.1 a 1.9 liberados, com nomes, níveis recomendados e cenários preservados
+- [x] 30 espécies comuns (27 novas) com habilidades próprias e duas variantes de elite cada
+- [x] 10 chefes distintos, um por estágio, quatro deles com invocação
+- [x] Sprites originais no atlas do bestiário, separado do atlas protegido
+- [x] 20 famílias de equipamento para as quatro classes (níveis 4 a 25), com 80 ícones novos
+- [x] 16 materiais novos com nome, origem e ícone
+- [x] Ondas, drops e materiais próprios por estágio
+- [x] Avanço automático que retoma sozinho depois do recuo
+- [x] Simulação por estágio e relatório de balanceamento
+- [ ] Aprovação do proprietário após revisão da v0.0.4
+
+## Mundo 2 (fase futura, não iniciada)
+
 - Desbloqueio do 2.0, com outra direção artística
 
 ## Fase 5 — Multiplayer e centro social
