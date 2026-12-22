@@ -34,6 +34,7 @@ Rode a partir da raiz, no PowerShell:
 | Regenerar talentos, árvores, aprimoramentos e a documentação gerada | `npm run talents` |
 | Regenerar ícones da Fase 3 | `npm run icons` |
 | Regenerar o cenário da jornada e os efeitos | `npm run journey` |
+| Regenerar ícones, molduras e o mapa das interfaces | `npm run ui` |
 | Simular balanceamento | `npm run balance` |
 | Executável e instalador | `.\scripts\build.ps1` |
 
@@ -52,6 +53,7 @@ Rode a partir da raiz, no PowerShell:
 | `src-tauri/src/` | Rust: janela, sonda do cursor, bandeja e banco de saves | — |
 | `tools/sprites/` | Gerador de toda a pixel art | — |
 | `tools/icons/` | Gerador do atlas de ícones da Fase 3 (`icons-p3.png`), separado do atlas de sprites | `tools/sprites` (paleta e raster, sem alterá-los) |
+| `tools/ui/` | Gerador do atlas das interfaces (`ui.png`/`ui.json`: ícones de itens, silhuetas de slots, materiais, habilidades, categorias, marcas e nós do mapa) e das imagens `ui-map.png`, `ui-frame.png`, `ui-tip.png`, `ui-btn*.png` e `ui-stone.png` | `tools/sprites` (paleta e raster, sem alterá-los) |
 | `tools/journey/` | Gerador do atlas da jornada (`journey.png`: camadas de parallax, objetos, terreno, efeitos e fonte dos avisos), separado do atlas de sprites | `tools/sprites` (paleta e raster, sem alterá-los; só lê `atlas.png`) |
 | `tools/content/` | Geradores dos JSON de talentos, árvores de classe, aprimoramentos, maestrias, Alma e da documentação deles | `game` (tipos e descrição) |
 | `tools/balance/` | Simulação de balanceamento dos 8 arquétipos | `game` |
@@ -62,6 +64,7 @@ Rode a partir da raiz, no PowerShell:
 - **Simulação:** `src/game/` não pode depender de DOM, React, PixiJS ou Tauri. O combate roda em passo fixo de 50 ms e é determinístico: no combate, use `Rng` com seed, nunca `Math.random()`. A renderização reage aos eventos.
 - **Conteúdo:** novos monstros, habilidades, estágios e itens entram nos JSON, não no código. `tests/content.test.ts` valida as referências.
 - **Progressão (Fase 3):** `talents.json`, `class-trees.json`, `skill-upgrades.json`, `masteries.json` e `soul.json` são **gerados** por `tools/content/` (`npm run talents`), junto com `docs/TALENTS.md`, `docs/SPECIALIZATIONS.md`, `docs/SKILL_UPGRADES.md` e `docs/MASTERY_AND_SOUL.md`. Edite o gerador, não o JSON. Todo bônus novo precisa de teto em `bonuses.ts` e de uso no código (`tests/phase3.test.ts` confere). Mudou números? Rode `npm run balance` e atualize `docs/BALANCE_REPORT_PHASE3.md`.
+- **Painéis (interfaces):** `src/app/panels/PanelHost.tsx` gerencia os painéis (vários abertos, arrastáveis, ordem de sobreposição, sempre dentro da janela de 570×440). Cada painel novo entra em `src/app/ui/panelDefs.ts` e no mapa de conteúdo do `PanelHost`. Fechar desmonta o conteúdo. A lógica pura de posição fica em `src/app/ui/panels.ts`; dicas e arrastar-e-soltar em `src/app/ui/overlay.tsx`. Não use animações CSS infinitas: o Chrome as recalcula a cada quadro (`tests/interfaces.test.ts` confere). `ui.png` e as imagens `ui-*.png` são **geradas** (`npm run ui`).
 - **Árvore de talentos:** é uma `Application` PixiJS própria, criada ao abrir o menu e destruída ao fechar, que só redesenha quando algo muda. Não a transforme em centenas de componentes React.
 - **Sprites:** `public/assets/atlas.png` e `atlas.json` são **gerados**. Edite `tools/sprites/` e rode `npm run assets`; nunca edite o atlas à mão. Faça o commit do gerador e do atlas juntos.
 - **Jornada (combate vivo):** a simulação só conhece `Hunt.distance`; a renderização (`src/render/journey.ts`) desenha o parallax a partir dela. A plataforma original nunca se move; o padrão do terreno é um `TilingSprite` recortado dentro dela. Camadas por estágio em `src/game/data/journey.json`, ondas em `stages.json`. Nada de fundo opaco.

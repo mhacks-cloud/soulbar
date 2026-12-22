@@ -21,6 +21,11 @@ const CAPS: Partial<Record<StatKey, [number, number]>> = {
   resStorm: [0, 0.75], resArcane: [0, 0.75], resHoly: [0, 0.75],
 };
 
+/** Limites [mínimo, máximo] de um atributo (os mesmos usados por applyMods). */
+export function statCap(k: StatKey): [number, number] {
+  return CAPS[k] ?? [0, 3];
+}
+
 export function bounded(value: number, min: number, max: number, fallback = min): number {
   return Math.min(max, Math.max(min, Number.isFinite(value) ? value : fallback));
 }

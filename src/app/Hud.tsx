@@ -5,19 +5,10 @@ import { CLASSES, SKILLS } from '@/game/data';
 import { xpToNext } from '@/game/progression/leveling';
 import type { HuntMode } from '@/game/hunt/hunt';
 import { Icon } from './sprites';
+import { PANELS, type MenuId } from './ui/panelDefs';
+import { tip } from './ui/overlay';
 
-export type MenuId = 'character' | 'inventory' | 'talents' | 'skills' | 'builds' | 'party' | 'worlds' | 'settings';
-
-export const MENU_BUTTONS: { id: MenuId; icon: string; label: string }[] = [
-  { id: 'character', icon: 'icon_character', label: 'Personagem' },
-  { id: 'inventory', icon: 'icon_inventory', label: 'Inventário' },
-  { id: 'talents', icon: 'icon_talents', label: 'Talentos' },
-  { id: 'skills', icon: 'icon_skills', label: 'Habilidades' },
-  { id: 'builds', icon: 'icon_builds', label: 'Builds' },
-  { id: 'party', icon: 'icon_party', label: 'Party' },
-  { id: 'worlds', icon: 'icon_worlds', label: 'Mundos' },
-  { id: 'settings', icon: 'icon_settings', label: 'Configurações' },
-];
+export type { MenuId } from './ui/panelDefs';
 
 export const HUNT_MODE_LABEL: Record<HuntMode, string> = { advance: 'Avançar', farm: 'Coletar', rest: 'Voltar ao vencer' };
 export const MAX_BAR_SKILLS = 6;
@@ -40,7 +31,7 @@ function Bar({ frac, color, w = 60, h = 3 }: { frac: number; color: string; w?: 
   );
 }
 
-export function Hud({ session, mode, menu, onMenu, visible }: { session: GameSession; mode: SessionMode; menu: string | null; onMenu: (id: MenuId) => void; visible: boolean }) {
+export function Hud({ session, mode, openPanels, onMenu, visible }: { session: GameSession; mode: SessionMode; openPanels: MenuId[]; onMenu: (id: MenuId) => void; visible: boolean }) {
   useSyncExternalStore(
     useCallback((update) => {
       if (!visible) return () => {};
@@ -108,14 +99,15 @@ export function Hud({ session, mode, menu, onMenu, visible }: { session: GameSes
             >
               {HUNT_MODE_LABEL[hunt?.mode ?? 'advance']}
             </button>
-            <button className="sb-btn" data-solid title="Voltar à Área de Descanso" onClick={() => session.returnToRest()}>
+            <button className="sb-btn" data-solid aria-label="Voltar à Área de Descanso" onClick={() => session.returnToRest()} {...tip(() => 'Voltar à Área de Descanso')}>
               <Icon name="icon_home" />
             </button>
           </>
         )}
         {mode !== 'select' &&
-          MENU_BUTTONS.map((b) => (
-            <button key={b.id} className={`sb-btn ${menu === b.id ? 'active' : ''}`} data-solid title={b.label} aria-label={b.label} onClick={() => onMenu(b.id)}>
+          PANELS.map((b, i) => (
+            <button key={b.id} className={`sb-btn ${openPanels.includes(b.id) ? 'active' : ''} ${openPanels[openPanels.length - 1] === b.id ? 'top' : ''} ${i === 6 ? 'sb-btn-gap' : ''}`} data-solid aria-label={b.label} onClick={() => onMenu(b.id)}
+              {...tip(() => <div><b>{b.label}</b><div className="sb-muted">{b.hint}</div></div>)}>
               <Icon name={b.icon} />
             </button>
           ))}

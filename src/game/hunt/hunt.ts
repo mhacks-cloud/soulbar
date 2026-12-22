@@ -19,7 +19,7 @@ export type HuntEvent =
   | { type: 'bossIncoming'; stage: string; name: string; seconds: number }
   | { type: 'bossSpawned'; stage: string; name: string }
   | { type: 'kill'; monsterId: string; xp: number; gold: number; elite: boolean; boss: boolean; x: number; flawless?: boolean }
-  | { type: 'stageCleared'; stage: string; next: string | null; nextAvailable: boolean }
+  | { type: 'stageCleared'; stage: string; next: string | null; nextAvailable: boolean; seconds: number }
   | { type: 'stageChanged'; stage: string; worldChanged?: boolean }
   | { type: 'heroDied'; stage: string }
   | { type: 'heroRevived' }
@@ -85,6 +85,8 @@ export class Hunt {
   bossWarning = 0;
   /** Tempo do estágio (s). */
   time = 0;
+  /** Início da volta atual (entrada no estágio ou recomeço da coleta), para o melhor tempo. */
+  runStart = 0;
   private pause = 0;
   /** Velocidade atual da caminhada (px/s), com aceleração. */
   scrollV = 0;
@@ -131,6 +133,7 @@ export class Hunt {
     this.distance = 0;
     this.prevDistance = 0;
     this.time = 0;
+    this.runStart = 0;
     this.pause = 0;
     this.scrollV = 0;
     this.panV = 0;
@@ -159,7 +162,7 @@ export class Hunt {
           this.consecutiveDeaths = 0;
           const next = this.stage.next;
           const nextAvailable = !!next && !!this.stages[next]?.available;
-          this.events.emit({ type: 'stageCleared', stage: this.stage.id, next, nextAvailable });
+          this.events.emit({ type: 'stageCleared', stage: this.stage.id, next, nextAvailable, seconds: this.time - this.runStart });
           this.pause = 2.5;
         }
       } else {
@@ -348,6 +351,7 @@ export class Hunt {
       }
       this.bossDefeated = false;
       this.kills = 0;
+      this.runStart = this.time;
     }
     // a próxima onda surge depois de `lead + pause` segundos de caminhada
     const delay = Math.max(0, this.travel.lead) + Math.max(0, this.travel.pause);

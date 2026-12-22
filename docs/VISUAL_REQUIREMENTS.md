@@ -50,6 +50,9 @@ As constantes ficam em `src/desktop/layout.ts`.
 1. O chão fica fixo: não oscila na vertical nem muda de lugar.
 2. Os menus abrem **acima** da faixa e voltam ao formato compacto ao fechar.
 3. Abrir ou fechar menus não redimensiona a janela nem desloca o chão.
+4. Os menus são **painéis** com título, ícone e botão de fechar. Podem ser arrastados e ficar abertos ao mesmo tempo (Inventário, Personagem e Habilidades lado a lado quando cabem). Clicar num painel o traz para a frente. Nenhum painel sai da janela de 570×440, e todo painel tem `data-solid`.
+5. Barra principal, nesta ordem: Mundo, Personagem, Inventário, Habilidades, Talentos e Configurações, seguidos de Builds e Party. Ícones pequenos com dica em pt-BR. A barra não aumenta a altura da faixa.
+6. Visual dos painéis: base preta e carvão, destaques carmesim, texto branco e prata, moldura gótica discreta em pixel art e textura sutil de pedra. Sem cantos arredondados nem cartões de painel administrativo. Seleção com destaque estático; só a abertura do painel e das dicas tem animação curta.
 
 ## 6. Pixel art
 

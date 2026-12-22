@@ -44,6 +44,7 @@
 - [x] Simulação de balanceamento de 8 arquétipos e tetos contra quebra de balanceamento
 - [x] Migração de saves v0.0.1/v0.0.2 para v3 com devolução de pontos e cópia anterior
 - [x] Combate vivo: jornada com parallax, encontros, ondas configuráveis, aviso de chefe, efeitos complementares e formação para até 4 jogadores
+- [x] Interfaces e HUDs: gerenciador de painéis, mapa do Mundo do Caos, inventário em grade com venda e proteção, personagem com equipamento e ficha por categoria, habilidades com automação e barra principal reordenada
 - [ ] Aprovação do proprietário após revisão da v0.0.3
 - [ ] Companheiros animais do Caçador (o espaço está reservado; previstos para uma fase futura)
 

@@ -5,17 +5,20 @@ import type { CursorProbe } from '@/desktop/bridge';
 import { PixiStage } from '@/render/pixiStage';
 import type { GameSession } from '@/game/session';
 import type { AppContext } from './boot';
-import { Hud, type MenuId } from './Hud';
-import { MenuPanel } from './menus/MenuPanel';
+import { Hud } from './Hud';
+import { PanelLayer, usePanels } from './panels/PanelHost';
+import { hideTip, OverlayLayer, setOverlayFrame } from './ui/overlay';
 import { ClassSelect } from './ClassSelect';
 import { Toasts } from './Toasts';
 import { loadAtlasMeta } from './sprites';
 
 export function useSession(ctx: AppContext) {
   const s = ctx.session;
+  const version = useCallback(() => s.version, [s]);
   useSyncExternalStore(
     useCallback((cb) => s.changed.on(cb), [s]),
-    useCallback(() => s.version, [s]),
+    version,
+    version,
   );
   return s;
 }
@@ -36,11 +39,14 @@ export function App({ ctx }: { ctx: AppContext }) {
   const layout = useMemo(() => computeLayout(settings.scale), [settings.scale]);
   const stageHost = useRef<HTMLDivElement>(null);
   const stageRef = useRef<PixiStage | null>(null);
-  const [menu, setMenu] = useState<MenuId | null>(null);
+  const panels = usePanels();
+  const talentsOpen = panels.panels.some((p) => p.id === 'talents');
   /** Árvore de talentos em tela maior: cobre a janela toda (sem redimensioná-la). */
   const [expanded, setExpanded] = useState(false);
   const expandedRef = useRef(false);
-  expandedRef.current = expanded && menu === 'talents';
+  expandedRef.current = expanded && talentsOpen;
+  const windowRef = useRef<HTMLDivElement>(null);
+  setOverlayFrame(layout.scale, windowRef.current);
   const [ready, setReady] = useState(false);
   const [mode, setMode] = useState(session.mode);
   const [visible, setVisible] = useState(!document.hidden);
@@ -208,18 +214,29 @@ export function App({ ctx }: { ctx: AppContext }) {
     }
   };
 
-  const toggleMenu = useCallback((id: MenuId) => setMenu((m) => (m === id ? null : id)), []);
-  const covering = expanded && menu === 'talents';
+  const covering = expanded && talentsOpen;
+  // depuração e testes nativos: abrir e fechar painéis por script
+  useEffect(() => {
+    (window as unknown as { soulbarUI: unknown }).soulbarUI = {
+      open: panels.open, close: panels.close, toggle: panels.toggle, closeAll: panels.closeAll,
+      list: () => panels.panels.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })),
+    };
+  });
   // com a árvore expandida cobrindo a faixa, o palco principal não desenha (a simulação continua)
   useEffect(() => {
     if (ready) stageRef.current?.setPaused(!visible || covering);
   }, [covering, visible, ready]);
   useEffect(() => {
-    if (menu !== 'talents') setExpanded(false);
-  }, [menu]);
+    if (!talentsOpen) setExpanded(false);
+  }, [talentsOpen]);
+  useEffect(() => {
+    hideTip(); // a barra muda de lugar entre descanso e caçada: dica antiga ficaria solta
+    if (mode === 'select') panels.closeAll();
+  }, [mode, panels.closeAll]);
 
   return (
     <div
+      ref={windowRef}
       className="sb-window"
       style={{ width: layout.windowW, height: layout.windowH, ['--s' as string]: layout.scale } as React.CSSProperties}
     >
@@ -228,16 +245,20 @@ export function App({ ctx }: { ctx: AppContext }) {
         <div className="sb-scaled sb-headroom-inner" style={{ height: layout.headroom / layout.scale }}>
           <Toasts session={session} />
           {mode === 'select' && ready && <ClassSelect session={session} visible={visible} />}
-          {mode !== 'select' && menu && <MenuPanel id={menu} ctx={ctx} onClose={() => setMenu(null)} onSwitch={setMenu} expanded={covering} onExpand={setExpanded} />}
         </div>
       </div>
       <div className="sb-stage" style={{ width: layout.stageW, height: layout.stageH }} onPointerDown={onStagePointerDown}>
         <div ref={stageHost} className="sb-canvas-host" />
         {ready && (
           <div className="sb-scaled sb-hud-layer">
-            <Hud session={session} mode={mode} menu={menu} onMenu={toggleMenu} visible={visible} />
+            <Hud session={session} mode={mode} openPanels={panels.panels.map((p) => p.id)} onMenu={panels.toggle} visible={visible} />
           </div>
         )}
+      </div>
+      {/* Painéis, dicas e arraste: camada única em px do jogo (570 x 440) sobre a janela inteira */}
+      <div className="sb-scaled sb-top-layer">
+        {mode !== 'select' && ready && <PanelLayer ctx={ctx} manager={panels} scale={layout.scale} expanded={covering} onExpand={setExpanded} />}
+        <OverlayLayer />
       </div>
     </div>
   );
