@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource/pixelify-sans/400.css';
 import '@fontsource/pixelify-sans/600.css';
 import './app/styles.css';
+import './app/ui/ui.css';
 import { boot } from './app/boot';
 import { createBridge } from './desktop/bridge';
 import { computeLayout } from './desktop/layout';

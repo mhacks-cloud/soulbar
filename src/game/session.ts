@@ -257,6 +257,12 @@ export class GameSession {
         const w = this.state.world;
         if (!w.cleared.includes(e.stage)) w.cleared.push(e.stage);
         if (e.next && STAGES[e.next] && !w.unlocked.includes(e.next)) w.unlocked.push(e.next);
+        // melhor tempo do estágio (da entrada ou do recomeço do ciclo até vencer o chefe)
+        if (Number.isFinite(e.seconds) && e.seconds > 0) {
+          const time = Math.round(e.seconds * 10) / 10;
+          const best = w.bestTimes?.[e.stage];
+          if (best === undefined || time < best) w.bestTimes = { ...w.bestTimes, [e.stage]: time };
+        }
         if (e.nextAvailable) this.toast(`${e.stage} concluído! ${e.next} desbloqueado.`, 'stage');
         else this.toast(`${e.stage} concluído!`, 'stage');
         this.saveInBackground();
@@ -664,6 +670,57 @@ export class GameSession {
     return true;
   }
 
+  /** Por que o item não pode ser vendido (protegido ou usado numa build salva). */
+  sellBlock(item: ItemInstance): string | undefined {
+    if (item.favorite) return 'Item protegido. Remova a proteção para vendê-lo.';
+    if (protectedUids(this.state.character.builds).has(item.uid)) return 'Usado numa build salva. Atualize ou exclua a build para vendê-lo.';
+  }
+
+  /** Preço de venda com o bônus de venda do personagem (mesma regra do loot automático). */
+  sellValue(item: ItemInstance): number {
+    return sellPrice(item, this.state.classId ? heroStats(this.state).sellValue : 0);
+  }
+
+  /** Orçamento de uma venda: só entram itens da mochila que podem sair. */
+  sellQuote(uids: Iterable<string>): { items: ItemInstance[]; gold: number; blocked: number } {
+    const wanted = new Set(uids);
+    const items: ItemInstance[] = [];
+    let blocked = 0;
+    for (const item of this.state.character.inventory) {
+      if (!wanted.has(item.uid)) continue;
+      if (this.sellBlock(item)) blocked++;
+      else items.push(item);
+    }
+    return { items, gold: items.reduce((sum, item) => sum + this.sellValue(item), 0), blocked };
+  }
+
+  /** Vende itens da mochila. Protegidos, equipados e reservados por builds nunca saem. */
+  sellItems(uids: Iterable<string>): { sold: number; gold: number } {
+    const c = this.state.character;
+    const { items, gold } = this.sellQuote(uids);
+    if (!items.length) {
+      this.toast('Nenhum item vendável na seleção.', 'warn');
+      return { sold: 0, gold: 0 };
+    }
+    const leaving = new Set(items.map((item) => item.uid));
+    c.inventory = c.inventory.filter((item) => !leaving.has(item.uid));
+    c.gold += gold;
+    this.bagNotices.clear();
+    this.toast(items.length === 1 ? `${items[0].name} vendido por ${gold} de ouro.` : `${items.length} itens vendidos por ${gold} de ouro.`, 'info');
+    this.notify();
+    return { sold: items.length, gold };
+  }
+
+  /** Aplica só o equipamento de uma build salva (preset de equipamento). */
+  applyEquipmentPreset(id: string): boolean {
+    const b = this.state.character.builds.find((build) => build.id === id);
+    if (!b?.equipment || !this.applyEquipment(b.equipment)) return false;
+    this.refreshHeroStats();
+    this.notify();
+    this.toast(`Equipamento de "${b.name}" aplicado.`, 'info');
+    return true;
+  }
+
   equipBest(slot?: SlotId): boolean {
     const { classId, character } = this.state;
     if (!classId) return false;
@@ -795,6 +852,18 @@ export class GameSession {
     this.notify();
     if (plan.points && !swapPoints) this.toast(`Build "${b.name}" aplicada sem talentos e habilidades: troque-os na Área de Descanso.`, 'info');
     else this.toast(plan.cost ? `Build "${b.name}" aplicada (${plan.cost} de ouro).` : `Build "${b.name}" aplicada.`, 'info');
+    return true;
+  }
+
+  /** Aplica só a automação de uma build: prioridades, habilidades ativas e política de combate. */
+  applyAutomationPreset(id: string): boolean {
+    const c = this.state.character;
+    const b = c.builds.find((build) => build.id === id);
+    if (!b) return false;
+    this.setPriorities(b.priorities.filter((rule) => SKILLS[rule.skill]?.classId === this.state.classId).map((rule) => ({ ...rule, condition: { ...rule.condition } })));
+    if (b.activeSkills) this.setActiveSkills([...new Set(b.activeSkills.filter((skill) => SKILLS[skill]?.classId === this.state.classId && !!c.skills[skill]))]);
+    if (b.combatSettings) this.setCombatSettings(normalizeCombatSettings(b.combatSettings));
+    this.toast(`Combate automático de "${b.name}" aplicado.`, 'info');
     return true;
   }
 

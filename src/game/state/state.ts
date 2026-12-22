@@ -64,6 +64,8 @@ export interface GameState {
     unlocked: string[];
     cleared: string[];
     discovered: string[];
+    /** Melhor tempo (s) de cada estágio, da entrada (ou do recomeço da coleta) até o chefe cair. */
+    bestTimes?: Record<string, number>;
   };
   stats: { kills: number; bossKills: number; deaths: number; playSeconds: number };
   settings: Settings;

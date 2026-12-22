@@ -51,7 +51,20 @@ export function applyConverts(stats: Stats, converts: readonly StatConvert[]): S
   return applyMods(stats, adds);
 }
 
-export function heroBuild(s: GameState): HeroBuild {
+/** Origem de um conjunto de modificadores do herói (para a ficha de atributos). */
+export interface HeroSource {
+  id: 'talents' | 'classTree' | 'mastery' | 'soul' | 'spec' | 'equipment';
+  label: string;
+  mods: StatMod[];
+  converts: StatConvert[];
+  bonuses: BonusMod[];
+}
+
+/**
+ * As fontes de poder do herói, separadas, exatamente como heroBuild as soma.
+ * A ficha de atributos lê daqui a origem de cada bônus; nenhuma fórmula nova.
+ */
+export function heroSources(s: GameState) {
   if (!s.classId) throw new Error('sem classe');
   const c = s.character;
   const cls = CLASSES[s.classId];
@@ -62,13 +75,23 @@ export function heroBuild(s: GameState): HeroBuild {
   const soul = soulEffects(s.soul);
   const spec = predominantSpec({ classId: s.classId, classTree: c.classTree ?? {}, weaponMastery: c.weaponMastery, skills: c.skills });
   const seal = spec?.spec.seal;
-  const proficiency = proficiencyLevel(c.classProficiency);
-
   const base = baseStatsFor(cls, c.level, c.attributes);
-  const mods = [...talents.mods, ...tree.mods, ...mastery.mods, ...soul.mods, ...(seal?.mods ?? []), ...equipmentMods(c.equipment)];
-  const stats = applyConverts(applyMods(base, mods), [...talents.converts, ...tree.converts]);
-  const bonusMods = [...talents.bonuses, ...tree.bonuses, ...mastery.bonuses, ...soul.bonuses, ...(seal?.bonuses ?? [])];
-  const bonus = sumBonuses(bonusMods);
+  const sources: HeroSource[] = [
+    { id: 'talents', label: 'Talentos', mods: talents.mods, converts: talents.converts, bonuses: talents.bonuses },
+    { id: 'classTree', label: 'Árvore da classe', mods: tree.mods, converts: tree.converts, bonuses: tree.bonuses },
+    { id: 'mastery', label: 'Maestria da arma', mods: mastery.mods, converts: [], bonuses: mastery.bonuses },
+    { id: 'soul', label: 'Núcleo de Alma', mods: soul.mods, converts: [], bonuses: soul.bonuses },
+    { id: 'spec', label: 'Selo da especialização', mods: seal?.mods ?? [], converts: [], bonuses: seal?.bonuses ?? [] },
+    { id: 'equipment', label: 'Equipamento', mods: equipmentMods(c.equipment), converts: [], bonuses: [] },
+  ];
+  return { cls, weapon, base, sources, tree, mastery, spec, proficiency: proficiencyLevel(c.classProficiency) };
+}
+
+export function heroBuild(s: GameState): HeroBuild {
+  const { cls, weapon, base, sources, tree, mastery, spec, proficiency } = heroSources(s);
+  const mods = sources.flatMap((source) => source.mods);
+  const stats = applyConverts(applyMods(base, mods), sources.flatMap((source) => source.converts));
+  const bonus = sumBonuses(sources.flatMap((source) => source.bonuses));
   // proficiencyDamage: o valor total vale com proficiência 30; abaixo, proporcional
   if (bonus.proficiencyDamage > 0) {
     const key = cls.id === 'warrior' || cls.id === 'archer' ? 'physDamage' : 'magicDamage';

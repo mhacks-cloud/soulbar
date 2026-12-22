@@ -1,17 +1,17 @@
 ﻿{
-    "data":  "2026-12-19T19:05:50",
+    "data":  "2026-12-21T22:51:52",
     "janela":  {
-                   "y":  600,
+                   "y":  450,
                    "w":  713,
                    "pxPorPxJogo":  1.250877192982456,
                    "h":  550,
-                   "x":  1207
+                   "x":  467
                },
     "resultados":  [
                        {
                            "ponto":  "ceu entre as arvores (transparente)",
-                           "x":  1457,
-                           "y":  962,
+                           "x":  717,
+                           "y":  812,
                            "janelaEhSoulbar":  false,
                            "esperado":  false,
                            "ok":  true,
@@ -19,8 +19,8 @@
                        },
                        {
                            "ponto":  "copa da cerejeira esquerda (opaco)",
-                           "x":  1282,
-                           "y":  1031,
+                           "x":  542,
+                           "y":  881,
                            "janelaEhSoulbar":  true,
                            "esperado":  true,
                            "ok":  true,
@@ -28,17 +28,17 @@
                        },
                        {
                            "ponto":  "chao de grama (opaco)",
-                           "x":  1582,
-                           "y":  1135,
+                           "x":  842,
+                           "y":  985,
                            "janelaEhSoulbar":  true,
                            "esperado":  true,
                            "ok":  true,
                            "wsExTransparent":  false
                        },
                        {
-                           "ponto":  "vao do portal torii (transparente)",
-                           "x":  1647,
-                           "y":  1087,
+                           "ponto":  "vao entre as vigas do torii (transparente)",
+                           "x":  892,
+                           "y":  892,
                            "janelaEhSoulbar":  false,
                            "esperado":  false,
                            "ok":  true,
@@ -46,8 +46,8 @@
                        },
                        {
                            "ponto":  "abaixo da ponta arredondada do chao (transparente)",
-                           "x":  1208,
-                           "y":  1147,
+                           "x":  468,
+                           "y":  997,
                            "janelaEhSoulbar":  false,
                            "esperado":  false,
                            "ok":  true,
@@ -55,8 +55,8 @@
                        },
                        {
                            "ponto":  "area de menus vazia (transparente)",
-                           "x":  1232,
-                           "y":  613,
+                           "x":  492,
+                           "y":  463,
                            "janelaEhSoulbar":  false,
                            "esperado":  false,
                            "ok":  true,
@@ -64,12 +64,39 @@
                        },
                        {
                            "ponto":  "placa da area no HUD (interativo)",
-                           "x":  1257,
-                           "y":  930,
+                           "x":  517,
+                           "y":  780,
                            "janelaEhSoulbar":  true,
                            "esperado":  true,
                            "ok":  true,
                            "wsExTransparent":  false
+                       },
+                       {
+                           "ponto":  "botao Configuracoes do HUD (interativo)",
+                           "x":  1160,
+                           "y":  782,
+                           "janelaEhSoulbar":  true,
+                           "esperado":  true,
+                           "ok":  true,
+                           "wsExTransparent":  false
+                       },
+                       {
+                           "ponto":  "botao Personagem do HUD (interativo)",
+                           "x":  967,
+                           "y":  782,
+                           "janelaEhSoulbar":  true,
+                           "esperado":  true,
+                           "ok":  true,
+                           "wsExTransparent":  false
+                       },
+                       {
+                           "ponto":  "vao entre HUD e arvore (transparente)",
+                           "x":  1017,
+                           "y":  812,
+                           "janelaEhSoulbar":  false,
+                           "esperado":  false,
+                           "ok":  true,
+                           "wsExTransparent":  true
                        }
                    ],
     "aprovado":  true

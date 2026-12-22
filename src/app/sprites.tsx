@@ -7,6 +7,27 @@ interface Meta { frames: Record<string, Frame>; animations: Record<string, { fra
 let meta: Meta | null = null;
 let img: HTMLImageElement | null = null;
 let loading: Promise<void> | null = null;
+/** Atlas da interface (itens, habilidades, marcas) e mapa do Mundo do Caos (npm run ui). */
+export interface UiMeta {
+  frames: Record<string, { x: number; y: number; w: number; h: number }>;
+  meta: { size: { w: number; h: number } };
+  map: { image: string; w: number; h: number; nodes: Record<string, [number, number]> };
+}
+let uiMeta: UiMeta | null = null;
+/** Atlas da jornada: fonte dos títulos e camadas usadas nas prévias dos estágios. */
+let journeyMeta: Meta | null = null;
+let journeyImg: HTMLImageElement | null = null;
+export const getUiMeta = () => uiMeta;
+export const getAtlas = () => (meta && img ? { meta, img } : null);
+export const getJourney = () => (journeyMeta && journeyImg ? { meta: journeyMeta, img: journeyImg } : null);
+
+const loadImage = (src: string) => new Promise<HTMLImageElement>((res, rej) => {
+  const i = new Image();
+  i.onload = () => res(i);
+  i.onerror = rej;
+  i.src = src;
+});
+
 /** Atlas separado da Fase 3 (ícones de talentos, molduras e selos). */
 let iconMeta: { frames: Record<string, { frame: { x: number; y: number; w: number; h: number } }>; meta: { size: { w: number } } } | null = null;
 
@@ -15,12 +36,9 @@ export function loadAtlasMeta(): Promise<void> {
     loading = (async () => {
       meta = await (await fetch('./assets/atlas.json')).json();
       iconMeta = await (await fetch('./assets/icons-p3.json')).json();
-      img = await new Promise<HTMLImageElement>((res, rej) => {
-        const i = new Image();
-        i.onload = () => res(i);
-        i.onerror = rej;
-        i.src = './assets/atlas.png';
-      });
+      uiMeta = await (await fetch('./assets/ui.json')).json();
+      journeyMeta = await (await fetch('./assets/journey.json')).json();
+      [img, journeyImg] = await Promise.all([loadImage('./assets/atlas.png'), loadImage('./assets/journey.png')]);
     })();
   }
   return loading;
@@ -113,4 +131,32 @@ export function SpriteAnim({ anim, scale = 2, box = 64, flip = false, playing = 
     };
   }, [anim, scale, box, flip, playing]);
   return <canvas ref={ref} width={box * scale} height={box * scale} className="sb-sprite-anim" />;
+}
+
+/** Ícone do atlas da interface (ui.png), em escala inteira. */
+export function UiIcon({ name, zoom = 1, className, title }: { name: string; zoom?: number; className?: string; title?: string }) {
+  const f = uiMeta?.frames[name];
+  if (!f || !uiMeta) return <span className={className} style={{ width: 16 * zoom, height: 16 * zoom, display: 'inline-block' }} />;
+  return (
+    <span
+      className={`sb-ui-icon ${className ?? ''}`}
+      title={title}
+      style={{ width: f.w * zoom, height: f.h * zoom, backgroundPosition: `${-f.x * zoom}px ${-f.y * zoom}px`, backgroundSize: `${uiMeta.meta.size.w * zoom}px auto` }}
+    />
+  );
+}
+
+/** Texto na fonte bitmap dos avisos (maiúsculas, números e acentos do português). */
+export function PixelText({ text, set = 'w', className }: { text: string; set?: 'w' | 'g' | 'r'; className?: string }) {
+  const frames = journeyMeta?.frames;
+  if (!frames) return <span className={className}>{text}</span>;
+  const glyphs: React.ReactNode[] = [];
+  let i = 0;
+  for (const ch of text.toUpperCase()) {
+    const f = frames[`font_${set}_${ch.codePointAt(0)}`];
+    glyphs.push(f
+      ? <span key={i++} className="sb-ptext-g" style={{ width: f.w, height: f.h, backgroundPosition: `${-f.x}px ${-f.y}px` }} />
+      : <span key={i++} className="sb-ptext-sp" />);
+  }
+  return <span className={`sb-ptext ${className ?? ''}`} aria-label={text} role="img">{glyphs}</span>;
 }

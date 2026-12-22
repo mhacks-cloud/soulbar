@@ -3,7 +3,7 @@ import { SCALE_PRESETS, computeLayout, physicalCm } from '@/desktop/layout';
 import type { MonitorInfo } from '@/desktop/bridge';
 import type { GameSession } from '@/game/session';
 import type { AppContext } from '../boot';
-import type { MenuId } from '../Hud';
+import type { MenuId } from '../ui/panelDefs';
 
 export function SettingsMenu({ ctx, session }: { ctx: AppContext; session: GameSession; onSwitch: (id: MenuId) => void }) {
   const s = session.state.settings;

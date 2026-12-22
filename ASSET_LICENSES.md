@@ -8,6 +8,8 @@ O SOULBAR em si (código, arte e textos) tem **todos os direitos reservados**: v
 
 Toda a pixel art é **gerada por código** em `tools/sprites/` (TypeScript), pixel a pixel, com uma paleta própria (`palette.ts`): personagens (`characters.ts`), monstros (`monsters.ts`), cenários (`scenery.ts`), ícones, dígitos e efeitos (`ui.ts`) e o ícone do aplicativo (`icon.ts`). O atlas (`public/assets/atlas.png` e `atlas.json`) é reproduzível com `npm run assets`. Os ícones do aplicativo (`src-tauri/icons/*`) saem de `npx tsx tools/sprites/icon.ts` seguido de `npx tauri icon`.
 
+Os atlas complementares seguem a mesma regra e também são gerados por código, com a mesma paleta: ícones da Fase 3 (`tools/icons/`, `public/assets/icons-p3.png`, `npm run icons`), cenário da jornada e efeitos (`tools/journey/`, `public/assets/journey.png`, `npm run journey`) e interfaces (`tools/ui/`, `public/assets/ui.png`, `ui-map.png`, `ui-frame.png`, `ui-tip.png`, `ui-btn.png`, `ui-btn-on.png` e `ui-stone.png`, `npm run ui`). O mapa do Mundo do Caos e as molduras são desenhos originais; nenhuma interface de outro jogo foi copiada.
+
 Os nomes de classes, monstros, habilidades e locais também são originais.
 
 ## Fonte
