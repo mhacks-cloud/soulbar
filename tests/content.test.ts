@@ -8,7 +8,9 @@ const atlas = JSON.parse(readFileSync(new URL('../public/assets/atlas.json', imp
   frames: Record<string, { x: number; y: number; w: number; h: number }>;
   animations: Record<string, { frames: string[]; fps: number; loop: boolean }>;
 };
-const hasGfx = (name: string) => name in atlas.frames || name in atlas.animations;
+/** Atlas do bestiário da Fase 4 (monstros e projéteis novos, fora do atlas protegido). */
+const bestiary = JSON.parse(readFileSync(new URL('../public/assets/bestiary.json', import.meta.url), 'utf8')) as typeof atlas;
+const hasGfx = (name: string) => name in atlas.frames || name in atlas.animations || name in bestiary.animations;
 
 const HERO_ANIMS = ['idle', 'walk', 'run', 'attack', 'cast', 'defend', 'hurt', 'death', 'rest'];
 
@@ -33,7 +35,7 @@ describe('atlas', () => {
 
   it('monstros têm sprites e animações básicas', () => {
     for (const m of Object.values(MONSTERS))
-      for (const a of ['idle', 'walk', 'attack', 'hurt', 'death']) expect(atlas.animations[`mon_${m.sprite}_${a}`], `${m.id} ${a}`).toBeDefined();
+      for (const a of ['idle', 'walk', 'attack', 'hurt', 'death']) expect(atlas.animations[`mon_${m.sprite}_${a}`] ?? bestiary.animations[`mon_${m.sprite}_${a}`], `${m.id} ${a}`).toBeDefined();
   });
 
   it('projéteis de habilidades e monstros têm gráfico', () => {

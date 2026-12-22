@@ -259,7 +259,7 @@ export class SceneView {
       if (!s.visible || s.alpha < 0.2 || !s.parent) continue;
       const f = h.frame();
       const at = h.atlas ?? this.atlas;
-      const fd = at.json.frames[f];
+      const fd = at.frame(f);
       if (!fd) continue;
       const local = s.toLocal(this.tmp, undefined, this.local);
       const lx = local.x + fd.ax, ly = local.y + fd.ay;

@@ -44,7 +44,7 @@ const SCALING = { atk: 'dano físico', matk: 'dano mágico', def: 'defesa físic
 const EFFECT: Record<SkillEffect['kind'], string> = {
   burn: 'Queimadura', bleed: 'Sangramento', regen: 'Regeneração', shield: 'Escudo', slow: 'Lentidão', freeze: 'Congelamento',
   stun: 'Atordoamento', mark: 'Marca', taunt: 'Provocação', attackUp: 'Bônus de ataque', evade: 'Esquiva', guard: 'Guarda',
-  purify: 'Purificação', dash: 'Investida', retreat: 'Recuo', pierce: 'Perfuração', undeadBonus: 'Bônus contra mortos-vivos', trap: 'Armadilha',
+  purify: 'Purificação', dash: 'Investida', retreat: 'Recuo', pierce: 'Perfuração', undeadBonus: 'Bônus contra mortos-vivos', trap: 'Armadilha', summon: 'Invocação',
 };
 export const WEAPON_NAME: Record<string, string> = {
   sword_shield: 'espada e escudo', dual_swords: 'espadas duplas', longsword: 'espada longa', spear: 'lança', halberd: 'alabarda',

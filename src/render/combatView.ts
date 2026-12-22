@@ -334,7 +334,7 @@ export class CombatView {
       if (v.tough) v.tough.visible = v.bar.visible;
       if (v.bar.visible) {
         const w = 16, frac = Math.max(0, u.hp / u.stats.maxHp);
-        const top = gy - (u.side === 'hero' ? 54 : u.monsterId === 'wolf' ? 34 : 46) - u.fly;
+        const top = gy - (u.side === 'hero' ? 54 : MONSTERS[u.monsterId ?? '']?.height ?? (u.monsterId === 'wolf' ? 34 : 46)) - u.fly;
         const hp = Math.max(1, Math.round(w * frac));
         const mp = u.side === 'hero' && u.stats.maxMp > 0 ? Math.round(w * (u.mp / u.stats.maxMp)) : 0;
         const key = hp * (w + 1) + mp;

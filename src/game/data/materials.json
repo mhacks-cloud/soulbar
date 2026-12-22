@@ -1,0 +1,116 @@
+{
+  "cinza_profana": {
+    "id": "cinza_profana",
+    "name": "Cinza Profana",
+    "stage": "1.0",
+    "description": "Resto das fogueiras do Caos."
+  },
+  "osso_rachado": {
+    "id": "osso_rachado",
+    "name": "Osso Rachado",
+    "stage": "1.0",
+    "description": "Osso partido de um morto que se levantou."
+  },
+  "seiva_negra": {
+    "id": "seiva_negra",
+    "name": "Seiva Negra",
+    "stage": "1.1",
+    "description": "Seiva espessa das árvores corrompidas."
+  },
+  "casca_retorcida": {
+    "id": "casca_retorcida",
+    "name": "Casca Retorcida",
+    "stage": "1.1",
+    "description": "Casca dura arrancada do Colosso de Raízes e dos rebentos."
+  },
+  "pano_funebre": {
+    "id": "pano_funebre",
+    "name": "Pano Fúnebre",
+    "stage": "1.2",
+    "description": "Retalho das mortalhas dos peregrinos."
+  },
+  "pena_agourenta": {
+    "id": "pena_agourenta",
+    "name": "Pena Agourenta",
+    "stage": "1.2",
+    "description": "Pena negra dos corvos da estrada."
+  },
+  "po_de_tumba": {
+    "id": "po_de_tumba",
+    "name": "Pó de Tumba",
+    "stage": "1.3",
+    "description": "Terra de sepultura com brilho fraco de alma."
+  },
+  "trapo_pestilento": {
+    "id": "trapo_pestilento",
+    "name": "Trapo Pestilento",
+    "stage": "1.4",
+    "description": "Pano do vilarejo, manchado pela peste."
+  },
+  "palha_maldita": {
+    "id": "palha_maldita",
+    "name": "Palha Maldita",
+    "stage": "1.4",
+    "description": "Palha dos espantalhos possuídos."
+  },
+  "cristal_carmesim": {
+    "id": "cristal_carmesim",
+    "name": "Cristal Carmesim",
+    "stage": "1.5",
+    "description": "Veio de cristal vermelho das ruínas."
+  },
+  "sangue_coagulado": {
+    "id": "sangue_coagulado",
+    "name": "Sangue Coagulado",
+    "stage": "1.5",
+    "description": "Sangue escuro que não seca."
+  },
+  "cera_funeraria": {
+    "id": "cera_funeraria",
+    "name": "Cera Funerária",
+    "stage": "1.6",
+    "description": "Cera das velas da cripta."
+  },
+  "elo_partido": {
+    "id": "elo_partido",
+    "name": "Elo Partido",
+    "stage": "1.6",
+    "description": "Elo das correntes do Carcereiro."
+  },
+  "aco_profano": {
+    "id": "aco_profano",
+    "name": "Aço Profano",
+    "stage": "1.7",
+    "description": "Metal negro das armas da fortaleza."
+  },
+  "insignia_profana": {
+    "id": "insignia_profana",
+    "name": "Insígnia Profana",
+    "stage": "1.7",
+    "description": "Brasão da guarnição da fortaleza."
+  },
+  "fragmento_abissal": {
+    "id": "fragmento_abissal",
+    "name": "Fragmento Abissal",
+    "stage": "1.8",
+    "description": "Lasca violeta do Portal do Abismo."
+  },
+  "essencia_vazia": {
+    "id": "essencia_vazia",
+    "name": "Essência Vazia",
+    "stage": "1.8",
+    "description": "Frasco de nada; pesa mais do que deveria."
+  },
+  "brasa_do_trono": {
+    "id": "brasa_do_trono",
+    "name": "Brasa do Trono",
+    "stage": "1.9",
+    "description": "Brasa que arde aos pés do Soberano."
+  },
+  "estilhaco_coroa": {
+    "id": "estilhaco_coroa",
+    "name": "Estilhaço da Coroa",
+    "stage": "1.9",
+    "description": "Pedaço da coroa do Soberano do Caos."
+  }
+}

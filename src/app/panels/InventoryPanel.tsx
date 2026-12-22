@@ -1,7 +1,7 @@
 // Inventário: mochila em grade, filtros, busca, ordenação, proteção, venda
 // (individual e em massa, com confirmação) e acesso à coleta automática.
 import { useEffect, useMemo, useState } from 'react';
-import { RARITIES } from '@/game/data';
+import { MATERIALS, RARITIES } from '@/game/data';
 import { equippedItems, equipRestriction, INVENTORY_CAPACITY } from '@/game/equipment';
 import type { GameSession } from '@/game/session';
 import type { ItemInstance, RarityId } from '@/game/types';
@@ -13,8 +13,7 @@ import { ItemCell, ItemTooltip, usePanel } from './itemView';
 
 const COLS = 12;
 const integer = new Intl.NumberFormat('pt-BR');
-const MATERIAL_NAME: Record<string, string> = { cinza_profana: 'Cinza Profana', osso_rachado: 'Osso Rachado', seiva_negra: 'Seiva Negra' };
-export const materialName = (id: string) => MATERIAL_NAME[id] ?? id.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
+export const materialName = (id: string) => MATERIALS[id]?.name ?? id.replaceAll('_', ' ').replace(/^./, (c) => c.toUpperCase());
 
 export function InventoryPanel({ session }: { session: GameSession }) {
   const panel = usePanel();

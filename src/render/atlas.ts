@@ -11,6 +11,8 @@ export interface AtlasJson { meta: { width: number; height: number }; frames: Re
 
 export class Atlas {
   readonly textures = new Map<string, Texture>();
+  /** Atlas de onde veio cada quadro absorvido (para o teste de pixel). */
+  private owner = new Map<string, Atlas>();
   constructor(readonly json: AtlasJson, base: Texture, private alpha: Uint8Array | null) {
     for (const [name, f] of Object.entries(json.frames)) {
       this.textures.set(
@@ -46,6 +48,21 @@ export class Atlas {
     return new Atlas(json, base, alpha);
   }
 
+  /** Junta outro atlas a este: quadros e animações passam a ser achados aqui (os deste têm prioridade). */
+  absorb(other: Atlas) {
+    for (const [name, t] of other.textures) {
+      if (this.textures.has(name)) continue;
+      this.textures.set(name, t);
+      this.owner.set(name, other);
+    }
+    for (const [name, a] of Object.entries(other.json.animations)) if (!this.json.animations[name]) this.json.animations[name] = a;
+  }
+
+  /** Definição do quadro (recorte e âncora), também dos atlas absorvidos. */
+  frame(name: string): FrameDef | undefined {
+    return this.json.frames[name] ?? this.owner.get(name)?.json.frames[name];
+  }
+
   tex(name: string): Texture {
     const t = this.textures.get(name);
     if (!t) throw new Error(`textura ausente no atlas: ${name}`);
@@ -64,6 +81,8 @@ export class Atlas {
 
   /** Alfa (0-255) de um pixel local (relativo ao canto do quadro). */
   alphaAt(frame: string, lx: number, ly: number): number {
+    const o = this.owner.get(frame);
+    if (o) return o.alphaAt(frame, lx, ly);
     const f = this.json.frames[frame];
     if (!f || !this.alpha) return 0;
     const x = Math.floor(lx), y = Math.floor(ly);

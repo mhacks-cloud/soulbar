@@ -18,7 +18,7 @@ export type HuntEvent =
   | { type: 'encounter'; stage: string }
   | { type: 'bossIncoming'; stage: string; name: string; seconds: number }
   | { type: 'bossSpawned'; stage: string; name: string }
-  | { type: 'kill'; monsterId: string; xp: number; gold: number; elite: boolean; boss: boolean; x: number; flawless?: boolean }
+  | { type: 'kill'; monsterId: string; xp: number; gold: number; elite: boolean; boss: boolean; x: number; flawless?: boolean; summon?: boolean }
   | { type: 'stageCleared'; stage: string; next: string | null; nextAvailable: boolean; seconds: number }
   | { type: 'stageChanged'; stage: string; worldChanged?: boolean }
   | { type: 'heroDied'; stage: string }
@@ -96,6 +96,8 @@ export class Hunt {
   private bossQueued = false;
   private reviveIn = 0;
   private consecutiveDeaths = 0;
+  /** Depois de um recuo automático: nível a partir do qual o avanço volta sozinho. */
+  private resume: { stage: string; level: number } | null = null;
   private fellDuringBoss = false;
   private completed = false;
   private unsub: (() => void) | null = null;
@@ -122,6 +124,7 @@ export class Hunt {
     this.stage = st;
     this.sim = new CombatSim({ seed: this.seed++, minX: 14, maxX: 640, heroMaxX: 300 });
     this.unsub = this.sim.events.on((e) => this.onSim(e));
+    this.sim.summoner = (src, id, count) => this.summon(src, id, count);
     this.hero = addHero(this.sim, this.state());
     this.kills = 0;
     this.wave = 0;
@@ -154,8 +157,8 @@ export class Hunt {
       const u = this.sim.get(e.id);
       if (!u) return;
       if (u.side === 'enemy') {
-        this.kills++;
-        this.events.emit({ type: 'kill', monsterId: u.monsterId!, xp: u.xp, gold: u.gold, elite: u.isElite, boss: u.isBoss, x: u.x, ...(u.isBoss ? { flawless: !this.fellDuringBoss } : {}) });
+        if (!u.isSummon) this.kills++;
+        this.events.emit({ type: 'kill', monsterId: u.monsterId!, xp: u.xp, gold: u.gold, elite: u.isElite, boss: u.isBoss, x: u.x, ...(u.isBoss ? { flawless: !this.fellDuringBoss } : {}), ...(u.isSummon ? { summon: true } : {}) });
         if (u.isBoss) {
           this.bossAlive = false;
           this.bossDefeated = true;
@@ -208,6 +211,19 @@ export class Hunt {
     });
     this.events.emit({ type: 'wave', stage: st.id, index: this.wave, size: list.length });
     this.wave++;
+  }
+
+  /** Lacaios de uma habilidade de invocação: surgem ao lado de quem invoca e não dão recompensa. */
+  private summon(src: Combatant, id: string, count: number) {
+    const n = Math.max(0, Math.min(this.sim.maxSummons, Math.floor(count)));
+    for (let i = 0; i < n; i++) {
+      const x = Math.min(SPAWN_X, src.x + 18 + i * 16);
+      const u = addMonster(this.sim, id, x, this.stage.difficulty);
+      u.isSummon = true;
+      u.summonedBy = src.id;
+      u.xp = 0;
+      u.gold = 0;
+    }
   }
 
   private queueBoss() {
@@ -304,6 +320,8 @@ export class Hunt {
         if (this.consecutiveDeaths >= 3 && this.mode === 'advance') {
           const prev = Object.values(this.stages).find((s) => s.next === this.stage.id && s.available);
           if (prev) {
+            const level = this.state().character.level;
+            this.resume = { stage: this.stage.id, level: Math.max(level + 2, this.stage.level) };
             this.events.emit({ type: 'retreat', from: this.stage.id, to: prev.id });
             this.mode = 'farm';
             this.enter(prev.id);
@@ -342,6 +360,11 @@ export class Hunt {
         return false;
       }
       const next = this.stage.next;
+      // recuou por dificuldade: volta a avançar quando o herói tiver subido de nível
+      if (this.mode === 'farm' && this.resume && this.state().character.level >= this.resume.level) {
+        this.resume = null;
+        this.setMode('advance');
+      }
       if (this.mode === 'advance') {
         if (next && this.stages[next]?.available) {
           this.enter(next);

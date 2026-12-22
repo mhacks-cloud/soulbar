@@ -219,6 +219,8 @@ export class GameSession {
     const c = this.state.character;
     switch (e.type) {
       case 'kill': {
+        // lacaios invocados não dão XP, ouro, maestria nem loot
+        if (e.summon) break;
         const hero = this.hunt!.hero;
         const stats = hero.stats;
         const bonus = hero.bonus;

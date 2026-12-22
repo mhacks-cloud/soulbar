@@ -145,6 +145,11 @@ describe('estágio visual e referências', () => {
     expect(itemTierFor(20, 'uncommon')).toBe('t3');
     expect(itemTierFor(100, 'epic')).toBe('t3');
     for (const r of ['legendary', 'profane', 'ancestral']) expect(itemTierFor(1, r)).toBe('l');
+    // bases da Fase 4: o estágio conta a partir do nível mínimo da base
+    expect(itemTierFor(25, 'common', 25)).toBe('t1');
+    expect(itemTierFor(34, 'rare', 25)).toBe('t2');
+    expect(itemTierFor(44, 'epic', 25)).toBe('t3');
+    expect(itemTierFor(25, 'legendary', 25)).toBe('l');
   });
 
   it('qualquer item possível (toda base, raridade e nível) aponta para um quadro que existe', () => {
@@ -222,6 +227,6 @@ describe('ícones nas interfaces', () => {
   it('itens de toda raridade e nível na mochila resolvem o ícone certo', () => {
     const rng = new Rng(2);
     const items: ItemInstance[] = ITEM_BASES.flatMap((b) => RARITIES.map((r, i) => makeItem(b.id, r.id, 1 + i * 6, rng)));
-    for (const item of items) expect(itemIcon(item)).toBe(itemFrame(item.base, itemTierFor(item.level, item.rarity)));
+    for (const item of items) expect(itemIcon(item)).toBe(itemFrame(item.base, itemTierFor(item.level, item.rarity, ITEM_BASES.find((b) => b.id === item.base)?.minLevel ?? 1)));
   });
 });

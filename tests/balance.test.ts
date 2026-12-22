@@ -9,6 +9,8 @@ afterEach(() => { vi.useRealTimers(); });
 function idleHour(seed: number) {
   vi.setSystemTime(seed * 1000);
   const session = new GameSession(chooseClass(newGame(1), 'warrior'));
+  // mede a caçada inicial: com o mundo aberto até o 1.9, o avanço levaria o herói adiante
+  session.state.character.huntMode = 'farm';
   session.startHunt('1.0');
   const hero = session.hunt!.hero;
   let starved = 0;

@@ -150,7 +150,9 @@ export type SkillEffect =
   | { kind: 'purify' }
   | { kind: 'dash' | 'retreat' | 'undeadBonus'; value: number }
   | { kind: 'pierce'; value: number; carry?: number }
-  | { kind: 'trap'; duration: number; radius: number };
+  | { kind: 'trap'; duration: number; radius: number }
+  /** Invoca lacaios ao lado de quem conjura (só inimigos; os lacaios não dão recompensa). */
+  | { kind: 'summon'; monster: string; count: number };
 
 export interface ActionSkillDef {
   id: string;
@@ -231,8 +233,13 @@ export interface MonsterDef {
   xp: number;
   gold: number;
   width: number;
+  /** Altura da barra de vida acima do chão, em pixels (sem o campo, o padrão do motor). */
+  height?: number;
+  /** Habilidades que todo exemplar usa (os chefes usam só estas). */
   skills?: ActionSkillDef[];
   elites?: EliteDef[];
+  /** Descrição curta para o bestiário. */
+  lore?: string;
 }
 
 export interface EliteDef {

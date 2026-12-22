@@ -32,6 +32,12 @@ export class PixiStage {
   async init(host: HTMLElement, scale: number, fps: number) {
     this.atlas = await Atlas.load('./assets/');
     try {
+      // monstros, chefes e projéteis da Fase 4 (atlas separado do atlas protegido)
+      this.atlas.absorb(await Atlas.load('./assets/', 'bestiary'));
+    } catch {
+      console.warn('bestiary.png indisponível: só os monstros da v0.0.1 terão sprite');
+    }
+    try {
       this.journey = await Atlas.load('./assets/', 'journey');
     } catch {
       this.journey = null; // sem o atlas da jornada, o combate continua com o cenário original

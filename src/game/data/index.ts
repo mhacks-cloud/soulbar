@@ -10,6 +10,7 @@ import upgradesJson from './skill-upgrades.json';
 import masteriesJson from './masteries.json';
 import soulJson from './soul.json';
 import journeyJson from './journey.json';
+import materialsJson from './materials.json';
 import restScene from './scenes/rest_area.json';
 import chaos10 from './scenes/chaos_1_0.json';
 import type { AffixDef, ClassDef, ClassId, ClassTreeNode, ItemBase, MonsterDef, SkillDef, SkillPathDef, SkillUpgradeDef, SpecDef, StageDef, StatMod, TalentNode, WorldDef, RarityId, SlotId } from '../types';
@@ -52,6 +53,9 @@ export const SLOTS = itemsJson.slots as { id: SlotId; name: string }[];
 export const ITEM_BASES = itemsJson.bases as ItemBase[];
 export const AFFIXES = itemsJson.affixes as AffixDef[];
 export const DROP_TABLES = itemsJson.drops as Record<string, { base: string; chance: number }[]>;
+/** Materiais de cada estágio (nome, estágio de origem e descrição). */
+export interface MaterialDef { id: string; name: string; stage: string; description: string }
+export const MATERIALS = materialsJson as Record<string, MaterialDef>;
 
 export interface SceneObject {
   id: string;
