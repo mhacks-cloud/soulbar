@@ -77,7 +77,7 @@ export function usePanels() {
       return copy;
     });
   }, []);
-  const closeAll = useCallback(() => setPanels([]), []);
+  const closeAll = useCallback(() => { hideTip(); setPanels([]); }, []);
   return { panels, open, close, toggle, focus, patch, closeAll };
 }
 

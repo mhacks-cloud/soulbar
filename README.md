@@ -100,7 +100,7 @@ Roda os testes e gera:
 | `npm run talents` | Regenera talentos, árvores de classe, aprimoramentos, maestrias, Alma e a documentação deles |
 | `npm run icons` | Regenera o atlas de ícones da Fase 3 |
 | `npm run journey` | Regenera o atlas do cenário da jornada e dos efeitos (`journey.png`) |
-| `npm run ui` | Regenera o atlas e as imagens das interfaces (`ui.png`, `ui-map.png` e molduras) |
+| `npm run ui` | Regenera o atlas e as imagens das interfaces (`ui.png`, `ui-map.png` e molduras), a biblioteca de itens, o catálogo e a galeria |
 | `npm run balance` | Simulação de balanceamento dos 8 arquétipos |
 
 ## Usando

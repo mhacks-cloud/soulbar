@@ -24,7 +24,7 @@ const masteryLevelOf = (xp: number) => masteryLevel(xp).level;
 import type { AttributeKey, Build, BuildPurpose, ClassId, CombatSettings, EquipmentPreset, ItemInstance, LootRules, PriorityRule, SlotId } from './types';
 import type { SaveManager } from '../persistence/saveManager';
 
-export type Toast = { id: number; text: string; kind: 'info' | 'level' | 'loot' | 'stage' | 'warn' };
+export type Toast = { id: number; text: string; kind: 'info' | 'level' | 'loot' | 'stage' | 'warn'; item?: Pick<ItemInstance, 'base' | 'rarity' | 'level'> };
 
 export type SessionMode = 'select' | 'rest' | 'hunt';
 
@@ -70,8 +70,8 @@ export class GameSession {
     this.changed.emit();
   }
 
-  toast(text: string, kind: Toast['kind'] = 'info') {
-    this.toasts.emit({ id: ++this.toastId, text, kind });
+  toast(text: string, kind: Toast['kind'] = 'info', item?: Toast['item']) {
+    this.toasts.emit(item ? { id: ++this.toastId, text, kind, item } : { id: ++this.toastId, text, kind });
   }
 
   // ---------------------------------------------------------------- loop
@@ -378,7 +378,7 @@ export class GameSession {
       }
     } else this.bagNotices.clear();
     c.inventory.push(item);
-    this.toast(`Item: ${item.name}`, 'loot');
+    this.toast(`Item: ${item.name}`, 'loot', { base: item.base, rarity: item.rarity, level: item.level });
     if (publish) this.notify();
     return true;
   }

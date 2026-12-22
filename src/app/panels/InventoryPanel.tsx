@@ -6,7 +6,7 @@ import { equippedItems, equipRestriction, INVENTORY_CAPACITY } from '@/game/equi
 import type { GameSession } from '@/game/session';
 import type { ItemInstance, RarityId } from '@/game/types';
 import { UiIcon } from '../sprites';
-import { BAG_FILTERS, filterItems, normalize, SORT_LABEL, sortItems, type BagFilter, type BagSort } from '../ui/items';
+import { BAG_FILTERS, filterItems, itemIcon, normalize, SORT_LABEL, sortItems, type BagFilter, type BagSort } from '../ui/items';
 import { beginDrag, registerDrop, tip } from '../ui/overlay';
 import { LootPanel } from '../menus/LootPanel';
 import { ItemCell, ItemTooltip, usePanel } from './itemView';
@@ -79,7 +79,7 @@ export function InventoryPanel({ session }: { session: GameSession }) {
         selected={selected.has(item.uid)}
         onClick={(e) => click(item, e)}
         onDoubleClick={() => { if (!equipped.has(item.uid)) session.equip(item.uid); }}
-        onPointerDown={(e) => { if (!equipped.has(item.uid)) beginDrag(e, { uid: item.uid, icon: `item_${item.base}`, from: 'bag' }); }}
+        onPointerDown={(e) => { if (!equipped.has(item.uid)) beginDrag(e, { uid: item.uid, icon: itemIcon(item), from: 'bag' }); }}
         onContextMenu={(e) => { e.preventDefault(); session.toggleFavorite(item.uid); }}
         {...tip(() => <ItemTooltip session={session} item={item} equipped={equipped.has(item.uid)} />)}
       />

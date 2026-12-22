@@ -2,6 +2,8 @@ import { RARITIES } from '@/game/data';
 import { INVENTORY_CAPACITY } from '@/game/equipment';
 import type { GameSession } from '@/game/session';
 import type { LootAction, RarityId } from '@/game/types';
+import { UiIcon } from '../sprites';
+import { baseByName, baseIcon } from '../ui/items';
 
 const ACTION: Record<LootAction, string> = { sold: 'Vendido', replaced: 'Descartado', lost: 'Perdido' };
 const ACTION_HINT: Record<LootAction, string> = {
@@ -64,6 +66,7 @@ export function LootPanel({ session, onBack }: { session: GameSession; onBack: (
               const rarity = RARITIES.find((candidate) => candidate.id === entry.rarity);
               return <div key={report.entries.length - index} className="sb-row" title={ACTION_HINT[entry.action]}>
                 <span className={`sb-loot-action ${entry.action === 'lost' ? 'sb-warning' : 'sb-muted'}`}>{ACTION[entry.action]}</span>
+                <UiIcon name={baseIcon(entry.base ?? baseByName(entry.name) ?? '', entry.level, entry.rarity)} className="sb-loot-icon" />
                 <span style={{ color: rarity?.color }}>{entry.name}</span>
                 <span className="sb-muted sb-small">{rarity?.name} · Nv {entry.level}</span>
                 <span className="sb-spacer" />

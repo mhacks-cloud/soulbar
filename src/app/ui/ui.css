@@ -311,3 +311,11 @@
 /* ---------------------------------------------------------------- barra principal */
 .sb-btn.top { box-shadow: inset 0 0 0 1px #000, 0 0 0 1px #000, 0 2px 0 var(--gold); }
 .sb-btn-gap { margin-left: 4px; }
+
+/* ---------------------------------------------------------------- biblioteca de itens */
+.sb-tt-icon.sm { width: 18px; height: 18px; }
+.sb-tt-cmp { display: flex; align-items: center; gap: 3px; }
+.sb-preset-icons { display: flex; flex-wrap: wrap; gap: 2px; margin-top: 2px; max-width: 170px; align-items: center; }
+.sb-toast-icon { vertical-align: middle; margin: -2px 3px -2px -1px; }
+.sb-loot-icon { flex: none; }
+.sb-build-items { text-decoration: underline dotted; cursor: help; }

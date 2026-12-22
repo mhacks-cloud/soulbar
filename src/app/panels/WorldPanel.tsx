@@ -6,6 +6,7 @@ import type { HuntMode } from '@/game/hunt/hunt';
 import type { GameSession } from '@/game/session';
 import type { StageDef } from '@/game/types';
 import { getAtlas, getJourney, getUiMeta, UiIcon } from '../sprites';
+import { baseIcon } from '../ui/items';
 import { tip } from '../ui/overlay';
 import { materialName } from './InventoryPanel';
 
@@ -160,7 +161,7 @@ export function WorldPanel({ session, onDone }: { session: GameSession; onDone: 
           <span>Chefe</span><b><UiIcon name="mark_boss" /> {MONSTERS[st.boss]?.name ?? st.boss} · <UiIcon name="mark_elite" /> elites a cada 4 ondas</b>
           <span>Recompensas</span>
           <b className="sb-rewards">
-            {drops.length ? drops.map((b) => <span key={b!.id} {...tip(() => <div><b>{b!.name}</b><div className="sb-muted">{b!.description}</div></div>)}><UiIcon name={`item_${b!.id}`} /></span>) : <span className="sb-muted">Ainda não definidas</span>}
+            {drops.length ? drops.map((b) => <span key={b!.id} {...tip(() => <div><b>{b!.name}</b><div className="sb-muted">{b!.description}</div></div>)}><UiIcon name={baseIcon(b!.id, st.level)} /></span>) : <span className="sb-muted">Ainda não definidas</span>}
             {st.materials.map((m) => <span key={m} {...tip(() => `${materialName(m)} (material)`)}><UiIcon name={`mat_${m}`} /></span>)}
           </b>
           <span>Desbloqueio</span><b className="sb-wrap-text">{unlockText(session, st)}</b>

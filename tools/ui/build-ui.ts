@@ -17,6 +17,8 @@ import { Canvas, mix, rng, type RGBA } from '../sprites/raster';
 import itemsData from '../../src/game/data/items.json';
 import skillsData from '../../src/game/data/skills.json';
 import stagesData from '../../src/game/data/stages.json';
+import { ITEM_ART, ITEM_FAMILY, ITEM_PAL, ITEM_TIERS, MATERIAL_ART, TIER_INFO, itemFrame, renderIcon } from './item-art';
+import { writeItemDocs } from './gallery';
 
 const OUT = 'public/assets';
 
@@ -37,110 +39,22 @@ const PAL: Record<string, RGBA | null> = {
 type Sprite = { name: string; c: Canvas };
 const sprites: Sprite[] = [];
 
-/** Desenha um template centralizado numa tela `size`, com contorno escuro. */
-function art(rows: string[], size: number, inner: number, pal = PAL): Canvas {
-  const c = new Canvas(size, size);
-  const width = Math.max(...rows.map((r) => r.length));
-  const ox = Math.floor((size - width) / 2);
-  const oy = Math.floor((size - rows.length) / 2);
-  c.grid(rows, ox, Math.max(0, oy), pal);
-  c.outline(P.ink, false);
-  void inner;
-  return c;
-}
-
 function palWith(over: Record<string, RGBA>): Record<string, RGBA | null> {
   return { ...PAL, ...over };
 }
 
 // ------------------------------------------------------------------ itens (16x16)
-const ITEM_ART: Record<string, string[]> = {
-  rusted_blade: [
-    '............ws', '...........wsS', '..........wsh.', '.........wsS..', '........whS...', '.......wsS....', '......wsh.....',
-    '..h..wsS......', '..hhwsS.......', '...hhh........', '...uhh........', '..uu..h.......', '.uU...........', 'uU............',
-  ],
-  watch_spear: [
-    '...........ws.', '..........wsSs', '.........wwsS.', '........RwsS..', '.......R.SS...', '......U.......', '.....U........',
-    '....U.........', '...U..........', '..U...........', '.U............', 'U.............',
-  ],
-  gravestone_hammer: [
-    '..tttttttttt..', '.tTTTTTTTTTTt.', '.tTttttwtttTt.', '.tTtttwwwttTt.', '.tTttttwtttTt.', '.tTTTTTTTTTTt.', '..ttttUUtttt..',
-    '......UU......', '......Uu......', '......UU......', '......Uu......', '.....vUUv.....', '......UU......', '......vv......',
-  ],
-  ash_staff: [
-    '......o.......', '.....oyo......', '....oyGyo.....', '....oyyyo.....', '.....oeo......', '.....dUd......', '......U.......',
-    '......u.......', '......U.......', '......U.......', '......u.......', '......U.......', '.....vUv......', '......v.......',
-  ],
-  obsidian_rod: [
-    '......w.......', '.....wpw......', '....wpRpw.....', '.....pRp......', '......R.......', '.....DdD......', '......D.......',
-    '......d.......', '......D.......', '......D.......', '......d.......', '......D.......', '.....DdD......', '......D.......',
-  ],
-  bone_bow: [
-    '....WW........', '...Ww.s.......', '..Ww...s......', '..W.....s.....', '.Ww.....s.....', '.W.......s....', '.W.......s....',
-    '.W.......s....', '.W.......s....', '.Ww.....s.....', '..W.....s.....', '..Ww...s......', '...Ww.s.......', '....WW........',
-  ],
-  blackthorn_bow: [
-    '....DD........', '..rDd.s.......', '..Dd...s......', '.rD.....s.....', '.Dd.....s.....', '.D.......s....', 'rD.......s....',
-    '.D.......s....', '.Dr......s....', '.Dd.....s.....', '.rD.....s.....', '..Dd...s......', '...Ddrs.......', '....DD........',
-  ],
-  silver_staff: [
-    '.....sss......', '....sgwgs.....', '....swwws.....', '....sgwgs.....', '.....sss......', '......S.......', '......s.......',
-    '......S.......', '......s.......', '......S.......', '......s.......', '......S.......', '.....gSg......', '......S.......',
-  ],
-  cracked_buckler: [
-    '....SSSSSS....', '..SSsssssSSS..', '.SsKKKKKKKsS..', '.SKKKKwKKKKS..', 'SsKKKKwKKKKsS.', 'SsKKKwKKKKKsS.', 'SsKKKKwRKKKsS.',
-    'SsKKKKKwKKKsS.', 'SsKKKKKKwKKsS.', '.SKKKKKKKKKS..', '.SsKKKKKKKsS..', '..SSsssssSS...', '....SSSSSS....',
-  ],
-  ossuary_tome: [
-    '..RRRRRRRRRR..', '.RqqqqqqqqqRw.', '.RqqwwwwwqqRw.', '.RqwwwwwwwqRw.', '.RqwkwwwkwqRw.', '.RqwwwkwwwqRw.', '.RqqwkwkwqqRw.',
-    '.RqqqqqqqqqRw.', '.RqqqhhhqqqRw.', '.RqqqqqqqqqRw.', '.RRRRRRRRRRRw.', '..wwwwwwwwwww.',
-  ],
-  bone_quiver: [
-    '....s..s..s...', '...ws.ws.ws...', '....U..U..U...', '...UUUUUUUU...', '...UuuuuuuU...', '...UuWuuuuU...', '...UuuuuuuU...',
-    '...UuWuuuuU...', '...UuuuuuuU...', '...UuWuuuuU...', '...UuuuuuuU...', '...UUUUUUUU...',
-  ],
-  pilgrim_hood: [
-    '.....AAAA.....', '....AaaaaA....', '...AaaaaaaA...', '..AaaAAAAaaA..', '..AaAiiiiAaA..', '.AaAiiiiiiAaA.', '.AaAiiiiiiAaA.',
-    '.AaAiiiiiiAaA.', '.AaaAiiiiAaaA.', '.AaaaAAAAaaaA.', '..AAaaaaaaAA..', '....AAAAAA....',
-  ],
-  ashen_mail: [
-    '..KK......KK..', '.KSSK....KSSK.', '.KSsSKKKKSsSK.', '.KSSSSSSSSSSK.', '..KSSsSSsSSK..', '..KSSSSSSSSK..', '..KSsSSSSsSK..',
-    '..KSSSSSSSSK..', '..KSSsSSsSSK..', '..KSSSSSSSSK..', '..KKRRRRRRKK..', '...KKKKKKKK...',
-  ],
-  grave_gloves: [
-    '..UU.UU.......', '..UuUUuU......', '..UuUuUuU.....', '..UuuuuuU.UU..', '..UuuuuuUUuU..', '..UuuuuuuuuU..', '..UuuuuuuuU...',
-    '...UuuuuuU....', '...UUUUUUU....', '...KKKKKKK....', '...KSSSSSK....', '...KKKKKKK....',
-  ],
-  pilgrim_leggings: [
-    '..UUUUUUUUU...', '..UuuuuuuuU...', '..UuuuRuuuU...', '..UuuuUuuuU...', '..UuuU.UuuU...', '..UuuU.UuuU...', '..UuuU.UuuU...',
-    '..UuuU.UuuU...', '..UuuU.UuuU...', '..UuuU.UuuU...', '..UUUU.UUUU...', '..vvvv.vvvv...',
-  ],
-  wanderer_boots: [
-    '...UUUU.......', '...UuuU.......', '...UuuU.......', '...UuuU.......', '...UuuU.......', '...UuuUU......', '...UuuuuUUU...',
-    '..UuuuuuuuuU..', '..UuuuuuuuuU..', '..vvvvvvvvvv..',
-  ],
-  soul_ring: [
-    '.....rRr......', '....rpwpr.....', '....rRRRr.....', '....SsssS.....', '...Ss...sS....', '..Ss.....sS...', '..S.......S...',
-    '..S.......S...', '..Ss.....sS...', '...Ss...sS....', '....SsssS.....',
-  ],
-  silver_ring: [
-    '.....bBb......', '....bcwcb.....', '....bBBBb.....', '....SsssS.....', '...Ss...sS....', '..Ss.....sS...', '..S.......S...',
-    '..S.......S...', '..Ss.....sS...', '...Ss...sS....', '....SsssS.....',
-  ],
-  crimson_charm: [
-    '..s.......s...', '...s.....s....', '....s...s.....', '.....s.s......', '......g.......', '.....gGg......', '....grRrg.....',
-    '....rpwRr.....', '....rRRRr.....', '.....rRr......', '......r.......',
-  ],
-  ember_relic: [
-    '.....hhh......', '....h...h.....', '...hgggggh....', '...g.eee.g....', '...geffeeg....', '...gefyfeg....', '...geffeeg....',
-    '...g.eee.g....', '...hgggggh....', '....hhhhh.....', '.....hhh......',
-  ],
-};
-
+// Biblioteca de equipamentos (tools/ui/item-art.ts): quatro estágios por base.
 for (const base of itemsData.bases) {
-  const rows = ITEM_ART[base.id];
-  if (!rows) throw new Error(`Falta o ícone do item ${base.id}`);
-  sprites.push({ name: `item_${base.id}`, c: art(rows, 16, 14) });
+  const set = ITEM_ART[base.id];
+  if (!set) throw new Error(`Falta o ícone do item ${base.id}`);
+  for (const tier of ITEM_TIERS) {
+    const rows = set[tier];
+    if (!rows) throw new Error(`Falta o estágio ${tier} do item ${base.id}`);
+    if (rows.length > 14 || rows.some((r) => r.length > 14)) throw new Error(`${base.id}/${tier} passa de 14x14`);
+    for (const ch of rows.join('')) if (!(ch in ITEM_PAL)) throw new Error(`${base.id}/${tier}: cor desconhecida '${ch}'`);
+    sprites.push({ name: itemFrame(base.id, tier), c: renderIcon(rows) });
+  }
 }
 
 // silhuetas dos slots vazios: o contorno do ícone típico em cinza-escuro
@@ -149,7 +63,7 @@ const SIL: Record<string, string> = {
   legs: 'pilgrim_leggings', feet: 'wanderer_boots', neck: 'crimson_charm', ring: 'soul_ring', artifact: 'ember_relic',
 };
 for (const [slot, base] of Object.entries(SIL)) {
-  const src = art(ITEM_ART[base], 16, 14);
+  const src = renderIcon(ITEM_ART[base].t1);
   const c = new Canvas(16, 16);
   for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
     const px = src.get(x, y);
@@ -161,16 +75,11 @@ for (const [slot, base] of Object.entries(SIL)) {
 }
 
 // materiais
-const MAT_ART: Record<string, string[]> = {
-  cinza_profana: ['......e.......', '.....aea......', '....aaAae.....', '...aAaaaAa....', '..aaAaeaAaa...', '.aAaaaaaaAaa..', '.AAAAAAAAAAA..'],
-  osso_rachado: ['.WW.......WW..', 'WwwW.....WwwW.', 'WwwwWWWWWwwwW.', '.WwwwwAwwwwW..', 'WwwwWWAWWwwwW.', 'WwwW..A..WwwW.', '.WW.......WW..'],
-  seiva_negra: ['......D.......', '......D.......', '.....DdD......', '.....DdD......', '....DddkD.....', '...DdwddkD....', '...DddddkD....', '...DdddkkD....', '....DkkkD.....', '.....DDD......'],
-};
 const materials = new Set<string>();
 for (const st of Object.values(stagesData.stages)) for (const m of st.materials) materials.add(m);
 for (const m of materials) {
-  if (!MAT_ART[m]) throw new Error(`Falta o ícone do material ${m}`);
-  sprites.push({ name: `mat_${m}`, c: art(MAT_ART[m], 16, 14) });
+  if (!MATERIAL_ART[m]) throw new Error(`Falta o ícone do material ${m}`);
+  sprites.push({ name: `mat_${m}`, c: renderIcon(MATERIAL_ART[m]) });
 }
 
 // ------------------------------------------------------------------ habilidades (18x18)
@@ -544,5 +453,17 @@ function drawMap(): Canvas {
 }
 savePng(drawMap(), `${OUT}/ui-map.png`);
 
-writeFileSync(`${OUT}/ui.json`, `${JSON.stringify({ meta: { image: 'ui.png', size: { w: atlas.w, h: atlas.h } }, frames, map: { image: 'ui-map.png', w: MW, h: MH, nodes: NODES } }, null, 1)}\n`);
+// manifesto da biblioteca de itens: cada base do banco e os quadros dos quatro estágios
+const itemManifest = Object.fromEntries(itemsData.bases.map((base) => [base.id, {
+  name: base.name, slot: base.slot, family: ITEM_FAMILY[base.id],
+  frames: Object.fromEntries(ITEM_TIERS.map((tier) => [tier, itemFrame(base.id, tier)])),
+}]));
+const materialManifest = Object.fromEntries([...materials].map((m) => [m, `mat_${m}`]));
+writeFileSync(`${OUT}/ui.json`, `${JSON.stringify({
+  meta: { image: 'ui.png', size: { w: atlas.w, h: atlas.h } },
+  frames,
+  map: { image: 'ui-map.png', w: MW, h: MH, nodes: NODES },
+  items: { iconSize: 16, tiers: TIER_INFO, bases: itemManifest, materials: materialManifest },
+}, null, 1)}\n`);
 console.log(`ui.png ${atlas.w}x${atlas.h}, ${sprites.length} sprites; mapa ${MW}x${MH}`);
+writeItemDocs();

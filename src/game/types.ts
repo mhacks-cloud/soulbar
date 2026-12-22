@@ -393,6 +393,8 @@ export interface LootReportEntry {
   rarity: RarityId;
   level: number;
   gold?: number;
+  /** Base do item (para o ícone); entradas antigas não têm. */
+  base?: string;
 }
 
 export interface LootReport {

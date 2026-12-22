@@ -2,6 +2,8 @@ import { useState } from 'react';
 import type { GameSession } from '@/game/session';
 import type { BuildPurpose } from '@/game/types';
 import { HUNT_MODE_LABEL } from '../Hud';
+import { PresetIcons } from '../panels/itemView';
+import { tip } from '../ui/overlay';
 import { SPECS } from '@/game/data';
 
 const PURPOSE: Record<BuildPurpose, string> = { solo: 'Combate solo', farm: 'Coleta', gold: 'Ouro', xp: 'Experiência', boss: 'Chefes', defense: 'Defesa', support: 'Suporte', area: 'Dano em área' };
@@ -33,7 +35,7 @@ export function BuildsMenu({ session }: { session: GameSession }) {
           <div key={b.id} className="sb-prio-row">
             <span className="sb-strong" title={b.purpose ? PURPOSE[b.purpose] : undefined}>{b.name}</span>
             <span className="sb-small sb-muted">
-              {b.purpose ? `${PURPOSE[b.purpose]} · ` : ''}{specName(b.spec) ? `${specName(b.spec)} · ` : ''}{b.equipment ? `${Object.values(b.equipment).filter(Boolean).length} itens · ` : ''}{b.priorities.length} regras · {points} nós{b.huntMode ? ` · ${HUNT_MODE_LABEL[b.huntMode]}` : ''}
+              {b.purpose ? `${PURPOSE[b.purpose]} · ` : ''}{specName(b.spec) ? `${specName(b.spec)} · ` : ''}{b.equipment ? <span className="sb-build-items" {...tip(() => <PresetIcons session={session} preset={b.equipment} />)}>{Object.values(b.equipment).filter(Boolean).length} itens</span> : null}{b.equipment ? ' · ' : ''}{b.priorities.length} regras · {points} nós{b.huntMode ? ` · ${HUNT_MODE_LABEL[b.huntMode]}` : ''}
             </span>
             <span className="sb-spacer" />
             {pending === b.id ? (

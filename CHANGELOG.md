@@ -32,6 +32,14 @@
   - **Barra principal** compacta na ordem Mundo, Personagem, Inventário, Habilidades, Talentos e Configurações, seguidos de Builds e Party, com dicas em pt-BR e marca do painel ativo. A altura da faixa não mudou.
   - A árvore de talentos (240 talentos, ligações, ícones, custos) não mudou; só passou a abrir como painel.
   - Arte nova num atlas separado (`public/assets/ui.png`, mapa `ui-map.png` e molduras), gerado por `tools/ui/` (`npm run ui`). Sprites, animações, monstros e a Área de Descanso não mudaram (49 hashes conferidos).
+- **Biblioteca visual de equipamentos** (atualização visual, na mesma revisão da v0.0.3; atributos, raridades, drops e saves sem mudança):
+  - **80 ícones originais** em pixel art 16×16: cada uma das 20 bases do banco tem quatro estágios: **inicial** (nível 1 a 9: madeira, couro, ferro gasto, ferrugem), **intermediário** (10 a 19: aço trabalhado, reforços, ornamentos discretos), **avançado** (20 ou mais: metal sombrio, runas, cristais, carmesim) e **lendário** (raridade Lendária, Profana ou Ancestral, com desenho exclusivo). Cada estágio tem silhueta própria, não é recoloração. Os três materiais foram redesenhados.
+  - O tamanho é 16×16 porque os slots aprovados têm 20 px (mochila) e 22 px (equipamento). Um ícone de 32×32 teria de ser reduzido (o que borra a pixel art) ou exigiria refazer as HUDs.
+  - Os ícones reais aparecem no inventário, nos slots, na dica e na **comparação** (com o ícone do item equipado), nos **presets** e nas **builds** (dica com os ícones dos itens), nos **avisos de coleta** (ícone e moldura da raridade), no **relatório de loot** e nas **recompensas** do mapa. As molduras e cores de raridade continuam as mesmas.
+  - **Slots "vazios"**: não era falha de carregamento. Na captura, Calças e Artefato estavam realmente sem item e mostravam a silhueta escura do slot. Os testes conferem que todo item possível (toda base, raridade e nível) resolve um quadro existente.
+  - **Catálogo e galeria gerados** (`npm run ui`): [docs/ITEM_CATALOG.md](docs/ITEM_CATALOG.md) liga cada ID ao seu recurso visual. [docs/items/galeria-itens.png](docs/items/galeria-itens.png) mostra todos os ícones por categoria, tipo, estágio e raridade. O manifesto `items` em `ui.json` identifica cada base e material por ID.
+  - **Estudo de paper doll** (sem implementação): [docs/PAPER_DOLL_STUDY.md](docs/PAPER_DOLL_STUDY.md).
+  - Correção: fechar todos os painéis de uma vez (ao voltar à seleção de personagem) também esconde a dica aberta.
 - Novos ícones de talentos e habilidades num atlas separado (`public/assets/icons-p3.png`, gerado por `tools/icons/`). O atlas, os sprites e o gerador de sprites da v0.0.2 não mudaram (49 hashes conferidos).
 
 ## v0.0.2 — Fase 2 (aprovada em 20/12/2026)
